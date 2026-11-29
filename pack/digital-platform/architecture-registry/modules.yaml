@@ -1254,7 +1254,6 @@ modules:
   aliases: []
   purpose: 'программа сбора данных активности пользователя для цифрового двойника; личные сборщики подключаются файлами `collectors.d/`; у пользователя без секретов базы платформы не запускается, работает
     только в установке автора; пользовательский путь записи — инструмент MCP `dt_write_digital_twin`; происхождение: есть в шаблоне IWE (ш); в шаблоне: roles/synchronizer/scripts/dt-collect.sh'
-  no_subsystem: в DP.ARCH.001 §11.1 не назван ни у одной подсистемы
 - id: dt-collect-neon.py
   name: dt-collect-neon.py
   kind: программа
@@ -1325,3 +1324,213 @@ modules:
   aliases: []
   purpose: 'восстанавливает память и инструкции агента из резервной копии (§4.2 «Наладчик IWE»); происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/restore-from-exocortex.sh'
   source: §11.1 (в §5.2 нет)
+- id: iwe-scheduler
+  name: iwe-scheduler
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'служба запуска планировщика автора DS-ai-systems/synchronizer/scripts/scheduler.sh (центральный диспетчер агентов по расписанию); не шаблонный scheduler.sh; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: iwe-session-dispatcher
+  name: iwe-session-dispatcher
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [session-dispatcher]
+  purpose: 'раздатчик сессий агентам (Agent Task Dispatcher, §17); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: iwe-maintenance-cycle
+  name: iwe-maintenance-cycle
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [maintenance-cycle]
+  purpose: 'наблюдение обслуживания перед открытием дня; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: process-supervisor
+  name: надзор каталога процессов
+  kind: набор программ
+  system: IWE
+  status: существует
+  aliases: [iwe-supervisor-tsekh1, supervisor-mac]
+  purpose: 'сторож «мёртвой руки» для каталога процессов, по программе на каждой машине пользователя; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: iwe-overnight-auditor
+  name: iwe-overnight-auditor
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [overnight-auditor]
+  purpose: 'ночная проверка безопасности, техдолга и диска: пользовательская служба, запускает DS-my-strategy/scripts/overnight-auditor.sh; системная служба с тем же именем (агент R24, DS-autonomous-agents) — другая программа, здесь не записана; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: ledger-publish
+  name: ledger-publish
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'единственная публикация машинного журнала; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: iwe-session-index-snapshot
+  name: iwe-session-index-snapshot
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [session-index-snapshot]
+  purpose: 'сворачивает черновики указателя сессий в общий указатель; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: wp417-agent-activity-collector
+  name: сборщик активности агентов
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [agent-activity-collector]
+  purpose: 'раз в час собирает активность агентов своей машины; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: wp-session-launch.py
+  name: запускатель рабочей сессии
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'запускает безголовую сессию агента по пакету задания Менеджера РП в отдельной копии хранилища управления (владелец РП-530); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7 по заявке И-34 (РП-530 Ф161, iwe-local-config #328), 29.11.2026
+- id: memory-icloud-backup
+  name: memory-icloud-backup
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ежедневная копия памяти агента вне устройства (iCloud Drive); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: mac-history-bundles
+  name: mac-history-bundles
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ежедневные копии истории репозиториев одной машины пользователя на другую; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: llm-proxy
+  name: локальная обёртка доступа к моделям
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [llm-proxy-launcher.sh]
+  purpose: 'локальный доступ агентов к моделям через OpenRouter с ключом пользователя (РП-366); не тождественна iwe-llm-proxy платформы; происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/llm-proxy-launcher.sh'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: health-sync
+  name: синхронизация данных о здоровье
+  kind: набор программ
+  system: IWE
+  status: существует
+  aliases: [sync-health-receiver, sync-health-data]
+  purpose: 'приём и выгрузка данных о здоровье; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: sync-masteries-swimming
+  name: sync-masteries-swimming
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сбор данных о плавании из локальной базы; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: focustodo-weekly-export
+  name: focustodo-weekly-export
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'еженедельная выгрузка FocusToDo; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+- id: elar-morning-window
+  name: утреннее окно Элара
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'запуск утреннего окна агента Элар по расписанию (решение пилота 29.11.2026: Элар — агент, не роль): проверка только чтением и короткая сводка в Telegram; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: iwe-overnight-scout
+  name: ночной разведчик
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [overnight-scout]
+  purpose: 'ночная разведка; по заголовку скрипта — агент Scout; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено; роль Разведчика не решена (РП-616 Ф7, 29.11.2026)
+- id: rule-classifier
+  name: классификатор правил агента
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [iwe-rule-classifier]
+  purpose: 'классифицирует правила агента; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: security-coverage-sync
+  name: security-coverage-sync
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'обновляет таблицу покрытия безопасности из GitHub; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: mcp-catalog-drift-check
+  name: mcp-catalog-drift-check
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сверяет каталог серверов MCP с живыми адресами (РП-596); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: rhetoric-miner
+  name: rhetoric-miner
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ночной сборщик для пака риторики; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: iwe-fpf-sync
+  name: iwe-fpf-sync
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [fpf-sync]
+  purpose: 'проверка свежести копии FPF; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: zulip-listener
+  name: бот Zulip
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: [iwe-zulip-bot]
+  purpose: 'канал связи в Zulip; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
+- id: tailscaled
+  name: Tailscale на машине пользователя
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'частная сеть между машинами пользователя; поставщик Tailscale — система окружения (Р8 РП-611 Ф34); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: vscode-remote-access
+  name: удалённый доступ VS Code
+  kind: набор программ
+  system: IWE
+  status: существует
+  aliases: [code-tunnel, code-server, code-tunnel-watchdog, vscode-remote-watchdog]
+  purpose: 'доступ к машине пользователя из VS Code и сторожа доступа; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
