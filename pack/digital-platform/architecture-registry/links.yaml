@@ -469,6 +469,60 @@ performs:
 - module: claude-code
   subsystem: verifier
   when: по вызову скилла verify
+- module: iwe-scheduler
+  subsystem: background-attendant
+  when: не установлено
+- module: iwe-session-dispatcher
+  subsystem: background-attendant
+  when: не установлено
+- module: iwe-maintenance-cycle
+  subsystem: background-attendant
+  when: не установлено
+- module: process-supervisor
+  subsystem: background-attendant
+  when: не установлено
+- module: iwe-overnight-auditor
+  subsystem: background-attendant
+  when: не установлено
+- module: ledger-publish
+  subsystem: work-accountant
+  when: не установлено
+- module: iwe-session-index-snapshot
+  subsystem: work-accountant
+  when: не установлено
+- module: wp417-agent-activity-collector
+  subsystem: work-accountant
+  when: не установлено
+- module: wp-cycle
+  subsystem: work-accountant
+  when: не установлено
+- module: wp-session-launch.py
+  subsystem: agent-coordinator
+  when: по заданию Менеджера РП
+- module: extractor-git-diff-feed
+  subsystem: knowledge-router
+  when: не установлено
+- module: memory-icloud-backup
+  subsystem: context-loader
+  when: не установлено
+- module: mac-history-bundles
+  subsystem: version-keeper
+  when: не установлено
+- module: llm-proxy
+  subsystem: work-executor
+  when: не установлено
+- module: health-sync
+  subsystem: personal-data-collector
+  when: не установлено
+- module: sync-masteries-swimming
+  subsystem: personal-data-collector
+  when: не установлено
+- module: focustodo-weekly-export
+  subsystem: personal-data-collector
+  when: не установлено
+- module: dt-collect.sh
+  subsystem: personal-data-collector
+  when: не установлено
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
