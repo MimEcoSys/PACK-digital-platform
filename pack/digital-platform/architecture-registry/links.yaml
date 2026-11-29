@@ -493,15 +493,9 @@ performs:
 - module: wp417-agent-activity-collector
   subsystem: work-accountant
   when: не установлено
-- module: wp-cycle
-  subsystem: work-accountant
-  when: не установлено
 - module: wp-session-launch.py
   subsystem: agent-coordinator
   when: по заданию Менеджера РП
-- module: extractor-git-diff-feed
-  subsystem: knowledge-router
-  when: не установлено
 - module: memory-icloud-backup
   subsystem: context-loader
   when: не установлено
