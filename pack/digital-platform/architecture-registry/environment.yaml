@@ -100,8 +100,14 @@ environment:
 - id: ghcr.io
   aliases: []
   purpose: поставка зависимостей и образов
+- id: ChatGPT (OpenAI)
+  aliases:
+  - ChatGPT
+  - кабинет компаний OpenAI
+  purpose: чат вендора и кабинет компаний OpenAI, где работает агент компании Aisystant (заявка И-110)
 sites:
 - id: Backblaze B2
+- id: ChatGPT (OpenAI)
 - id: Cloudflare Workers
 - id: GitHub Actions
 - id: Kubernetes через werf

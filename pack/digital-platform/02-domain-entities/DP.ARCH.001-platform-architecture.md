@@ -8,7 +8,7 @@ type: domain-entity
 status: active
 summary: "Устройство платформы и IWE одним описанием: границы систем; функциональные подсистемы платформы и IWE; модули, системы окружения и размещение; MCP; данные; классы операций по затратам; сквозные пути; средства по потребностям (потребность → подсистема → модуль); слои как вид по потоку запроса; архитектурные характеристики ЭМОГССБ и доменные, 34 принципа; роли по уровням; правила поведения ИИ"
 created: 2026-02-07
-updated: 2026-11-23
+updated: 2026-12-01
 trust:
   F: 4
   G: domain
@@ -128,6 +128,7 @@ IWE — система. Пользователь — отдельная сист
 | Стенд iwe.system-school.ru (LibreChat с подключёнными MCP; IWE у вендора, вендор — МИМ) | версия настройки LibreChat: подключённые MCP и инструкции | Паша | не назначено (сверка обещаний впереди) |
 | Бот МИМ | код бота: сначала пилотный экземпляр, затем основной | автор | не назначено (сверка обещаний впереди) |
 | Сайты платформы, прочие программы платформы | код и тексты | не назначен | не назначено (сверка обещаний впереди) |
+| Агент компании Aisystant в ChatGPT (агент OpenAI для компаний с нашими текстами; заявка И-110, РП-589 Ф27) | версия текстов агента: инструкция, сведения, стартовые вопросы | Церен (публикует Claude); путь выпуска — конвейер Б описания РП-589 | DP.SC.212 — владелец РП-506 |
 | Мировой контур платформы (GKE, Cloud SQL; создаёт РП-285) | версия настроек и развёртывания сервисов мира | не назначен | не назначено (сверка обещаний впереди) |
 
 В столбце «Система» документа 4: IWE у вендора раскладывается на программы MCP (Open, Plus, переходный шлюз) и стенд; IWE у разработчика системой не ставится — изменение пишется за системой, куда идёт работа (обычно IWE по шаблону), с отметкой «Где заметно: у разработчика».
@@ -371,7 +372,7 @@ flowchart LR
 | Собеседник в мессенджере | ведёт диалог с человеком в Telegram | aist_bot_newarchitecture, SystemsSchool_bot |
 | Вестник | доставляет уведомления всем пользователям по правилам платформы и по своим правилам человека: хранит правила и настройки, принимает выпуски, решает, когда и в какой канал доставить, поручает доставку Почтальону, ведёт ленту и учёт доставки (решение пилота 18.11.2026) | aist_bot_newarchitecture |
 | Почтальон | доставляет готовое отправление человеку в выбранный канал один раз на идентификатор доставки и возвращает исход; Вестник поручает ему доставку после своего решения, как любой отправитель; роль DP.ROLE.044 (решение пилота 23.11.2026, РП-418) | aist_bot_newarchitecture |
-| Витрина | рассказывает о программах и ведёт к подключению | system-school.ru, ssm2025, aisystant-com |
+| Витрина | рассказывает о программах и ведёт к подключению | system-school.ru, ssm2025, aisystant-com, chatgpt-company-agent |
 | Переводчик | переводит для всех тексты шаблона IWE и карточки Библиотеки методов на английский по утверждённому словарю понятий; отдаёт словарь для инструкции ИИ клиента Open (решение пилота 10.11.2026, вариант «обе системы») | translate-sync, iwe-translation-engine |
 | Сторож исправности | замечает сбои и сообщает о них | observability-webhook, OBSERVABILITY_STATE, status-proxy |
 | Хранитель копий | держит резервные копии и подтверждение целостности | restic, bitcoind-ots-verify, Backblaze B2 |
@@ -708,6 +709,7 @@ Neon здесь не числится: он считается модулем п
 | GitHub (репозитории, GitHub App, Actions, ghcr.io) | хранение кода, Паков и репозиториев пользователей; сборка и выпуск воркеров; вебхуки установки приложения | публикация кода, индексация знаний из репозиториев, запись агентов в репозитории пользователей, автодеплой. |
 | Telegram (Bot API) | интерфейс ботов и уведомления | ученики теряют канал общения и ленты; пропадают уведомления об инцидентах. |
 | Модели ИИ: Anthropic, OpenRouter, OpenAI | генерация ответов и эмбеддингов: Anthropic напрямую (ключ в боте), OpenRouter через litellm и hermes-agent, эмбеддинги text-embedding-3-small через OpenRouter и OpenAI | ответы бота и агентов, векторный поиск, серверные агенты. |
+| ChatGPT и кабинет компаний OpenAI | чат вендора, где работает агент компании Aisystant (модуль chatgpt-company-agent, Витрина); кабинет компаний — интерфейс публикации текстов агента | агент компании в ChatGPT: рассказ гостю об экосистеме и переход к подключению из чата вендора. |
 | Claude Code, Codex, Kimi и другие рантаймы агентов | клиенты MCP на стороне пользователя | вызовы платформы пользователями. |
 | Aisystant LMS (legacy, PostgreSQL и API) | исходный источник платежей, подписок и учебного прогресса ШСМ | перенос платежей, подписок и событий в Neon; статус оплаты и расписание обучения. |
 | ЮKassa и Telegram Stars | приём платежей | оплата и подтверждение подписки. |
@@ -774,10 +776,11 @@ Neon здесь не числится: он считается модулем п
 |---|---|---|
 | Cloudflare Workers | аккаунт организации | gateway-mcp, TokenRefreshCoalescer, REFRESH_TOKEN_KV, knowledge-mcp, full-ingest-batches, personal-knowledge-mcp, reindex, digital-twin-mcp, event-gateway, fsm-mcp, guides-mcp, observability-webhook, OBSERVABILITY_STATE, payment-receiver, simulator-proxy, status-proxy, open-tserenov-com, D1 open-tserenov-com, knowledge-mcp-template |
 | Railway | аккаунт организации | agent-runner, agent-status-service, checklist-mcp, github-integration-service, user-profile-service, trace-accountant, mentorship-service, aist_bot_newarchitecture, activity-hub, iwe-guide-web, bridge-2-events-poller, multi-domain-projection-worker, iwe-llm-proxy, litellm, hermes-agent, simulator-lab, Metabase, Directus, Railway Postgres |
-| tsekh-1 (Hetzner, Финляндия) | личный сервер автора; размещение временное, всё платформенное переносится в GKE или VK Cloud | restic, bitcoind-ots-verify и программа якорения OpenTimestamps, iwe-profiler, iwe-stage-evaluator и iwe-stage-controller, iwe-onboarding-controller, iwe-render-pilot-guides, программы синхронизации payment-registry; PostgreSQL 16 с pgvector (времянка для проверок переноса баз) |
+| tsekh-1 (Hetzner, Финляндия) | личный сервер автора; размещение временное, всё платформенное переносится в GKE или VK Cloud | restic, bitcoind-ots-verify и программа якорения OpenTimestamps, iwe-profiler, iwe-stage-evaluator и iwe-stage-controller, iwe-onboarding-controller, iwe-render-pilot-guides, программы синхронизации payment-registry; iwe-activity-hub-sync, iwe-engagement-collector-full, iwe-dashboard-nightly-writer, iwe-notification-center-counter, iwe-notification-center-canary, iwe-prefetch-knowledge-snapshot, better-stack-heartbeat, club-publisher-poll, image-service, image-bot, image-tunnel (заявка И-112, снято 01.12.2026); PostgreSQL 16 с pgvector (времянка для проверок переноса баз) |
 | Neon | аккаунт организации | Neon: проект aisystant, Neon: проект mentorship, Neon: БД platform |
 | VK Cloud | аккаунт организации, Россия | Ory, system-school.ru, open.system-school.ru, plus.system-school.ru (целевой MIM MCP; прежнее имя mcp.system-school.ru) |
-| Компьютер и браузер пользователя | пользователь | iwe-browser-extension, DS-iwe-session-trigger, DS-iwe-wp-panel, local-gateway, google-drive-mcp |
+| Компьютер и браузер пользователя | пользователь | iwe-browser-extension, DS-iwe-session-trigger, DS-iwe-wp-panel, local-gateway, google-drive-mcp; временно на Mac автора (отдельной площадки нет, решение пилота 29.11.2026; заявка И-112): personal-guide-update, lms-identity-etl, lms-subscription-reconciler, вторая копия iwe-prefetch-knowledge-snapshot |
+| ChatGPT (OpenAI) | учётная запись компании Aisystant в кабинете компаний OpenAI | chatgpt-company-agent (заявка И-110) |
 | Backblaze B2 | аккаунт организации | Backblaze B2 |
 | Другое или не установлено | не установлено | learning-context-service, bridge-scope-service, chat-analyst-service, Aisystant LMS PostgreSQL, SystemsSchool_bot, ssm2025, aisystant-com, kimi-adapter |
 
@@ -1237,7 +1240,7 @@ CREATE TABLE learning.behavior_indicators (
 | Собеседник в мессенджере | aist_bot_newarchitecture; SystemsSchool_bot | не установлено |
 | Вестник | aist_bot_newarchitecture | не установлено |
 | Почтальон | aist_bot_newarchitecture | aist_bot_newarchitecture — на каждое поручение доставки в Telegram |
-| Витрина | system-school.ru; ssm2025; aisystant-com | не установлено |
+| Витрина | system-school.ru; ssm2025; aisystant-com; chatgpt-company-agent | system-school.ru — не установлено; ssm2025 — не установлено; aisystant-com — не установлено; chatgpt-company-agent — на каждый разговор гостя с агентом |
 | Переводчик | translate-sync; iwe-translation-engine | translate-sync — при обновлении основной ветки шаблона; iwe-translation-engine — не установлено |
 | Сторож исправности | observability-webhook; OBSERVABILITY_STATE; status-proxy | observability-webhook — на вебхук инцидента и раз в минуту; status-proxy — когда открывают status.aisystant.com |
 | Хранитель копий | restic; bitcoind-ots-verify; Backblaze B2 | не установлено |

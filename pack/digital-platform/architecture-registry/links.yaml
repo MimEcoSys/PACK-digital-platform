@@ -517,6 +517,9 @@ performs:
 - module: dt-collect.sh
   subsystem: personal-data-collector
   when: не установлено
+- module: chatgpt-company-agent
+  subsystem: showcase
+  when: на каждый разговор гостя с агентом
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
@@ -1146,6 +1149,38 @@ deployed:
     site: машина пользователя
   - module: restore-from-exocortex.sh
     site: машина пользователя
+  - module: iwe-activity-hub-sync
+    site: tsekh-1
+  - module: iwe-engagement-collector-full
+    site: tsekh-1
+  - module: iwe-dashboard-nightly-writer
+    site: tsekh-1
+  - module: iwe-notification-center-counter
+    site: tsekh-1
+  - module: iwe-notification-center-canary
+    site: tsekh-1
+  - module: iwe-prefetch-knowledge-snapshot
+    site: tsekh-1
+  - module: better-stack-heartbeat
+    site: tsekh-1
+  - module: club-publisher-poll
+    site: tsekh-1
+  - module: image-service
+    site: tsekh-1
+  - module: image-bot
+    site: tsekh-1
+  - module: image-tunnel
+    site: tsekh-1
+  - module: iwe-prefetch-knowledge-snapshot
+    site: машина пользователя
+  - module: personal-guide-update
+    site: машина пользователя
+  - module: lms-identity-etl
+    site: машина пользователя
+  - module: lms-subscription-reconciler
+    site: машина пользователя
+  - module: chatgpt-company-agent
+    site: ChatGPT (OpenAI)
 paths:
 - id: '10'
   need: Участник оплачивает подписку (ветка ЮKassa, DP.ARCH.001 §10)
