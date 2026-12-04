@@ -9,6 +9,7 @@ epistemic_stage: observed
 status: active
 valid_from: 2026-06-19
 created: 2026-07-19
+updated: 2026-12-04
 source: "миграция из 01B-distinctions.md (РП170 Ф2, 2026-07-19)"
 see_also: []
 schema_version: 1
@@ -19,17 +20,21 @@ schema_version: 1
 | Аспект | ICT-токен | Ory OAuth (OIDC) |
 |--------|-----------|-----------------|
 | **Формат** | `ict_...` строка | Ory refresh_token / JWT access_token |
-| **Клиент** | Claude Code CLI (`.mcp.json`) | claude.ai, VS Code extension |
-| **Получение** | `POST /internal/auth/exchange` + auth-код из бота | OIDC Authorization Code flow через Hydra |
+| **Клиент** | Claude Code CLI (`.mcp.json`), только ранее выданный токен | claude.ai, VS Code extension, Claude Code CLI (с 03.12.2026) |
+| **Получение** | закрыто 03.12.2026 (обмен кода отвечает 410); до этого - `POST /internal/auth/exchange` + auth-код из бота | OIDC Authorization Code flow через Hydra |
 | **Видимость** | Показывается в `/my_clients` бота | НЕ показывается в `/my_clients` |
 | **Хранение** | `.mcp.json` в проекте | Ory token store |
-| **Без токена** | Claude Code CLI ходит как T0 (базовый набор, без тира) | Нет доступа к gateway |
+| **Без токена** | до 03.12.2026 Claude Code CLI ходил как T0 (базовый набор, без тира); теперь входит через шлюз | Нет доступа к gateway |
 
-**Тест различения:** «Виден ли мой коннект в `/my_clients` бота?»
-- Да → ICT-токен (Claude Code CLI)
-- Нет → Ory OAuth (claude.ai / VS Code)
+> **Изменение 03.12.2026 (РП-262, решение пилота).** Новые ICT-токены не выдаются: обмен кода (`POST /internal/auth/exchange`) отвечает 410, `/connect_external` в боте открывает обычный мастер `/connect`. Ранее выданные ICT-токены проверяются, обновляются и отзываются до даты прекращения, которую назначит пилот. Даты включения по ботам - DP.SC.190.
 
-**Почему важно:** Без `Authorization: Bearer ict_...` в `.mcp.json` Claude Code CLI работает как анонимный T0 — получает базовый набор инструментов без персонализации и тировых возможностей. ICT и Ory — независимые механизмы авторизации, не взаимозаменяемые.
+**Как выбрать сейчас (с 03.12.2026):** любой клиент - claude.ai, VS Code, Claude Code CLI - подключается входом через шлюз (Ory OAuth, браузерный вход), отдельный пропуск не нужен. ICT-токен - устаревший механизм: новый получить нельзя, ранее выданный (`IWE_ICT_TOKEN`, `ict_token` в `~/.iwe/config.yaml`, `Authorization: Bearer ict_...` в `.mcp.json`) работает до даты прекращения.
+
+**Тест различения (диагностика):** «Виден ли мой коннект в `/my_clients` бота?»
+- Да → ранее выданный ICT-токен (Claude Code CLI)
+- Нет → Ory OAuth (вход через шлюз: claude.ai / VS Code / Claude Code CLI)
+
+**Почему различение остаётся:** ICT и Ory — независимые механизмы авторизации, не взаимозаменяемые; по строке `Bearer ict_...` в чужом `.mcp.json` видно, что человек на старом пути и после даты прекращения потеряет вход. До 03.12.2026 Claude Code CLI без ICT-токена ходил как анонимный T0; теперь он входит через шлюз.
 
 **Дополнение (JWT кэш):** Ory JWT кэшируется ~1 час и может содержать устаревший тир. Когда JWT говорит T1 — gateway обязан делать DB-fallback для актуального тира пользователя.
 

@@ -1,5 +1,6 @@
 ---
 id: DP.SC.183
+type: sc
 title: "LLM-диалог IWE через бота"
 status: draft
 version: "0.1"
@@ -56,7 +57,7 @@ privacy_class: privacy-by-design
 
 ## Consent
 
-T3 grant (подключение через любой AI-клиент: claude.ai OAuth, /connect_external, Claude Code) является необходимым и достаточным consent'ом при соблюдении privacy by design. Отдельный notice не требуется, т.к. raw PII не покидает Aisystant MCP boundary.
+T3 grant (подключение через любой AI-клиент: claude.ai OAuth, мастер /connect в боте, Claude Code) является необходимым и достаточным consent'ом при соблюдении privacy by design. Отдельный notice не требуется, т.к. raw PII не покидает Aisystant MCP boundary.
 
 ## Fallback
 

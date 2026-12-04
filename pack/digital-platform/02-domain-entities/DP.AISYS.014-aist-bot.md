@@ -208,7 +208,7 @@ related:
 - Усиленная адаптация контента
 
 Как перейти на T3 (нужна активная подписка + подключить любой AI-клиент — WP-406 Ф13):
-- В боте: /connect_external — подключить через Telegram
+- В боте: /connect — мастер подключения (вход через шлюз, с 03.12.2026 без кода и пропуска; прежняя /connect_external ведёт туда же)
 - Или в claude.ai: Connect → Aisystant MCP (OAuth)
 - Или Claude Code / VS Code с Aisystant MCP
 - Профиль (/profile) и тест (/test) повышают качество персонализации, но T3 открывает именно подключённый AI-клиент
@@ -259,7 +259,7 @@ The platform has 5 learner tiers (T0-T4) and 3 orthogonal axes: TM (mentors), TA
 - Enhanced content adaptation
 
 How to reach T3 (active subscription + connect any AI client — WP-406 Ф13):
-- In the bot: /connect_external — connect via Telegram
+- In the bot: /connect — connection wizard (gateway sign-in, no code or token since 2026-12-03; the old /connect_external leads there too)
 - Or in claude.ai: Connect → Aisystant MCP (OAuth)
 - Or Claude Code / VS Code with Aisystant MCP
 - Profile (/profile) and test (/test) improve personalization quality, but T3 is unlocked by a connected AI client

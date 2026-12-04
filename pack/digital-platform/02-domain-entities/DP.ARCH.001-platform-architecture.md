@@ -1281,7 +1281,7 @@ CREATE TABLE learning.behavior_indicators (
 
 | № | Команды Telegram-бота | Инструменты MCP | Скиллы | Страницы и расширения | Подсистемы платформы | Подсистемы IWE |
 | --- | --- | --- | --- | --- | --- | --- |
-| [8](https://github.com/MimEcoSys/PACK-digital-platform/blob/main/pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md#б-аккаунт-и-подписка) | `/connect_external`, `/my_clients` | — | — | — | Собеседник в мессенджере | — |
+| [8](https://github.com/MimEcoSys/PACK-digital-platform/blob/main/pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md#б-аккаунт-и-подписка) | `/connect` (прежняя `/connect_external` ведёт туда же, выдача пропусков `ict_` закрыта 03.12.2026, DP.SC.190), `/my_clients` | — | — | — | Собеседник в мессенджере | — |
 | [9](https://github.com/MimEcoSys/PACK-digital-platform/blob/main/pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md#б-аккаунт-и-подписка) | `/profile`, `/tier` | `switch_mim_account`, `user_profile_get_tier`, `whoami` | — | — | Диспетчер инструментов, Привратник, Собеседник в мессенджере | — |
 | [10](https://github.com/MimEcoSys/PACK-digital-platform/blob/main/pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md#б-аккаунт-и-подписка) | `/buy`, `/subscribe_stars`, `/subscription` | — | — | `/quick-purchase` | Витрина, Собеседник в мессенджере | — |
 | [11](https://github.com/MimEcoSys/PACK-digital-platform/blob/main/pack/digital-platform/07-map/DP.MAP.005-mcp-scenarios.md#б-аккаунт-и-подписка) | — | — | — | — | — | — |
