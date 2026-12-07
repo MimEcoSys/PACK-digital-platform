@@ -31,3 +31,19 @@ jobs:
 
       - name: Check registry
         run: python3 .github/scripts/architecture-registry.py check
+
+  typical-errors-registry:
+    name: Typical errors registry — structure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml==6.0.2
+
+      - name: Check registry structure
+        run: python3 .github/scripts/typical-errors-registry-check.py

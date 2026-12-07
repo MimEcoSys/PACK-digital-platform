@@ -49,10 +49,24 @@
 #   source_defect true — ошибка в авторском источнике, не в ответе учащегося
 #   confidence    high | medium | low
 #   status        draft | confirmed | retired
-#   trainer_task  id задания в банке тренажёра (заполняется, когда задание готово)
+#   trainer_task  список id заданий банка тренажёра, построенных на записи (заполняет проверка покрытия)
+#   source_says   что сказал источник, если принятая формулировка right с ним расходится (см. decisions)
+#   resolution    на каком решении методиста принята right вместо формулировки источника
 
 version: 1
 status: draft
+process: DP.METHOD.266
+
+# РЕШЕНИЯ МЕТОДИСТА (пополняются при каждом решении, записи реестра ссылаются на них):
+decisions:
+  - date: 2026-12-07
+    by: пилот (методист программы)
+    text: Роль не вещь и не система, а отдельная сущность - функциональное место; физичен исполнитель в роли (человек, ИИ-агент, программа). Формулировки источников, называющие роль вещью или физическим объектом, в задания и в «верно» не берутся; запись хранит такую формулировку в source_says.
+    affects: [te-038, te-101, te-102]
+  - date: 2026-12-07
+    by: пилот (методист программы)
+    text: Работа с реестром идёт по методу DP.METHOD.266 (сбор, приём, подтверждение, применение, пересмотр).
+    affects: []
 
 types:
   - slug: part_of_non_system
@@ -281,6 +295,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-01, lr-oshibki-ponyatiy-03]
   - id: te-006
     type: part_of_non_system
     wrong: Протокол состоит из шагов. / Протокол делится на две части. / Закрытие дня - это протокол из двух частей.
@@ -297,6 +312,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-02]
   - id: te-007
     type: part_of_non_system
     wrong: Инструкция из трёх частей понятна всем. / Протокол из двух частей подписан сторонами.
@@ -312,6 +328,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-03, lr-oshibki-ponyatiy-05]
   - id: te-008
     type: part_of_non_system
     wrong: Он (РП) состоит из карточки с метаданными, тела карточки и записи в реестре.
@@ -359,6 +376,7 @@ entries:
     source_defect: true
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-01]
   - id: te-011
     type: part_of_non_system
     wrong: Член набора (человек, документ, объект) учитывается как часть структуры, потому что входит в набор.
@@ -420,6 +438,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-02, lr-oshibki-ponyatiy-06, lr-oshibki-ponyatiy-20]
   - id: te-015
     type: part_of_non_system
     wrong: Школа - система, а учитель в неё входит как часть.
@@ -451,6 +470,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-34, lr-oshibki-ponyatiy-36]
   - id: te-017
     type: copula_wrong_type
     wrong: Состояние здоровья пациента - это система, которую мы лечим. / Состояние заказа - это система в нашей CRM.
@@ -467,6 +487,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-36]
   - id: te-018
     type: copula_wrong_type
     wrong: Метод - это описание. (Например, протокол закрытия дня.)
@@ -482,6 +503,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-05, lr-oshibki-ponyatiy-06]
   - id: te-019
     type: copula_wrong_type
     wrong: Агент - это модель, обёрнутая в систему. / Агент - это инструкция. / Агент - это промпт плюс модель.
@@ -513,6 +535,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-04, lr-oshibki-ponyatiy-05]
   - id: te-021
     type: copula_wrong_type
     wrong: Система знаний. / Система типов. / Системное мышление - это система.
@@ -529,6 +552,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-17]
   - id: te-022
     type: copula_wrong_type
     wrong: Интеллект - это система (или носитель информации, или процесс выделения приоритетов).
@@ -560,6 +584,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-04]
   - id: te-024
     type: kind_mixing_in_list
     wrong: Перечень «систем» проекта включает «обеспечение», «цепочку методов», описания и работы.
@@ -579,6 +604,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-07, lr-oshibki-ponyatiy-08, lr-oshibki-ponyatiy-36]
   - id: te-025
     type: kind_mixing_in_list
     wrong: 'Целевые системы: «Нормальное давление», «уровень сахара», «Здоровый человек», «ребёнок», «малыш».'
@@ -597,6 +623,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-09]
   - id: te-026
     type: kind_mixing_in_list
     wrong: 'Поток ресурсов описан рядом: план продаж > план производства > … > рекламации.'
@@ -632,6 +659,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-08]
   - id: te-028
     type: kind_mixing_in_list
     wrong: 'В IWE входят: Pack, DS, протоколы, агенты. / В ней соединены: инструменты (ИИ-агенты, Git), знания и контекст, роли и методы.'
@@ -650,6 +678,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-07]
   - id: te-029
     type: kind_mixing_in_list
     wrong: 'Как это читается в IWE: содержание (результат работы), носитель (файл, репозиторий), метод и роль, РП как единица учёта - одним перечнем.'
@@ -684,6 +713,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-09]
   - id: te-031
     type: kind_mixing_in_list
     wrong: Типы в задании «информация, продукт, инструмент, технология» (SSD, сервер, база данных).
@@ -716,6 +746,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-10, lr-oshibki-ponyatiy-11, lr-oshibki-ponyatiy-12]
   - id: te-033
     type: physical_action_of_description
     wrong: Метод Scrum выполнил задачу. / Метод не сработал.
@@ -732,6 +763,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-10, lr-oshibki-ponyatiy-20]
   - id: te-034
     type: physical_action_of_description
     wrong: Роль Строителя выполнила работу. / Метод определяет, кто работает.
@@ -748,6 +780,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-10, lr-oshibki-ponyatiy-29]
   - id: te-035
     type: physical_action_of_description
     wrong: Модель маршрутизировала трафик. / Холон поддерживает температуру. / Дашборд принял решение.
@@ -764,6 +797,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-11]
   - id: te-036
     type: physical_action_of_description
     wrong: Утверждённая инструкция - значит, цель достигнута. / План - это уже выполненная работа.
@@ -797,7 +831,9 @@ entries:
   - id: te-038
     type: role_vs_kind
     wrong: Гастроэнтеролог и врач названы объектами ментального пространства; роль принята за тип.
-    right: «Типы “гастроэнтеролог” и “врач” – объекты ментального пространства, а вот роли (функциональные объекты) – физические объекты.»
+    right: «Врач» и «гастроэнтеролог» названы типами (знаниями о видах специалистов), а роль принята за такой тип. Роль - функциональное место, которое занимает исполнитель; физичен исполнитель в роли, а не сама роль.
+    source_says: «Типы “гастроэнтеролог” и “врач” – объекты ментального пространства, а вот роли (функциональные объекты) – физические объекты.»
+    resolution: решение пилота 2026-12-07 (роль не вещь; физичен исполнитель в роли); формулировка источника в задания не берётся
     kinds:
     - роль
     - тип
@@ -862,6 +898,7 @@ entries:
     source_defect: true
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-09, lr-oshibki-ponyatiy-13, lr-oshibki-ponyatiy-14, lr-oshibki-ponyatiy-15, lr-oshibki-ponyatiy-29]
   - id: te-042
     type: role_vs_kind
     wrong: MCP-сервис = роль (tailor-mcp = Портной). Python-скрипт = Портной.
@@ -892,6 +929,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-14]
   - id: te-044
     type: data_info_as_kind
     wrong: Необработанная информация (заметки, черновики, копипаст из чата) размещена в Pack как знание.
@@ -957,6 +995,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-17, lr-oshibki-ponyatiy-18]
   - id: te-048
     type: document_vs_description
     wrong: Участник считает «вещественными» программу, базу данных и кусок кода, меняющий процесс доставки.
@@ -990,6 +1029,7 @@ entries:
     source_defect: true
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-16, lr-oshibki-ponyatiy-18]
   - id: te-050
     type: document_vs_description
     wrong: Тип «информация» для отчёта или записи лекции.
@@ -1036,6 +1076,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-11, lr-oshibki-ponyatiy-16, lr-oshibki-ponyatiy-17]
   - id: te-053
     type: document_vs_description
     wrong: Паспорт фиксирует процесс выдачи гражданства. / Техпаспорт - это описание вещи.
@@ -1086,6 +1127,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-19, lr-oshibki-ponyatiy-21]
   - id: te-056
     type: method_vs_work
     wrong: 'В ряду работ: «мозговой штурм», «оптимизация», «моделирование» (названия методов).'
@@ -1101,6 +1143,7 @@ entries:
     source_defect: true
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-11, lr-oshibki-ponyatiy-19, lr-oshibki-ponyatiy-20, lr-oshibki-ponyatiy-21, lr-oshibki-ponyatiy-32]
   - id: te-057
     type: method_vs_work
     wrong: Инструкция описывает действие (что произошло). / Запись «инструкция по дистилляции» как описание работы.
@@ -1117,6 +1160,7 @@ entries:
     source_defect: true
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-20]
   - id: te-058
     type: method_vs_work
     wrong: Разработка месторождения - метод. / Программирование - проект. / Стратегирование = планирование.
@@ -1147,6 +1191,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-19]
   - id: te-060
     type: state_as_value_set
     wrong: КИН (коэффициент извлечения) - состояние; средний объём за месяц - состояние.
@@ -1162,6 +1207,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-35]
   - id: te-061
     type: state_as_value_set
     wrong: Состояние и характеристика - одно и то же. / Мотивация - инструмент или качество лидера.
@@ -1177,6 +1223,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-35]
   - id: te-062
     type: state_as_value_set
     wrong: Поток - метод. (Состояние глубокой сосредоточенности.)
@@ -1192,6 +1239,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-36]
   - id: te-063
     type: characteristic_vs_value
     wrong: Скорость, стоимость, масса, температура двигателя - это системы (или описания, или документы).
@@ -1307,6 +1355,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-17, lr-oshibki-ponyatiy-23]
   - id: te-070
     type: model_vs_reality
     wrong: 'Целевых систем «две»: ментальная (регуляции как информация) и физическая.'
@@ -1324,6 +1373,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-24]
   - id: te-071
     type: model_vs_reality
     wrong: Танец рассматривается как физический объект и «описание танца — всё», сам танец — «ничто».
@@ -1342,6 +1392,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-23]
   - id: te-072
     type: model_vs_reality
     wrong: Модель предприятия - метод. / План - это модель. / Теория относительности - система.
@@ -1358,6 +1409,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-22]
   - id: te-073
     type: model_vs_reality
     wrong: Картина мира, концепция, парадигма, фреймворк, модель - «системы».
@@ -1373,6 +1425,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-22, lr-oshibki-ponyatiy-32]
   - id: te-074
     type: word_vs_concept
     wrong: 'Участник строит различия: метод — «набор практик», практика — «формальное описание действий», метод — «инструмент реализации» работы.'
@@ -1392,6 +1445,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-31]
   - id: te-075
     type: word_vs_concept
     wrong: В модели «связка транзакций по алгоритму арбитража» и «арбитражная связка» совпадают лексически; «транзакция реализуется транзакцией».
@@ -1411,6 +1465,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-32]
   - id: te-076
     type: word_vs_concept
     wrong: Текст о «личности» неясен по типу, слово берётся в бытовом смысле.
@@ -1518,6 +1573,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-24, lr-oshibki-ponyatiy-31, lr-oshibki-ponyatiy-33]
   - id: te-082
     type: word_vs_concept
     wrong: Интернет - поиск (в одном ряду); Поиск - система.
@@ -1534,6 +1590,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-31]
   - id: te-083
     type: word_vs_concept
     wrong: Доска - технология. Лазер - технология.
@@ -1550,6 +1607,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-31, lr-oshibki-ponyatiy-32]
   - id: te-084
     type: word_vs_concept
     wrong: Экзокортекс, модуль, ГРП (одно слово для системы и метода).
@@ -1565,6 +1623,7 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-32]
   - id: te-085
     type: word_vs_concept
     wrong: Process / function / role / task / activity употребляются как синонимы.
@@ -1599,6 +1658,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-25]
   - id: te-087
     type: non_thing_as_system
     wrong: Целевой системой названа «комплекс эффектов».
@@ -1616,6 +1676,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-24, lr-oshibki-ponyatiy-26, lr-oshibki-ponyatiy-27]
   - id: te-088
     type: non_thing_as_system
     wrong: Система названа «сон» (с характеристикой «хороший»).
@@ -1633,6 +1694,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-25]
   - id: te-089
     type: non_thing_as_system
     wrong: «Целевой системой является этап автоматизации предприятия».
@@ -1650,6 +1712,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-25, lr-oshibki-ponyatiy-27]
   - id: te-090
     type: non_thing_as_system
     wrong: Предмет проекта назван «выпуск»/«операционный поток»; модель названа системой.
@@ -1685,6 +1748,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-24, lr-oshibki-ponyatiy-26]
   - id: te-092
     type: non_thing_as_system
     wrong: 'ИИ-подсказка: цепочку до «физического товара» опустить, «внимание» не физика; участник не понял.'
@@ -1703,6 +1767,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-26]
   - id: te-093
     type: non_thing_as_system
     wrong: Надсистема названа «отрасль … Автоматизации бизнес-процессов» (автоматизация как система).
@@ -1721,6 +1786,7 @@ entries:
     source_defect: false
     confidence: high
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-26]
   - id: te-094
     type: method_vs_description
     wrong: Метод ассоциируется с шаблоном/инструкцией; участник пишет, что «метода не существует, пока не начал копать», остались лишь описания.
@@ -1812,6 +1878,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-28, lr-oshibki-ponyatiy-29, lr-oshibki-ponyatiy-30]
   - id: te-099
     type: role_vs_position
     wrong: «Коммерческий директор» на 50% предприниматель, 30% менеджер, 20% инженер.
@@ -1830,6 +1897,7 @@ entries:
     source_defect: false
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-29]
   - id: te-100
     type: role_vs_position
     wrong: Студент и директор - роли. / Начальник смены - роль наравне с диспетчером.
@@ -1845,10 +1913,13 @@ entries:
     source_defect: true
     confidence: medium
     status: draft
+    trainer_task: [lr-oshibki-ponyatiy-28]
   - id: te-101
     type: role_vs_behavior
     wrong: Роль целевой системы названа «накормить» (борщ меняет состояние едока).
-    right: «роль – это система, вещь. Накормить – это поведение … Бег и бегун – разные объекты, у них разные типы.»
+    right: «Накормить» - действие (работа), а не роль. Роль - функциональное место, которое занимает исполнитель; исполнитель физичен.
+    source_says: «роль – это система, вещь. Накормить – это поведение … Бег и бегун – разные объекты, у них разные типы.»
+    resolution: решение пилота 2026-12-07 (роль не вещь; физичен исполнитель в роли); формулировка источника в задания не берётся
     kinds:
     - роль
     - система
@@ -1866,7 +1937,9 @@ entries:
   - id: te-102
     type: role_vs_behavior
     wrong: Функции (поведение) путают с ролями (объектами, у которых есть поведение); «выполняют».
-    right: «Функции::поведение путают с ролями::“объектами, у которых поведение”. Массово. … И ещё к этому сервис припутывается, тут вообще швах.»
+    right: Функция и поведение - не роль. Роль - функциональное место, у исполнителя которого (физичного объекта) есть поведение; «выполняет» исполнитель, а не роль.
+    source_says: «Функции::поведение путают с ролями::“объектами, у которых поведение”. Массово. … И ещё к этому сервис припутывается, тут вообще швах.»
+    resolution: решение пилота 2026-12-07 (роль не вещь; физичен исполнитель в роли); формулировка источника в задания не берётся
     kinds:
     - роль
     - функция/поведение
