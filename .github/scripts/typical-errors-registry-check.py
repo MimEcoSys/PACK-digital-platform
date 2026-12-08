@@ -13,7 +13,9 @@ from pathlib import Path
 
 import yaml
 
-REGISTRY = Path(__file__).resolve().parents[2] / "pack/digital-platform/typical-errors-registry.yaml"
+PACK_DIR = Path(__file__).resolve().parents[2] / "pack/digital-platform"
+REGISTRY = PACK_DIR / "typical-errors-registry.yaml"
+CONCEPT_KINDS = PACK_DIR / "concept-kinds-registry.yaml"
 ENTRY_FIELDS = ("id", "type", "wrong", "right", "kinds", "rule", "source", "origin", "confidence", "status")
 SOURCE_KINDS = {"club", "course", "fpf", "pack", "session", "bank", "chat"}
 STATUSES = {"draft", "confirmed", "retired"}
@@ -26,6 +28,7 @@ def load():
 
 def check_structure(doc):
     errors = []
+    allowed_kinds = {k["name"] for k in yaml.safe_load(CONCEPT_KINDS.read_text(encoding="utf-8"))["kinds"]}
     types = {}
     for t in doc["types"]:
         if t["slug"] in types:
@@ -54,6 +57,13 @@ def check_structure(doc):
             errors.append(f"{eid}: источник без вида или ссылки (правило 2)")
         if src.get("kind") == "club" and not (src.get("date") and src.get("author_of_fix")):
             errors.append(f"{eid}: запись из клуба без даты или автора поправки")
+        extra = [k for k in e.get("kinds", []) if k not in allowed_kinds]
+        if extra:
+            errors.append(f"{eid}: kinds вне словаря реестра понятий и родов: {extra} (правило 8; такие слова — в terms)")
+        if e.get("status") == "retired" and not e.get("retired_reason"):
+            errors.append(f"{eid}: retired без retired_reason")
+        if e.get("merged_into") and e["merged_into"] not in {x.get("id") for x in doc["entries"]}:
+            errors.append(f"{eid}: merged_into указывает на несуществующую запись")
         if e.get("source_says") and not e.get("resolution"):
             errors.append(f"{eid}: source_says без resolution (расхождение с источником требует решения)")
         for key in ("wrong", "right", "rule", "source_says"):
@@ -77,6 +87,8 @@ def coverage(doc, bank_dir):
     ids = {e["id"] for e in doc["entries"]}
     errors = []
     for e in doc["entries"]:
+        if e["status"] == "retired" and e.get("trainer_task"):
+            errors.append(f"{e['id']}: у снятой записи остались задания {e['trainer_task']}")
         for task_id in e.get("trainer_task") or []:
             if task_id not in tasks:
                 errors.append(f"{e['id']}: задание {task_id} не найдено в банке")
@@ -86,7 +98,7 @@ def coverage(doc, bank_dir):
                 errors.append(f"{t['id']}: ссылка на несуществующую запись {ref}")
     print(f"{'тип':42} {'записей':>8} {'confirmed':>10} {'с заданием':>11}")
     for slug in (t["slug"] for t in doc["types"]):
-        rows = [e for e in doc["entries"] if e["type"] == slug]
+        rows = [e for e in doc["entries"] if e["type"] == slug and e["status"] != "retired"]
         if rows:
             print(f"{slug:42} {len(rows):8} {sum(e['status']=='confirmed' for e in rows):10} {sum(bool(e.get('trainer_task')) for e in rows):11}")
     return errors
@@ -96,7 +108,11 @@ def main(argv):
     doc = load()
     errors = check_structure(doc)
     if "--coverage" in argv:
-        errors += coverage(doc, argv[argv.index("--coverage") + 1])
+        i = argv.index("--coverage")
+        if i + 1 >= len(argv):
+            print("ОШИБКА: после --coverage нужен путь к папке банка заданий (…/personal-development/trainer/bank)")
+            return 1
+        errors += coverage(doc, argv[i + 1])
     for line in errors:
         print("ОШИБКА:", line)
     print(f"typical-errors-registry: {len(doc['types'])} типов, {len(doc['entries'])} записей, нарушений {len(errors)}")
