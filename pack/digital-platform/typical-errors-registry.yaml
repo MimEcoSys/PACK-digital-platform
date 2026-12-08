@@ -895,6 +895,8 @@ entries:
   trainer_task:
   - lr-oshibki-ponyatiy-10
   - lr-oshibki-ponyatiy-29
+  - lr-oshibki-ponyatiy-45
+  - lr-oshibki-ponyatiy-46
 - id: te-035
   type: physical_action_of_description
   wrong: Модель маршрутизировала трафик. / Холон поддерживает температуру. / Дашборд принял решение.
@@ -928,6 +930,9 @@ entries:
   source_defect: false
   confidence: medium
   status: draft
+  trainer_task:
+  - lr-oshibki-ponyatiy-49
+  - lr-oshibki-ponyatiy-50
 - id: te-037
   type: word_vs_concept
   wrong: Процесс ничего не описывает / процесс описывает последовательность действий - без различения процесса и описания процесса.
@@ -963,6 +968,8 @@ entries:
   source_defect: false
   confidence: high
   status: draft
+  trainer_task:
+  - lr-oshibki-ponyatiy-41
 - id: te-039
   type: agent_vs_role
   wrong: Роли определяются по имени и типологии («интроверт»), а не по тому, что делает исполнитель в роли.
@@ -982,6 +989,8 @@ entries:
   status: draft
   source_says: «Роль определяется методом её работы, а не работа определяется “именем роли”. Главный вопрос не “кто ты” … а “что ты делаешь”».
   resolution: решение пилота 07.12.2026 (роль не вещь; физичен исполнитель в роли); формулировка источника не берётся
+  trainer_task:
+  - lr-oshibki-ponyatiy-42
 - id: te-040
   type: agent_vs_role
   wrong: Учитель, тренер, аналитик, геолог, плотник - исполнители; «инженер по бурению» - инструмент или должность в одном ряду с методами.
@@ -1184,6 +1193,9 @@ entries:
   status: draft
   also_sources:
   - *id005
+  trainer_task:
+  - lr-oshibki-ponyatiy-37
+  - lr-oshibki-ponyatiy-38
 - id: te-051
   type: document_vs_description
   wrong: Документ не является системой. / Книга - всегда лишь документ и никогда система.
@@ -1455,6 +1467,9 @@ entries:
   source_defect: false
   confidence: high
   status: draft
+  trainer_task:
+  - lr-oshibki-ponyatiy-39
+  - lr-oshibki-ponyatiy-40
 - id: te-066
   type: agent_vs_role
   wrong: Сделать из роли разновидность агента. / Роль - это агент. / Бот - агент (а не инструмент в роли Проводника).
@@ -1470,6 +1485,9 @@ entries:
   source_defect: true
   confidence: high
   status: draft
+  trainer_task:
+  - lr-oshibki-ponyatiy-41
+  - lr-oshibki-ponyatiy-42
 - id: te-067
   type: agent_vs_role
   wrong: Искусственный интеллект (технология) - агент / исполнитель роли / AI в списке исполнителей.
@@ -1501,6 +1519,8 @@ entries:
   source_defect: true
   confidence: medium
   status: draft
+  trainer_task:
+  - lr-oshibki-ponyatiy-42
 - id: te-069
   type: model_vs_reality
   wrong: В тексте бюджет то система, то описание предприятия; «убрать систему — бюджет».
@@ -2028,6 +2048,8 @@ entries:
   trainer_task:
   - lr-oshibki-ponyatiy-05
   - lr-oshibki-ponyatiy-06
+  - lr-oshibki-ponyatiy-43
+  - lr-oshibki-ponyatiy-44
 - id: te-095
   type: method_vs_description
   wrong: Студенты «угадывают» ответы про метод и его описание без работы с типами.
@@ -2064,6 +2086,9 @@ entries:
   - система-создатель
   - целевая система
   - момент времени
+  trainer_task:
+  - lr-oshibki-ponyatiy-47
+  - lr-oshibki-ponyatiy-48
 - id: te-097
   type: design_vs_run_time
   wrong: В графе создателей слишком много звеньев, они перепутались.
@@ -2085,6 +2110,8 @@ entries:
   - целевая система
   - design time
   - run time
+  trainer_task:
+  - lr-oshibki-ponyatiy-47
 - id: te-098
   type: role_vs_position
   wrong: «Должность сейчас не занята» — состояние роли финдиректора.
@@ -2174,6 +2201,8 @@ entries:
     ref: https://systemsworld.club/t/k-obsuzhdeniyu-ontiki-servisov-i-use-cases/4220/7
     date: '2024-02-14'
     author_of_fix: Анатолий Левенчук
+  trainer_task:
+  - lr-oshibki-ponyatiy-45
 - id: te-102
   type: role_vs_behavior
   wrong: Функции (поведение) путают с ролями (объектами, у которых есть поведение); «выполняют».
