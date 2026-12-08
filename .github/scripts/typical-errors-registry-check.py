@@ -19,6 +19,10 @@ CONCEPT_KINDS = PACK_DIR / "concept-kinds-registry.yaml"
 ENTRY_FIELDS = ("id", "type", "wrong", "right", "kinds", "rule", "source", "origin", "confidence", "status")
 SOURCE_KINDS = {"club", "course", "fpf", "pack", "session", "bank", "chat"}
 STATUSES = {"draft", "confirmed", "retired"}
+ORIGINS = {"found", "derived"}
+CONFIDENCE = {"high", "medium", "low"}
+TYPE_STATUSES = {None, "candidate"}
+MAX_QUOTE_WORDS = 25
 HANDLE = re.compile(r"(?<!\w)@\w{2,}|systemsworld\.club/u/")
 
 
@@ -34,6 +38,8 @@ def check_structure(doc):
         if t["slug"] in types:
             errors.append(f"тип {t['slug']} повторяется")
         types[t["slug"]] = t
+        if t.get("status") not in TYPE_STATUSES:
+            errors.append(f"тип {t['slug']}: статус {t.get('status')} не из {sorted(map(str, TYPE_STATUSES))}")
         for key in ("name", "test", "rule"):
             if not t.get(key):
                 errors.append(f"тип {t['slug']}: нет поля {key} (правило 1: тип без проверочного вопроса не заводится)")
@@ -50,6 +56,11 @@ def check_structure(doc):
         seen.add(eid)
         if e.get("type") not in types:
             errors.append(f"{eid}: неизвестный тип {e.get('type')}")
+        if e.get("origin") not in ORIGINS or e.get("confidence") not in CONFIDENCE:
+            errors.append(f"{eid}: origin или confidence вне допустимых значений")
+        quote = str(e.get("source_says", ""))
+        if len(quote.split()) > MAX_QUOTE_WORDS:
+            errors.append(f"{eid}: цитата source_says длиннее {MAX_QUOTE_WORDS} слов (правило 3)")
         if e.get("status") not in STATUSES:
             errors.append(f"{eid}: статус {e.get('status')} не из {sorted(STATUSES)}")
         src = e.get("source") or {}
@@ -62,8 +73,13 @@ def check_structure(doc):
             errors.append(f"{eid}: kinds вне словаря реестра понятий и родов: {extra} (правило 8; такие слова — в terms)")
         if e.get("status") == "retired" and not e.get("retired_reason"):
             errors.append(f"{eid}: retired без retired_reason")
-        if e.get("merged_into") and e["merged_into"] not in {x.get("id") for x in doc["entries"]}:
-            errors.append(f"{eid}: merged_into указывает на несуществующую запись")
+        target = e.get("merged_into")
+        if target:
+            by_id = {x.get("id"): x for x in doc["entries"]}
+            if target not in by_id:
+                errors.append(f"{eid}: merged_into указывает на несуществующую запись")
+            elif by_id[target].get("status") == "retired":
+                errors.append(f"{eid}: слита в снятую запись {target}")
         if e.get("source_says") and not e.get("resolution"):
             errors.append(f"{eid}: source_says без resolution (расхождение с источником требует решения)")
         for key in ("wrong", "right", "rule", "source_says"):
@@ -71,6 +87,9 @@ def check_structure(doc):
                 errors.append(f"{eid}: в поле {key} ник или ссылка на участника клуба (правило 4)")
     decided = {d["date"] for d in doc.get("decisions", [])}
     for d in doc.get("decisions", []):
+        for slug in d.get("affects_types", []):
+            if slug not in types:
+                errors.append(f"решение {d['date']}: тип {slug} не найден")
         for ref in d.get("affects", []):
             if ref not in seen:
                 errors.append(f"решение {d['date']}: запись {ref} не найдена")
@@ -92,10 +111,13 @@ def coverage(doc, bank_dir):
         for task_id in e.get("trainer_task") or []:
             if task_id not in tasks:
                 errors.append(f"{e['id']}: задание {task_id} не найдено в банке")
+    listed = {e["id"]: set(e.get("trainer_task") or []) for e in doc["entries"]}
     for t in tasks.values():
         for ref in re.findall(r"te-\d{3}", str((t.get("provenance") or {}).get("source_ref", ""))):
             if ref not in ids:
                 errors.append(f"{t['id']}: ссылка на несуществующую запись {ref}")
+            elif t["id"] not in listed[ref]:
+                errors.append(f"{t['id']}: ссылается на {ref}, а запись задание не перечисляет (trainer_task)")
     print(f"{'тип':42} {'записей':>8} {'confirmed':>10} {'с заданием':>11}")
     for slug in (t["slug"] for t in doc["types"]):
         rows = [e for e in doc["entries"] if e["type"] == slug and e["status"] != "retired"]
