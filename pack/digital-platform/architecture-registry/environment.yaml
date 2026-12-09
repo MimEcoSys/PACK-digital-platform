@@ -105,6 +105,9 @@ environment:
   - ChatGPT
   - кабинет компаний OpenAI
   purpose: чат вендора и кабинет компаний OpenAI, где работает агент компании Aisystant (заявка И-110)
+- id: Qdrant
+  aliases: []
+  purpose: внешнее векторное хранилище; в нём лежит коллекция methods Библиотеки методов
 sites:
 - id: Backblaze B2
 - id: ChatGPT (OpenAI)
@@ -113,6 +116,7 @@ sites:
 - id: Kubernetes через werf
 - id: Neon
 - id: Nomad
+- id: Qdrant
 - id: Railway
 - id: VK Cloud
 - id: VS Code пользователя

@@ -51,7 +51,19 @@ performs:
   when: по вызову инструмента
 - module: learning-context-service
   subsystem: portrait-keeper
-  when: не установлено
+  when: по вызову инструментов learning_ctx_ через шлюз
+- module: notification-center
+  subsystem: herald
+  when: при выпуске отправления и по напоминаниям (перевод напоминаний — РП-568 Ф19)
+- module: method-library
+  subsystem: librarian
+  when: по вызову инструментов search и read
+- module: methods-vector-collection
+  subsystem: librarian
+  when: при поиске и чтении
+- module: payment-service
+  subsystem: cashier
+  when: не установлено (реальных платежей не принимает, 08.12.2026)
 - module: iwe-profiler
   subsystem: portrait-keeper
   when: раз в сутки в 04:30 по Москве
@@ -127,9 +139,6 @@ performs:
 - module: user-profile-service
   subsystem: gatekeeper
   when: не установлено
-- module: bridge-scope-service
-  subsystem: gatekeeper
-  when: перед операцией записи агента в репозиторий пользователя
 - module: Ory
   subsystem: gatekeeper
   when: при входе и выдаче токенов
@@ -751,9 +760,12 @@ calls:
   - from: user-profile-service
     to: aist_bot_newarchitecture
     verb: обращается
-  - from: bridge-scope-service
-    to: db:indicators
-    verb: обращается
+  - from: gateway-mcp
+    to: notification-center
+    verb: вызывает
+  - from: method-library
+    to: methods-vector-collection
+    verb: читает
   - from: mentorship-service
     to: 'Neon: проект mentorship'
     verb: обращается
@@ -862,7 +874,7 @@ deployed:
   - module: digital-twin-mcp
     site: Cloudflare Workers
   - module: learning-context-service
-    site: не установлено
+    site: Railway
   - module: iwe-profiler
     site: tsekh-1
   - module: iwe-stage-evaluator
@@ -876,7 +888,7 @@ deployed:
   - module: activity-hub
     site: Railway
   - module: bridge-2-events-poller
-    site: Railway
+    site: tsekh-1
   - module: multi-domain-projection-worker
     site: Railway
   - module: fsm-mcp
@@ -913,7 +925,13 @@ deployed:
     site: Railway
   - module: user-profile-service
     site: Railway
-  - module: bridge-scope-service
+  - module: notification-center
+    site: Railway
+  - module: method-library
+    site: Cloudflare Workers
+  - module: methods-vector-collection
+    site: Qdrant
+  - module: payment-service
     site: не установлено
   - module: Ory
     site: VK Cloud
@@ -1176,7 +1194,7 @@ deployed:
   - module: personal-guide-update
     site: машина пользователя
   - module: lms-identity-etl
-    site: машина пользователя
+    site: tsekh-1
   - module: lms-subscription-reconciler
     site: машина пользователя
   - module: chatgpt-company-agent
