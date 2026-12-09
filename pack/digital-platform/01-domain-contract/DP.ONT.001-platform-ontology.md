@@ -181,6 +181,7 @@ related:
 | W-рефлексия | W-reflection | — | DP.METHOD.053 | пилот, 2026-11-09 |
 | Активный вывод | Active Inference | имя теории, не переводить | DP.METHOD.053 | пилот, 2026-11-09 |
 | Выпускающий | Release Owner | не «Release Issuer» | DP.ROLE.120 | пилот, 2026-11-07 |
+| Библиотека методов | Method Library | — | DP.METHOD.263 | пилот, 2026-12-09 |
 
 ---
 
