@@ -18,7 +18,7 @@ generator: .github/scripts/architecture-registry.py
 | gatekeeper | Привратник |  | платформа | существует | устанавливает личность, тариф и права |
 | tool-dispatcher | Диспетчер инструментов |  | платформа | существует | принимает вызовы MCP и передаёт их нужному бэкенду |
 | shared-knowledge-provider | Поставщик общих знаний |  | платформа | существует | ищет и выдаёт паки, руководства, понятия |
-| librarian | Библиотекарь |  | платформа | проектируется | хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md) |
+| librarian | Библиотекарь |  | платформа | существует | хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md) |
 | personal-knowledge-keeper | Хранитель личных знаний |  | платформа | существует | индексирует и отдаёт личные и командные источники |
 | portrait-keeper | Держатель портрета |  | платформа | существует | хранит характеристики и ступень человека |
 | path-guide | Проводник по пути |  | платформа | существует | ведёт человека: онбординг, чек-лист, руководство, тренажёр |
@@ -89,7 +89,7 @@ generator: .github/scripts/architecture-registry.py
 | event-gateway | event-gateway | event-gateway (приёмник событий) | программа | платформа | существует | Единственный писатель событий в learning.domain_event: проверяет источник, подпись и запрет персональных полей. |
 | trace-accountant | trace-accountant |  | программа | платформа | существует | Принимает следы работы агентов, пишет в domain_event или в заглушки при отсутствии согласия, сверяет записи. |
 | activity-hub | activity-hub |  | программа | платформа | существует | Собирает события активности (GitHub, WakaTime, LMS), считает стадии и когнитивные справки, хранит счёт в Neon. |
-| bridge-2-events-poller | bridge-2-events-poller |  | программа | платформа | существует | Опрашивает legacy LMS (PostgreSQL, чтение) и отправляет события в event-gateway. |
+| bridge-2-events-poller | bridge-2-events-poller |  | программа | платформа | существует | Опрашивает legacy LMS (PostgreSQL, чтение) через туннель wg-lms и отправляет события в event-gateway; с 06.12.2026 работает на tsekh-1 (до того — Railway). |
 | multi-domain-projection-worker | multi-domain-projection-worker |  | программа | платформа | существует | Переносит события из learning.domain_event в БД persona, subscription, indicators, rewards по правилам projection_rules. |
 | fsm-mcp | fsm-mcp | fsm-mcp (Ассистент Ученика) | программа | платформа | существует | Выдаёт инструкции по состоянию ученика через конечный автомат; содержит неподключённый модуль проверки результата опроса. |
 | simulator-proxy | simulator-proxy |  | программа | платформа | существует | Передаёт запросы с simulator.aisystant.com в программу simulator-lab. |
@@ -108,7 +108,6 @@ generator: .github/scripts/architecture-registry.py
 | agent-status-service | agent-status-service |  | программа | платформа | существует | Доска статусов агентов: кто работает, над чем и с какими файлами. |
 | hermes-agent | hermes-agent | hermes-agent (рантайм Hermes) | программа | платформа | существует | Исполняет hermes_chat: вызывает модель через OpenRouter и хранит память диалога. |
 | user-profile-service | user-profile-service |  | программа | платформа | существует | Профиль, тариф, статус GitHub и ключи моделей пользователя (BYOK); уведомляет бота. |
-| bridge-scope-service | bridge-scope-service |  | программа | платформа | существует | Проверяет права агента на запись в репозиторий пользователя перед операцией; применяет защиту строк (RLS). |
 | Ory | Ory | Ory (Hydra, Kratos); Ory Hydra; Ory Kratos | набор программ | платформа | существует | Единая учётная запись и OAuth-сервер платформы: вход, токены, идентичности. |
 | mentorship-service | mentorship-service |  | программа | платформа | существует | Собирает карточку участника для наставника и хранит заметки наставника. |
 | chat-analyst-service | chat-analyst-service | chat-analyst-service (аналитик чата) | программа | платформа | существует | Собирает сообщения закрытых Telegram-чатов, формирует дайджест и статистику для администратора чата. |
@@ -264,9 +263,13 @@ generator: .github/scripts/architecture-registry.py
 | image-bot | image-bot |  | программа | платформа | существует | окно службы картинок в Zulip (РП-614) |
 | image-tunnel | image-tunnel |  | программа | платформа | существует | туннель Cloudflare image.aisystant.ai к службе картинок (РП-614) |
 | personal-guide-update | personal-guide-update |  | программа | платформа | существует | обновляет персональные руководства; временный экземпляр платформы на Mac автора |
-| lms-identity-etl | lms-identity-etl |  | программа | платформа | существует | переносит учётные данные из legacy LMS; временный экземпляр платформы на Mac автора |
+| lms-identity-etl | lms-identity-etl |  | программа | платформа | существует | переносит учётные записи из legacy LMS в базу persona раз в минуту через туннель wg-lms; временный экземпляр платформы на tsekh-1 (с 07.12.2026, до того — Mac автора); перенос в VK Cloud — РП-542 Ф9 |
 | lms-subscription-reconciler | lms-subscription-reconciler |  | программа | платформа | существует | сверяет подписки legacy LMS с платформой; временный экземпляр платформы на Mac автора |
 | chatgpt-company-agent | агент компании Aisystant в ChatGPT | агент компании в ChatGPT | программа | платформа | существует | настроенный экземпляр агента OpenAI для компаний с нашими текстами (инструкция, сведения, стартовые вопросы): рассказывает гостю об экосистеме и ведёт к следующему шагу; программа и кабинет компаний (интерфейс публикации и управления) — сервис OpenAI, система окружения |
+| notification-center | notification-center | Центр уведомлений | программа | платформа | существует | держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; с 06.12.2026 через него идут все напоминания; инструменты шлюза с префиксом notifications_ |
+| method-library | method-library | Библиотека методов MCP (lib.aisystant.ai/mcp) | программа | платформа | существует | открытый MCP только на чтение: поиск (search) и чтение (read) описаний методов собрания «Библиотека методов» по выпускам; поиск сочетает смысловой (эмбеддинги OpenAI) и словарный; без аккаунта |
+| methods-vector-collection | коллекция methods в Qdrant |  | хранилище | платформа | существует | векторы описаний методов для смыслового поиска Библиотеки методов; программа читает её ключом только на чтение |
+| payment-service | payment-service |  | программа | платформа | существует | новый платёжный сервис (разработчик — Дима); на 08.12.2026 реальных платежей не принимает; место в общей схеме платежей и состав первого переноса в VK согласуются в РП-542 |
 
 ## Системы окружения
 
@@ -299,6 +302,7 @@ generator: .github/scripts/architecture-registry.py
 | PyPI |  | поставка зависимостей и образов |
 | ghcr.io |  | поставка зависимостей и образов |
 | ChatGPT (OpenAI) | ChatGPT; кабинет компаний OpenAI | чат вендора и кабинет компаний OpenAI, где работает агент компании Aisystant (заявка И-110) |
+| Qdrant |  | внешнее векторное хранилище; в нём лежит коллекция methods Библиотеки методов |
 
 ## Работает на: подсистема → модули
 
@@ -340,6 +344,7 @@ generator: .github/scripts/architecture-registry.py
 | Кассир | db:platform | не установлено |
 | Кассир | payment-receiver | на уведомление ЮKassa о платеже |
 | Кассир | payment-registry | не установлено |
+| Кассир | payment-service | не установлено (реальных платежей не принимает, 08.12.2026) |
 | Контролёр ясности | response-clarity-hook.sh | при остановке |
 | Контролёр ясности | style-check-text.sh | при проверке реплик напарников |
 | Загрузчик контекста | claude-code | при старте сессии читает инструкции и память |
@@ -363,13 +368,13 @@ generator: .github/scripts/architecture-registry.py
 | Учётчик событий | multi-domain-projection-worker | не установлено |
 | Учётчик событий | trace-accountant | когда принимает след работы агента |
 | Привратник | Ory | при входе и выдаче токенов |
-| Привратник | bridge-scope-service | перед операцией записи агента в репозиторий пользователя |
 | Привратник | gateway-mcp | не установлено |
 | Привратник | user-profile-service | не установлено |
 | Сторож исправности | OBSERVABILITY_STATE | не установлено |
 | Сторож исправности | observability-webhook | на вебхук инцидента и раз в минуту |
 | Сторож исправности | status-proxy | когда открывают status.aisystant.com |
 | Вестник | aist_bot_newarchitecture | не установлено |
+| Вестник | notification-center | при выпуске отправления и по напоминаниям (с 06.12.2026 все напоминания идут через него) |
 | Техосмотрщик | claude-code | по вызову скилла audit-installation |
 | Техосмотрщик | iwe-audit.sh | по вызову скилла audit-installation |
 | Собеседник | iwe-interlocutor | по сообщению человека в окне разговора и по собственной инициативе (проектируется) |
@@ -381,6 +386,8 @@ generator: .github/scripts/architecture-registry.py
 | Маршрутизатор знаний | capture-bus.sh | на вызовах инструментов |
 | Маршрутизатор знаний | claude-code | когда агент по протоколу записывает знание |
 | Маршрутизатор знаний | extractor.sh | по расписанию и по вызову: разбор входящих, аудит паков |
+| Библиотекарь | method-library | по вызову инструментов search и read |
+| Библиотекарь | methods-vector-collection | при смысловом поиске |
 | Рабочее место наставника | Neon: проект mentorship | не установлено |
 | Рабочее место наставника | chat-analyst-service | не установлено |
 | Рабочее место наставника | mentorship-service | не установлено |
@@ -406,7 +413,7 @@ generator: .github/scripts/architecture-registry.py
 | Держатель портрета | iwe-profiler | раз в сутки в 04:30 по Москве |
 | Держатель портрета | iwe-stage-controller | не установлено |
 | Держатель портрета | iwe-stage-evaluator | не установлено |
-| Держатель портрета | learning-context-service | не установлено |
+| Держатель портрета | learning-context-service | по вызову инструментов learning_ctx_ через шлюз |
 | Почтальон | aist_bot_newarchitecture | на каждое поручение доставки в Telegram |
 | Почтальон | wp-inbox.sh | когда сессия передаёт запись в ящик другого РП |
 | Контролёр реестров | iwe-drift.sh | по расписанию и по вызову |
@@ -484,18 +491,19 @@ generator: .github/scripts/architecture-registry.py
 |---|---|
 | Backblaze B2 | Backblaze B2 бакет |
 | ChatGPT (OpenAI) | chatgpt-company-agent |
-| Cloudflare Workers | OBSERVABILITY_STATE, REFRESH_TOKEN_KV, TokenRefreshCoalescer, db:open-tserenov-com, digital-twin-mcp, event-gateway, fsm-mcp, full-ingest-batches, gateway-mcp, guides-mcp, knowledge-mcp, observability-webhook, open-tserenov-com, payment-receiver, personal-knowledge-mcp, reindex, simulator-proxy, status-proxy |
+| Cloudflare Workers | OBSERVABILITY_STATE, REFRESH_TOKEN_KV, TokenRefreshCoalescer, db:open-tserenov-com, digital-twin-mcp, event-gateway, fsm-mcp, full-ingest-batches, gateway-mcp, guides-mcp, knowledge-mcp, method-library, observability-webhook, open-tserenov-com, payment-receiver, personal-knowledge-mcp, reindex, simulator-proxy, status-proxy |
 | GitHub Actions | translate-sync |
 | Kubernetes через werf | SystemsSchool_bot |
 | Neon | Neon: проект aisystant, Neon: проект mentorship, db:community, db:health, db:indicators, db:journal, db:knowledge, db:lead, db:learning, db:payment, db:persona, db:platform, db:publication, db:reference, db:rewards, db:secrets, db:subscription |
 | Nomad | ssm2025 |
-| Railway | Directus, Metabase, Railway Postgres, activity-hub, agent-runner, agent-status-service, aist_bot_newarchitecture, bridge-2-events-poller, checklist-mcp, db:railway-bot_data, db:railway-directus, db:railway-fsm, db:railway-railway, github-integration-service, hermes-agent, iwe-guide-web, iwe-llm-proxy, litellm, mentorship-service, multi-domain-projection-worker, simulator-lab, trace-accountant, user-profile-service |
+| Qdrant | methods-vector-collection |
+| Railway | Directus, Metabase, Railway Postgres, activity-hub, agent-runner, agent-status-service, aist_bot_newarchitecture, checklist-mcp, db:railway-bot_data, db:railway-directus, db:railway-fsm, db:railway-railway, github-integration-service, hermes-agent, iwe-guide-web, iwe-llm-proxy, learning-context-service, litellm, mentorship-service, multi-domain-projection-worker, notification-center, simulator-lab, trace-accountant, user-profile-service |
 | VK Cloud | Ory, open.system-school.ru, plus.system-school.ru, system-school.ru |
 | VS Code пользователя | DS-iwe-session-trigger, DS-iwe-wp-panel, vscode-wakatime |
-| tsekh-1 | PostgreSQL 16 с pgvector на tsekh-1, better-stack-heartbeat, bitcoind-ots-verify, club-publisher-poll, day-open-pipeline-watchdog, image-bot, image-service, image-tunnel, iwe-activity-hub-sync, iwe-dashboard-nightly-writer, iwe-engagement-collector-full, iwe-notification-center-canary, iwe-notification-center-counter, iwe-onboarding-controller, iwe-prefetch-knowledge-snapshot, iwe-profiler, iwe-render-pilot-guides, iwe-stage-controller, iwe-stage-evaluator, payment-registry, restic |
+| tsekh-1 | PostgreSQL 16 с pgvector на tsekh-1, better-stack-heartbeat, bitcoind-ots-verify, bridge-2-events-poller, club-publisher-poll, day-open-pipeline-watchdog, image-bot, image-service, image-tunnel, iwe-activity-hub-sync, iwe-dashboard-nightly-writer, iwe-engagement-collector-full, iwe-notification-center-canary, iwe-notification-center-counter, iwe-onboarding-controller, iwe-prefetch-knowledge-snapshot, iwe-profiler, iwe-render-pilot-guides, iwe-stage-controller, iwe-stage-evaluator, lms-identity-etl, payment-registry, restic |
 | браузер пользователя | iwe-browser-extension |
-| машина пользователя | add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-audit.sh, iwe-drift.sh, iwe-grep-secret.sh, iwe-prefetch-knowledge-snapshot, iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl, lms-subscription-reconciler, local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, personal-guide-update, post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
-| не установлено | aisystant-com, bridge-scope-service, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, learning-context-service, open.aisystant.com |
+| машина пользователя | add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-audit.sh, iwe-drift.sh, iwe-grep-secret.sh, iwe-prefetch-knowledge-snapshot, iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-subscription-reconciler, local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, personal-guide-update, post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
+| не установлено | aisystant-com, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, open.aisystant.com, payment-service |
 
 ## Обращается к (DP.ARCH.001 §5.1 «Обращается к» (снято 01.11.2026), §10 и проба пути оплаты; «обращается» — направление не уточнено)
 
@@ -564,7 +572,8 @@ generator: .github/scripts/architecture-registry.py
 | user-profile-service | читает | db:subscription |
 | user-profile-service | вызывает | Ory |
 | user-profile-service | обращается | aist_bot_newarchitecture |
-| bridge-scope-service | обращается | db:indicators |
+| gateway-mcp | вызывает | notification-center |
+| method-library | читает | methods-vector-collection |
 | mentorship-service | обращается | Neon: проект mentorship |
 | mentorship-service | читает | Aisystant LMS |
 | iwe-llm-proxy | обращается | litellm |
@@ -610,11 +619,11 @@ generator: .github/scripts/architecture-registry.py
 - **iwe-profiler**: по записанным связям ничего
 - **iwe-stage-evaluator**: по записанным связям ничего
 - **iwe-stage-controller**: по записанным связям ничего
-- **event-gateway**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет event-gateway); bridge-2-events-poller (вызывает event-gateway); bridge-scope-service (читает db:indicators, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет event-gateway); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); multi-domain-projection-worker (читает db:learning, куда пишет event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
+- **event-gateway**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет event-gateway); bridge-2-events-poller (вызывает event-gateway); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет event-gateway); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); multi-domain-projection-worker (читает db:learning, куда пишет event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
 - **trace-accountant**: по записанным связям ничего
-- **activity-hub**: agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет activity-hub); bridge-2-events-poller (вызывает event-gateway); bridge-scope-service (читает db:indicators, куда пишет multi-domain-projection-worker); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет activity-hub); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (вызывает activity-hub); iwe-stage-evaluator (вызывает activity-hub); kimi-adapter (вызывает gateway-mcp); learning-context-service (читает db:learning, куда пишет activity-hub); multi-domain-projection-worker (читает db:learning, куда пишет activity-hub); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет activity-hub); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
+- **activity-hub**: agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет activity-hub); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет activity-hub); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (вызывает activity-hub); iwe-stage-evaluator (вызывает activity-hub); kimi-adapter (вызывает gateway-mcp); learning-context-service (читает db:learning, куда пишет activity-hub); multi-domain-projection-worker (читает db:learning, куда пишет activity-hub); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет activity-hub); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
 - **bridge-2-events-poller**: по записанным связям ничего
-- **multi-domain-projection-worker**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:indicators, куда пишет multi-domain-projection-worker); bridge-2-events-poller (вызывает event-gateway); bridge-scope-service (читает db:indicators, куда пишет multi-domain-projection-worker); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (читает db:subscription, куда пишет multi-domain-projection-worker); ЮKassa (вызывает payment-receiver)
+- **multi-domain-projection-worker**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:indicators, куда пишет multi-domain-projection-worker); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (читает db:subscription, куда пишет multi-domain-projection-worker); ЮKassa (вызывает payment-receiver)
 - **fsm-mcp**: по записанным связям ничего
 - **simulator-proxy**: по записанным связям ничего
 - **checklist-mcp**: по записанным связям ничего
@@ -630,7 +639,6 @@ generator: .github/scripts/architecture-registry.py
 - **agent-status-service**: по записанным связям ничего
 - **hermes-agent**: по записанным связям ничего
 - **user-profile-service**: по записанным связям ничего
-- **bridge-scope-service**: по записанным связям ничего
 - **Ory**: TokenRefreshCoalescer (вызывает Ory); agent-status-service (вызывает Ory); fsm-mcp (вызывает Ory); kimi-adapter (вызывает Ory); trace-accountant (вызывает Ory); user-profile-service (вызывает Ory)
 - **mentorship-service**: по записанным связям ничего
 - **chat-analyst-service**: по записанным связям ничего
@@ -765,6 +773,9 @@ generator: .github/scripts/architecture-registry.py
 - **lms-identity-etl**: по записанным связям ничего
 - **lms-subscription-reconciler**: по записанным связям ничего
 - **chatgpt-company-agent**: по записанным связям ничего
+- **notification-center**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает notification-center); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **method-library**: по записанным связям ничего
+- **payment-service**: по записанным связям ничего
 
 ## Путь 10: Участник оплачивает подписку (ветка ЮKassa, DP.ARCH.001 §10)
 
@@ -796,7 +807,6 @@ flowchart LR
 - **guides-mcp**: Neon: knowledge_chunk с source=docs-courses; Neon (knowledge_chunk с source=docs-courses)
 - **open-tserenov-com**: D1; бандл корпуса
 - **open.system-school.ru**: бандл корпуса FPF
-- **personal-knowledge-mcp**: bridge-scope-serv
 - **digital-twin-mcp**: Neon: DATABASE_URL; Neon (DATABASE_URL); проверка токенов Ory и подписи шлюза (GATEWAY_JWKS_URL)
 - **learning-context-service**: Neon: DATABASE_URL
 - **event-gateway**: Neon: переменные DATABASE_URL_LEARNING, DATABASE_URL_PERS
@@ -811,7 +821,6 @@ flowchart LR
 - **observability-webhook**: KV
 - **payment-receiver**: Neon: схема finance, FINTECH_DB_SCHEMA; Neon (схема finance, FINTECH_DB_SCHEMA); пересылка на FORWARD_URL
 - **agent-runner**: Neon: личная БД знаний
-- **bridge-scope-service**: Neon: DATABASE_URL
 - **mentorship-service**: chec
 - **chat-analyst-service**: собственная БД архива; LiteLLM/OpenRouter (в коде найдены упоминания)
 - **iwe-llm-proxy**: Neon: proxy_calls, usage_cache; Neon (proxy_calls, usage_cache)
@@ -858,6 +867,7 @@ flowchart LR
 
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
+- {'bridge-scope-service — выведен 17.06.2026': 'защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)'}
 
 ## Обратная сверка собранных таблиц DP.ARCH.001 со справочниками
 

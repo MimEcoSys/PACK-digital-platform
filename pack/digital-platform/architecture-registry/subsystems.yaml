@@ -23,7 +23,7 @@ subsystems:
   name: Библиотекарь
   aliases: []
   system: платформа
-  status: проектируется
+  status: существует
   purpose: хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md)
 - id: personal-knowledge-keeper
   name: Хранитель личных знаний

@@ -3,6 +3,7 @@ source: DP.ARCH.001 §4.1, §5.1, §5.3, §11.1а, PACK-digital-platform origin/
 excluded:
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
+- bridge-scope-service — выведен 17.06.2026: защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)
 modules:
 - id: gateway-mcp
   name: gateway-mcp
@@ -122,8 +123,6 @@ modules:
   aliases:
   - personal-knowledge-mcp (воркер личных знаний)
   purpose: 'Личные источники пользователя: поиск, запись, переиндексация личных репозиториев; применяет защиту записи по правам.'
-  calls_unresolved:
-  - bridge-scope-serv
 - id: reindex
   name: reindex
   kind: очередь
@@ -220,7 +219,7 @@ modules:
   system: платформа
   status: существует
   aliases: []
-  purpose: Опрашивает legacy LMS (PostgreSQL, чтение) и отправляет события в event-gateway.
+  purpose: Опрашивает legacy LMS (PostgreSQL, чтение) через туннель wg-lms и отправляет события в event-gateway; с 06.12.2026 работает на tsekh-1 (до того — Railway).
 - id: multi-domain-projection-worker
   name: multi-domain-projection-worker
   kind: программа
@@ -387,15 +386,6 @@ modules:
   status: существует
   aliases: []
   purpose: Профиль, тариф, статус GitHub и ключи моделей пользователя (BYOK); уведомляет бота.
-- id: bridge-scope-service
-  name: bridge-scope-service
-  kind: программа
-  system: платформа
-  status: существует
-  aliases: []
-  purpose: Проверяет права агента на запись в репозиторий пользователя перед операцией; применяет защиту строк (RLS).
-  calls_unresolved:
-  - 'Neon: DATABASE_URL'
 - id: Ory
   name: Ory
   kind: набор программ
@@ -1635,8 +1625,8 @@ modules:
   kind: программа
   system: платформа
   status: существует
-  purpose: 'переносит учётные данные из legacy LMS; временный экземпляр платформы на Mac автора'
-  source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); задание launchd на Mac автора, назначение по имени задания, код не проверен
+  purpose: 'переносит учётные записи из legacy LMS в базу persona раз в минуту через туннель wg-lms; временный экземпляр платформы на tsekh-1 (с 07.12.2026, до того — Mac автора); перенос в VK Cloud — РП-542 Ф9'
+  source: РП-611 по заявке И-112; переезд на tsekh-1 — iwe-server-config modules/lms-identity-etl.nix (a5a81f1), сверка РП-73 Ф8 09.12.2026
   no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: lms-subscription-reconciler
   name: lms-subscription-reconciler
@@ -1654,3 +1644,37 @@ modules:
   aliases: [агент компании в ChatGPT]
   purpose: 'настроенный экземпляр агента OpenAI для компаний с нашими текстами (инструкция, сведения, стартовые вопросы): рассказывает гостю об экосистеме и ведёт к следующему шагу; программа и кабинет компаний (интерфейс публикации и управления) — сервис OpenAI, система окружения'
   source: РП-611 по заявке И-110 (РП-589 Ф27, inbox/WP-589/f27-business-agent/), опубликован 30.11.2026
+- id: notification-center
+  name: notification-center
+  kind: программа
+  system: платформа
+  status: существует
+  aliases:
+  - Центр уведомлений
+  purpose: 'держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; с 06.12.2026 через него идут все напоминания; инструменты шлюза с префиксом notifications_'
+  source: 'gateway-mcp src/backend-registry.public.ts (запись notification-center, Railway); MimEcoSys/notification-center; РП-568; сверка РП-73 Ф8 09.12.2026'
+- id: method-library
+  name: method-library
+  kind: программа
+  system: платформа
+  status: существует
+  aliases:
+  - Библиотека методов MCP (lib.aisystant.ai/mcp)
+  purpose: 'открытый MCP только на чтение: поиск (search) и чтение (read) описаний методов собрания «Библиотека методов» по выпускам; поиск сочетает смысловой (эмбеддинги OpenAI) и словарный; без аккаунта'
+  source: 'aisystant/method-library: wrangler.toml (воркер method-library, маршрут lib.aisystant.ai), README; РП-620; сверка РП-73 Ф8 09.12.2026'
+- id: methods-vector-collection
+  name: коллекция methods в Qdrant
+  kind: хранилище
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'векторы описаний методов для смыслового поиска Библиотеки методов; программа читает её ключом только на чтение'
+  source: 'aisystant/method-library wrangler.toml (QDRANT_COLLECTION = "methods"); сверка РП-73 Ф8 09.12.2026'
+- id: payment-service
+  name: payment-service
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'новый платёжный сервис (разработчик — Дима); на 08.12.2026 реальных платежей не принимает; место в общей схеме платежей и состав первого переноса в VK согласуются в РП-542'
+  source: 'MimEcoSys/payment-service; РП-542 (ответ Димы 07–08.12.2026); место работы не установлено; сверка РП-73 Ф8 09.12.2026'

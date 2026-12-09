@@ -357,20 +357,20 @@ flowchart LR
 <!-- architecture-registry:begin 4.1 -->
 | Подсистема | Что делает для целого | Модули |
 | --- | --- | --- |
-| Привратник | устанавливает личность, тариф и права | user-profile-service, bridge-scope-service, Ory, gateway-mcp |
+| Привратник | устанавливает личность, тариф и права | user-profile-service, Ory, gateway-mcp |
 | Диспетчер инструментов | принимает вызовы MCP и передаёт их нужному бэкенду | gateway-mcp, TokenRefreshCoalescer, REFRESH_TOKEN_KV, kimi-adapter |
 | Поставщик общих знаний | ищет и выдаёт паки, руководства, понятия | knowledge-mcp, full-ingest-batches, guides-mcp, open-tserenov-com, D1 open-tserenov-com, open.system-school.ru, open.aisystant.com, plus.system-school.ru |
-| Библиотекарь | хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md) | нет (подсистема проектируется) |
+| Библиотекарь | хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md) | method-library, коллекция methods в Qdrant |
 | Хранитель личных знаний | индексирует и отдаёт личные и командные источники | personal-knowledge-mcp, reindex, github-integration-service |
 | Держатель портрета | хранит характеристики и ступень человека | digital-twin-mcp, learning-context-service, iwe-profiler, iwe-stage-evaluator, iwe-stage-controller |
 | Проводник по пути | ведёт человека: онбординг, чек-лист, руководство, тренажёр | fsm-mcp, simulator-proxy, checklist-mcp, iwe-guide-web, simulator-lab, iwe-onboarding-controller, iwe-render-pilot-guides |
 | Учётчик событий | принимает события и раскладывает их по базам, начисляет баллы | event-gateway, trace-accountant, activity-hub, bridge-2-events-poller, multi-domain-projection-worker |
-| Кассир | принимает платежи и ведёт подписки | payment-receiver, payment-registry, Neon: БД platform, Directus |
+| Кассир | принимает платежи и ведёт подписки | payment-service, payment-receiver, payment-registry, Neon: БД platform, Directus |
 | Рабочее место наставника | даёт наставнику карточку участника и разбор чата | mentorship-service, chat-analyst-service, Neon: проект mentorship |
 | Исполнитель серверных агентов | выполняет работу агентов по поручению и расписанию | agent-runner, agent-status-service, hermes-agent |
 | Раздатчик моделей | проверяет лимит и передаёт вызовы моделям | iwe-llm-proxy, litellm |
 | Собеседник в мессенджере | ведёт диалог с человеком в Telegram | aist_bot_newarchitecture, SystemsSchool_bot |
-| Вестник | доставляет уведомления всем пользователям по правилам платформы и по своим правилам человека: хранит правила и настройки, принимает выпуски, решает, когда и в какой канал доставить, поручает доставку Почтальону, ведёт ленту и учёт доставки (решение пилота 18.11.2026) | aist_bot_newarchitecture |
+| Вестник | доставляет уведомления всем пользователям по правилам платформы и по своим правилам человека: хранит правила и настройки, принимает выпуски, решает, когда и в какой канал доставить, поручает доставку Почтальону, ведёт ленту и учёт доставки (решение пилота 18.11.2026) | notification-center, aist_bot_newarchitecture |
 | Почтальон | доставляет готовое отправление человеку в выбранный канал один раз на идентификатор доставки и возвращает исход; Вестник поручает ему доставку после своего решения, как любой отправитель; роль DP.ROLE.044 (решение пилота 23.11.2026, РП-418) | aist_bot_newarchitecture |
 | Витрина | рассказывает о программах и ведёт к подключению | system-school.ru, ssm2025, aisystant-com, chatgpt-company-agent |
 | Переводчик | переводит для всех тексты шаблона IWE и карточки Библиотеки методов на английский по утверждённому словарю понятий; отдаёт словарь для инструкции ИИ клиента Open (решение пилота 10.11.2026, вариант «обе системы») | translate-sync, iwe-translation-engine |
@@ -1225,20 +1225,20 @@ CREATE TABLE learning.behavior_indicators (
 <!-- architecture-registry:begin 11.1а -->
 | Функциональная подсистема | Модули | Когда модуль работает на подсистему |
 |---|---|---|
-| Привратник | user-profile-service; bridge-scope-service; Ory; gateway-mcp | user-profile-service — не установлено; bridge-scope-service — перед операцией записи агента в репозиторий пользователя; Ory — при входе и выдаче токенов; gateway-mcp — не установлено |
+| Привратник | user-profile-service; Ory; gateway-mcp | user-profile-service — не установлено; Ory — при входе и выдаче токенов; gateway-mcp — не установлено |
 | Диспетчер инструментов | gateway-mcp; TokenRefreshCoalescer; REFRESH_TOKEN_KV; kimi-adapter | gateway-mcp — на каждый вызов MCP; TokenRefreshCoalescer — при одновременных обновлениях токена; kimi-adapter — не установлено |
 | Поставщик общих знаний | knowledge-mcp; full-ingest-batches; guides-mcp; open-tserenov-com; D1 open-tserenov-com; open.system-school.ru; open.aisystant.com; plus.system-school.ru | knowledge-mcp — по вызову инструмента; кроме того, индексирует репозитории по расписанию; guides-mcp — по вызову инструмента; open-tserenov-com — по вызову инструмента; open.system-school.ru — по вызову инструмента; open.aisystant.com — по вызову инструмента; plus.system-school.ru — по вызову инструмента |
-| Библиотекарь | нет (подсистема проектируется) | не установлено |
+| Библиотекарь | method-library; коллекция methods в Qdrant | method-library — по вызову инструментов search и read |
 | Хранитель личных знаний | personal-knowledge-mcp; reindex; github-integration-service | personal-knowledge-mcp — по вызову инструмента; github-integration-service — когда принимает вебхук GitHub App или установку через OAuth |
-| Держатель портрета | digital-twin-mcp; learning-context-service; iwe-profiler; iwe-stage-evaluator; iwe-stage-controller | digital-twin-mcp — по вызову инструмента; learning-context-service — не установлено; iwe-profiler — раз в сутки в 04:30 по Москве; iwe-stage-evaluator — не установлено; iwe-stage-controller — не установлено |
+| Держатель портрета | digital-twin-mcp; learning-context-service; iwe-profiler; iwe-stage-evaluator; iwe-stage-controller | digital-twin-mcp — по вызову инструмента; learning-context-service — по вызову инструментов learning_ctx_ через шлюз; iwe-profiler — раз в сутки в 04:30 по Москве; iwe-stage-evaluator — не установлено; iwe-stage-controller — не установлено |
 | Проводник по пути | fsm-mcp; simulator-proxy; checklist-mcp; iwe-guide-web; simulator-lab; iwe-onboarding-controller; iwe-render-pilot-guides | fsm-mcp — по вызову инструмента; simulator-proxy — на запросы с simulator.aisystant.com; checklist-mcp — по вызову инструмента; iwe-guide-web — не установлено; simulator-lab — не установлено; iwe-onboarding-controller — по таймеру; iwe-render-pilot-guides — не установлено |
 | Учётчик событий | event-gateway; trace-accountant; activity-hub; bridge-2-events-poller; multi-domain-projection-worker | event-gateway — не установлено; trace-accountant — когда принимает след работы агента; activity-hub — не установлено; bridge-2-events-poller — при опросе LMS (частота не установлена); multi-domain-projection-worker — не установлено |
-| Кассир | payment-receiver; payment-registry; Neon: БД platform; Directus | payment-receiver — на уведомление ЮKassa о платеже; payment-registry — не установлено; Directus — при ручных правках платежей и выдаче подписки (DP.ARCH.001 §5.3) |
+| Кассир | payment-service; payment-receiver; payment-registry; Neon: БД platform; Directus | payment-service — не установлено (реальных платежей не принимает, 08.12.2026); payment-receiver — на уведомление ЮKassa о платеже; payment-registry — не установлено; Directus — при ручных правках платежей и выдаче подписки (DP.ARCH.001 §5.3) |
 | Рабочее место наставника | mentorship-service; chat-analyst-service; Neon: проект mentorship | не установлено |
 | Исполнитель серверных агентов | agent-runner; agent-status-service; hermes-agent | agent-runner — по вызову run_strategist и run_extractor; agent-status-service — не установлено; hermes-agent — по вызову hermes_chat |
 | Раздатчик моделей | iwe-llm-proxy; litellm | iwe-llm-proxy — перед каждым вызовом модели и при его передаче; litellm — перед каждым вызовом модели и при его передаче |
 | Собеседник в мессенджере | aist_bot_newarchitecture; SystemsSchool_bot | не установлено |
-| Вестник | aist_bot_newarchitecture | не установлено |
+| Вестник | notification-center; aist_bot_newarchitecture | notification-center — при выпуске отправления и по напоминаниям (с 06.12.2026 все напоминания идут через него); aist_bot_newarchitecture — не установлено |
 | Почтальон | aist_bot_newarchitecture | aist_bot_newarchitecture — на каждое поручение доставки в Telegram |
 | Витрина | system-school.ru; ssm2025; aisystant-com; chatgpt-company-agent | system-school.ru — не установлено; ssm2025 — не установлено; aisystant-com — не установлено; chatgpt-company-agent — на каждый разговор гостя с агентом |
 | Переводчик | translate-sync; iwe-translation-engine | translate-sync — при обновлении основной ветки шаблона; iwe-translation-engine — не установлено |
