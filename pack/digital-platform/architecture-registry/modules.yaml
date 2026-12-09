@@ -3,7 +3,7 @@ source: DP.ARCH.001 §4.1, §5.1, §5.3, §11.1а, PACK-digital-platform origin/
 excluded:
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
-- bridge-scope-service — выведен 17.06.2026: защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)
+- 'bridge-scope-service — выведен 17.06.2026, защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)'
 modules:
 - id: gateway-mcp
   name: gateway-mcp
@@ -1651,7 +1651,7 @@ modules:
   status: существует
   aliases:
   - Центр уведомлений
-  purpose: 'держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; с 06.12.2026 через него идут все напоминания; инструменты шлюза с префиксом notifications_'
+  purpose: 'держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; перевод напоминаний на него идёт (РП-568 Ф19); инструменты шлюза с префиксом notifications_'
   source: 'gateway-mcp src/backend-registry.public.ts (запись notification-center, Railway); MimEcoSys/notification-center; РП-568; сверка РП-73 Ф8 09.12.2026'
 - id: method-library
   name: method-library
@@ -1668,7 +1668,7 @@ modules:
   system: платформа
   status: существует
   aliases: []
-  purpose: 'векторы описаний методов для смыслового поиска Библиотеки методов; программа читает её ключом только на чтение'
+  purpose: 'полные тексты, векторы и манифесты выпусков описаний методов Библиотеки методов; method-library читает её ключом только на чтение'
   source: 'aisystant/method-library wrangler.toml (QDRANT_COLLECTION = "methods"); сверка РП-73 Ф8 09.12.2026'
 - id: payment-service
   name: payment-service

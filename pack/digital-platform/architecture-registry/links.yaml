@@ -54,13 +54,13 @@ performs:
   when: по вызову инструментов learning_ctx_ через шлюз
 - module: notification-center
   subsystem: herald
-  when: при выпуске отправления и по напоминаниям (с 06.12.2026 все напоминания идут через него)
+  when: при выпуске отправления и по напоминаниям (перевод напоминаний — РП-568 Ф19)
 - module: method-library
   subsystem: librarian
   when: по вызову инструментов search и read
 - module: methods-vector-collection
   subsystem: librarian
-  when: при смысловом поиске
+  when: при поиске и чтении
 - module: payment-service
   subsystem: cashier
   when: не установлено (реальных платежей не принимает, 08.12.2026)
