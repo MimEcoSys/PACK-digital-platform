@@ -365,7 +365,7 @@ flowchart LR
 | Диспетчер инструментов | принимает вызовы MCP и передаёт их нужному бэкенду | gateway-mcp, TokenRefreshCoalescer, REFRESH_TOKEN_KV, kimi-adapter |
 | Поставщик общих знаний | ищет и выдаёт паки, руководства, понятия | knowledge-mcp, full-ingest-batches, guides-mcp, open-tserenov-com, D1 open-tserenov-com, open.system-school.ru, open.aisystant.com, plus.system-school.ru |
 | Библиотекарь | хранит указатели на методы авторов из собрания «Библиотека методов» и их проверку (имя подсистемы — по роли, решение пилота 11.11.2026); определение — [ECO.ARCH.001 §3.1 «Библиотека методов»](https://github.com/MimEcoSys/PACK-ecosystem/blob/main/pack/ecosystem/02-domain-entities/ECO.ARCH.001-ecosystem-architecture.md) | method-library, коллекция methods в Qdrant |
-| Хранитель личных знаний | индексирует и отдаёт личные и командные источники | personal-knowledge-mcp, reindex, github-integration-service |
+| Хранитель личных знаний | индексирует и отдаёт личные и командные источники | personal-knowledge-mcp, reindex, github-integration-service, memory-module |
 | Держатель портрета | хранит характеристики и ступень человека | digital-twin-mcp, learning-context-service, iwe-profiler, iwe-stage-evaluator, iwe-stage-controller, iwe-engagement-collector-full |
 | Проводник по пути | ведёт человека: онбординг, чек-лист, руководство, тренажёр | fsm-mcp, simulator-proxy, checklist-mcp, iwe-guide-web, simulator-lab, iwe-onboarding-controller, iwe-render-pilot-guides, iwe-prefetch-knowledge-snapshot, personal-guide-update |
 | Учётчик событий | принимает события и раскладывает их по базам, начисляет баллы | event-gateway, trace-accountant, activity-hub, bridge-2-events-poller, multi-domain-projection-worker, iwe-activity-hub-sync |
@@ -579,6 +579,7 @@ flowchart LR
 | open.aisystant.com (Open Aisystant, гостевой MCP мира) | Поставщик общих знаний | Прокси к `mcp.fpf.tools`: те же инструменты поиска и чтения опубликованных FPF и DPF без аккаунта; собственный поисковый корпус не подтверждён (DP.MAP.004). Отвечает как сервер MCP (проверено 11.11.2026). Выпускающий — Андрей (§2). | Cloudflare (адрес); где работает код — не установлено | mcp.fpf.tools |
 | plus.system-school.ru (MIM MCP, российский MCP по аккаунту и подписке; целевой) | Поставщик общих знаний | Развёртывание кода Plus Андрея с российскими настройками (§7.1). Прежнее имя `mcp.system-school.ru`: по DP.MAP.004 — российский вход в gateway-mcp, по содержимому репозитория — копия гостевого сервера open.system-school.ru. | VK Cloud | - |
 | personal-knowledge-mcp (воркер личных знаний) | Хранитель личных знаний | Личные источники пользователя: поиск, запись, переиндексация личных репозиториев; применяет защиту записи по правам. | Cloudflare Workers | Neon (схема knowledge, БД indicators), OpenRouter, GitHub App |
+| модуль памяти (memory-module, проектируется) | Хранитель личных знаний | Вход для окон без файлов к общей памяти человека: очередь записей, приём уведомлений о коммитах, поисковый указатель; главный носитель — репозиторий человека (DP.ARCH.015) | проектируется (контур региона человека) | Git-хостинг человека, gateway-mcp |
 | reindex (очередь и очередь отказов) | Хранитель личных знаний | Очередь переиндексации личных источников; отказавшие сообщения — в reindex-dlq. | Cloudflare Workers | - |
 | knowledge-mcp-template (документ: заготовка воркера знаний пользователя; не модуль, по ней собирают модуль в чужой среде) | Хранитель личных знаний | Заготовка воркера для личного источника знаний пользователя: схема, индексатор, wrangler.toml. | Cloudflare Workers | Neon или иная БД пользователя, sources.json |
 | github-integration-service | Хранитель личных знаний | Принимает вебхуки GitHub App и OAuth установки, создаёт репозитории, ведёт статус подключения пользователя. | Railway | GitHub App, Neon (LEARNING_DATABASE_URL), knowledge-mcp, personal-knowledge-mcp, |
@@ -866,6 +867,7 @@ flowchart LR
 | Общие знания | паки, Библиотека методов, открытые руководства | GKE и VK Cloud (копии общего содержания) | да, ответом инструмента любому, кто спросил |
 | Данные аккаунта и подписки | профиль, уровень доступа, ступень | регион человека: мир — GKE, Россия — VK Cloud | только в ответ на запрос самого человека в его чате |
 | Личные знания и цифровой двойник | заметки, личный поиск, характеристики развития | регион человека | только в ответ на запрос самого человека в его чате |
+| Общая память человека | заметки помощников о человеке и его работе | главный носитель — Git-репозиторий, место которого выбирает сам человек (решение пилота 09.12.2026); копии платформы (очередь записей, поисковый указатель) — регион человека | только в ответ на запрос самого человека в его чате |
 | Данные о другом человеке | карточка участника у наставника, переписка наставничества (высокая чувствительность) | регион участника | да, наставнику в его чате: согласие участника даётся при записи на практикум (решение владельца 07.11), отдельно не запрашивается; без записи на практикум — не выдаётся |
 | Платёжные реквизиты, секреты | способ оплаты, ключи | регион; не покидают платформу | никогда |
 
@@ -1153,6 +1155,23 @@ flowchart LR
 
 </details><!-- /fold -->
 
+<details><!-- fold -->
+<summary>
+<a id="96-модуль-памяти"></a>
+
+### 9.6. Модуль памяти (проектируется)
+
+</summary>
+
+Решение пилота 09.12.2026: платформа предлагает человеку Git-репозиторий для общей памяти, а где его хранить, решает сам человек; главный носитель личной памяти платформа не хранит. Подробно — [DP.ARCH.015 Архитектура модуля памяти платформы](DP.ARCH.015-platform-memory-module-architecture.md) (черновик); общее решение — РП-616 Ф23, реализация — РП-589.
+
+- **Место в устройстве.** Модуль памяти (проектируется) работает на подсистему «Хранитель личных знаний» (§4.1); синхронизация клона репозитория для редакторов с файлами — на машине человека, сторона IWE.
+- **Копии платформы.** Очередь записей и поисковый указатель — производные копии для окон без файлов (бот, Секретарь, браузер); создаются, только если человек подключил свой репозиторий; хранятся в регионе человека, пересобираются из репозитория, удаляются по просьбе человека.
+- **Состояния записи:** принята → записана в репозиторий → проиндексирована; отдельно конфликт и карантин.
+- **Векторы** для поиска считаются в регионе человека всей цепочкой; готовые движки памяти — после спайка РП-579.
+
+</details><!-- /fold -->
+
 </details><!-- /fold -->
 
 <details><!-- fold -->
@@ -1242,7 +1261,7 @@ flowchart LR
 | Диспетчер инструментов | gateway-mcp; TokenRefreshCoalescer; REFRESH_TOKEN_KV; kimi-adapter | gateway-mcp — на каждый вызов MCP; TokenRefreshCoalescer — при одновременных обновлениях токена; kimi-adapter — не установлено |
 | Поставщик общих знаний | knowledge-mcp; full-ingest-batches; guides-mcp; open-tserenov-com; D1 open-tserenov-com; open.system-school.ru; open.aisystant.com; plus.system-school.ru | knowledge-mcp — по вызову инструмента; кроме того, индексирует репозитории по расписанию; guides-mcp — по вызову инструмента; open-tserenov-com — по вызову инструмента; open.system-school.ru — по вызову инструмента; open.aisystant.com — по вызову инструмента; plus.system-school.ru — по вызову инструмента |
 | Библиотекарь | method-library; коллекция methods в Qdrant | method-library — по вызову инструментов search и read |
-| Хранитель личных знаний | personal-knowledge-mcp; reindex; github-integration-service | personal-knowledge-mcp — по вызову инструмента; github-integration-service — когда принимает вебхук GitHub App или установку через OAuth |
+| Хранитель личных знаний | personal-knowledge-mcp; reindex; github-integration-service; memory-module | personal-knowledge-mcp — по вызову инструмента; github-integration-service — когда принимает вебхук GitHub App или установку через OAuth; memory-module — проектируется: по записи и поиску из окон без файлов |
 | Держатель портрета | digital-twin-mcp; learning-context-service; iwe-profiler; iwe-stage-evaluator; iwe-stage-controller; iwe-engagement-collector-full | digital-twin-mcp — по вызову инструмента; learning-context-service — по вызову инструментов learning_ctx_ через шлюз; iwe-profiler — раз в сутки в 04:30 по Москве; iwe-stage-evaluator — не установлено; iwe-stage-controller — не установлено; iwe-engagement-collector-full — по воскресеньям в 05:15 по Москве |
 | Проводник по пути | fsm-mcp; simulator-proxy; checklist-mcp; iwe-guide-web; simulator-lab; iwe-onboarding-controller; iwe-render-pilot-guides; iwe-prefetch-knowledge-snapshot; personal-guide-update | fsm-mcp — по вызову инструмента; simulator-proxy — на запросы с simulator.aisystant.com; checklist-mcp — по вызову инструмента; iwe-guide-web — не установлено; simulator-lab — не установлено; iwe-onboarding-controller — по таймеру; iwe-render-pilot-guides — не установлено; iwe-prefetch-knowledge-snapshot — перед сборкой персональных руководств; personal-guide-update — по расписанию задания launchd |
 | Учётчик событий | event-gateway; trace-accountant; activity-hub; bridge-2-events-poller; multi-domain-projection-worker; iwe-activity-hub-sync | event-gateway — не установлено; trace-accountant — когда принимает след работы агента; activity-hub — не установлено; bridge-2-events-poller — при опросе LMS (частота не установлена); multi-domain-projection-worker — не установлено; iwe-activity-hub-sync — раз в сутки в 23:05 по Москве |
@@ -2168,6 +2187,7 @@ R24 Аудитор (DP.ROLE.024, VR.R.002) — не роль Техосмотр�
 - Владелец и место работы payment-service и его место в общей схеме платежей (РП-542).
 - Журнал платежей: задуман в Neon (БД platform), фактически лежит в bot_data на Railway — куда его переносить в контуре России (РП-542).
 - Имя подсистемы «Календарь платформы» (рабочее) — решение пилота (§9.5).
+- Модуль памяти (§9.6): заключение юриста по обработке копий платформы и записи в выбранный человеком хостинг; что делает окно без файлов, если человек не подключил репозиторий.
 - Род слов «хранилище», «репозиторий», «сервис» остаётся «неоднозначно»; слова «подсистема» и «дистрибутив» в реестре родов нет.
 - Классификация реестра ролей (DP.ROLE.001 и каталоги) по уровням владельца §17 и сведение ролей уровня «часть IWE» с функциональными подсистемами §4.2.
 - DP.IWE.005 «Локальный шлюз» помечен черновиком, хотя модуль уже работает.
@@ -2236,6 +2256,7 @@ R24 Аудитор (DP.ROLE.024, VR.R.002) — не роль Техосмотр�
 - [DP.IWE.013 Архитектура IWE](DP.IWE.013-iwe-architecture.md) — заменён этим документом
 - [DP.ARCH.011 Региональная архитектура MCP](DP.ARCH.011-mcp-regional-architecture.md) — два независимых контура и классы хранилищ (§2)
 - [DP.ARCH.014 Архитектура календаря платформы](DP.ARCH.014-platform-calendar-architecture.md) — календарь платформы (§9.5, черновик)
+- [DP.ARCH.015 Архитектура модуля памяти платформы](DP.ARCH.015-platform-memory-module-architecture.md) — модуль памяти (§9.6, черновик)
 - [DP.CONCEPT.001 Концепция платформы](DP.CONCEPT.001-platform-concept.md)
 - [DP.ARCH.012 Реестр функций подписки](DP.ARCH.012-subscription-feature-registry.md) — единственное место списка функций подписки; классы операций по затратам (§7.5) его уточняют, состав не задают
 - [DP.IWE.001 IWE](DP.IWE.001-intelligent-working-environment.md)

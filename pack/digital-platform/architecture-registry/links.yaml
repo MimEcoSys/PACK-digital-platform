@@ -568,6 +568,9 @@ performs:
 - module: lms-subscription-reconciler
   subsystem: cashier
   when: ежедневно в 09:00
+- module: memory-module
+  subsystem: personal-knowledge-keeper
+  when: 'проектируется: по записи и поиску из окон без файлов'
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
@@ -971,6 +974,8 @@ deployed:
     site: Railway
   - module: user-profile-service
     site: Railway
+  - module: memory-module
+    site: не установлено
   - module: notification-center
     site: Railway
   - module: method-library
