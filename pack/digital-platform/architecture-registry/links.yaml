@@ -571,6 +571,12 @@ performs:
 - module: calendar-module
   subsystem: platform-calendar
   when: 'проектируется: по вызову инструментов календаря и по догоняющей синхронизации с внешним календарём человека (путь 2)'
+- module: secrets-store
+  subsystem: platform-secrets-store
+  when: 'проектируется: по запросу потребителя из описи и при смене секрета'
+- module: user-secrets-vault
+  subsystem: platform-secrets-store
+  when: 'проектируется: по запросу агента от имени человека при его согласии'
 - module: memory-module
   subsystem: personal-knowledge-keeper
   when: 'проектируется: по записи и поиску из окон без файлов'
