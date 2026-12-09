@@ -254,7 +254,6 @@ generator: .github/scripts/architecture-registry.py
 | vscode-remote-access | удалённый доступ VS Code | code-tunnel; code-server; code-tunnel-watchdog; vscode-remote-watchdog | набор программ | IWE | существует | доступ к машине пользователя из VS Code и сторожа доступа; происхождение: только в установке автора (а); в шаблоне нет |
 | iwe-activity-hub-sync | iwe-activity-hub-sync |  | программа | платформа | существует | переносит активность IWE (GitHub, WakaTime) в Neon для Activity Hub, раз в сутки в 23:05 по Москве |
 | iwe-engagement-collector-full | iwe-engagement-collector-full |  | программа | платформа | существует | полный пересчёт вовлечённости по всей истории (РП-463), по воскресеньям в 05:15 по Москве |
-| iwe-dashboard-nightly-writer | iwe-dashboard-nightly-writer |  | программа | платформа | существует | ночная запись личного табло (PD-dashboard) |
 | iwe-notification-center-counter | iwe-notification-center-counter |  | программа | платформа | существует | Центр уведомлений: считает неразобранные уведомления раз в минуту |
 | iwe-notification-center-canary | iwe-notification-center-canary |  | программа | платформа | существует | Центр уведомлений: проверяет доступность программы на Railway (РП-568) |
 | iwe-prefetch-knowledge-snapshot | iwe-prefetch-knowledge-snapshot |  | программа | платформа | существует | снимок универсальных руководств для сборки персональных руководств (РП-149); работает в цеху и на Mac автора |
@@ -343,6 +342,7 @@ generator: .github/scripts/architecture-registry.py
 | Хранитель копий | restic | не установлено |
 | Кассир | Directus | при ручных правках платежей и выдаче подписки (DP.ARCH.001 §5.3) |
 | Кассир | db:platform | не установлено |
+| Кассир | lms-subscription-reconciler | ежедневно в 09:00 |
 | Кассир | payment-receiver | на уведомление ЮKassa о платеже |
 | Кассир | payment-registry | не установлено |
 | Кассир | payment-service | не установлено (реальных платежей не принимает, 08.12.2026) |
@@ -366,15 +366,21 @@ generator: .github/scripts/architecture-registry.py
 | Учётчик событий | activity-hub | не установлено |
 | Учётчик событий | bridge-2-events-poller | при опросе LMS (частота не установлена) |
 | Учётчик событий | event-gateway | не установлено |
+| Учётчик событий | iwe-activity-hub-sync | раз в сутки в 23:05 по Москве |
 | Учётчик событий | multi-domain-projection-worker | не установлено |
 | Учётчик событий | trace-accountant | когда принимает след работы агента |
 | Привратник | Ory | при входе и выдаче токенов |
 | Привратник | gateway-mcp | не установлено |
+| Привратник | lms-identity-etl | раз в минуту |
 | Привратник | user-profile-service | не установлено |
 | Сторож исправности | OBSERVABILITY_STATE | не установлено |
+| Сторож исправности | better-stack-heartbeat | по таймеру: сигнал «жив» в Better Stack |
+| Сторож исправности | iwe-notification-center-canary | по таймеру: проверяет доступность Центра уведомлений |
 | Сторож исправности | observability-webhook | на вебхук инцидента и раз в минуту |
 | Сторож исправности | status-proxy | когда открывают status.aisystant.com |
 | Вестник | aist_bot_newarchitecture | не установлено |
+| Вестник | club-publisher-poll | при опросе публикатора клуба |
+| Вестник | iwe-notification-center-counter | раз в минуту |
 | Вестник | notification-center | при выпуске отправления и по напоминаниям (перевод напоминаний — РП-568 Ф19) |
 | Техосмотрщик | claude-code | по вызову скилла audit-installation |
 | Техосмотрщик | iwe-audit.sh | по вызову скилла audit-installation |
@@ -394,13 +400,18 @@ generator: .github/scripts/architecture-registry.py
 | Рабочее место наставника | mentorship-service | не установлено |
 | Собеседник в мессенджере | SystemsSchool_bot | не установлено |
 | Собеседник в мессенджере | aist_bot_newarchitecture | не установлено |
+| Собеседник в мессенджере | image-bot | по сообщению в окне службы картинок в Zulip |
+| Раздатчик моделей | image-service | по запросу картинки: проверяет лимиты и доступ, вызывает модель |
+| Раздатчик моделей | image-tunnel | при обращении к image.aisystant.ai |
 | Раздатчик моделей | iwe-llm-proxy | перед каждым вызовом модели и при его передаче |
 | Раздатчик моделей | litellm | перед каждым вызовом модели и при его передаче |
 | Проводник по пути | checklist-mcp | по вызову инструмента |
 | Проводник по пути | fsm-mcp | по вызову инструмента |
 | Проводник по пути | iwe-guide-web | не установлено |
 | Проводник по пути | iwe-onboarding-controller | по таймеру |
+| Проводник по пути | iwe-prefetch-knowledge-snapshot | перед сборкой персональных руководств |
 | Проводник по пути | iwe-render-pilot-guides | не установлено |
+| Проводник по пути | personal-guide-update | по расписанию задания launchd |
 | Проводник по пути | simulator-lab | не установлено |
 | Проводник по пути | simulator-proxy | на запросы с simulator.aisystant.com |
 | Сборщик личных данных | dt-collect.sh | не установлено |
@@ -411,6 +422,7 @@ generator: .github/scripts/architecture-registry.py
 | Хранитель личных знаний | personal-knowledge-mcp | по вызову инструмента |
 | Хранитель личных знаний | reindex | не установлено |
 | Держатель портрета | digital-twin-mcp | по вызову инструмента |
+| Держатель портрета | iwe-engagement-collector-full | по воскресеньям в 05:15 по Москве |
 | Держатель портрета | iwe-profiler | раз в сутки в 04:30 по Москве |
 | Держатель портрета | iwe-stage-controller | не установлено |
 | Держатель портрета | iwe-stage-evaluator | не установлено |
@@ -502,7 +514,7 @@ generator: .github/scripts/architecture-registry.py
 | VK Cloud | Ory, open.system-school.ru, plus.system-school.ru, system-school.ru |
 | VS Code пользователя | DS-iwe-session-trigger, DS-iwe-wp-panel, vscode-wakatime |
 | браузер пользователя | iwe-browser-extension |
-| машина пользователя | PostgreSQL 16 с pgvector на tsekh-1 (tsekh-1 (сервер автора)), add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, better-stack-heartbeat (tsekh-1 (сервер автора)), bitcoind-ots-verify (tsekh-1 (сервер автора)), bridge-2-events-poller (tsekh-1 (сервер автора)), build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, club-publisher-poll (tsekh-1 (сервер автора)), code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline-watchdog (tsekh-1 (сервер автора)), day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, image-bot (tsekh-1 (сервер автора)), image-service (tsekh-1 (сервер автора)), image-tunnel (tsekh-1 (сервер автора)), inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-activity-hub-sync (tsekh-1 (сервер автора)), iwe-audit.sh, iwe-dashboard-nightly-writer (tsekh-1 (сервер автора)), iwe-drift.sh, iwe-engagement-collector-full (tsekh-1 (сервер автора)), iwe-grep-secret.sh, iwe-notification-center-canary (tsekh-1 (сервер автора)), iwe-notification-center-counter (tsekh-1 (сервер автора)), iwe-onboarding-controller (tsekh-1 (сервер автора)), iwe-prefetch-knowledge-snapshot (Mac автора), iwe-prefetch-knowledge-snapshot (tsekh-1 (сервер автора)), iwe-profiler (tsekh-1 (сервер автора)), iwe-render-pilot-guides (tsekh-1 (сервер автора)), iwe-stage-controller (tsekh-1 (сервер автора)), iwe-stage-evaluator (tsekh-1 (сервер автора)), iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl (tsekh-1 (сервер автора)), lms-subscription-reconciler (Mac автора), local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, payment-registry (tsekh-1 (сервер автора)), personal-guide-update (Mac автора), post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restic (tsekh-1 (сервер автора)), restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
+| машина пользователя | PostgreSQL 16 с pgvector на tsekh-1 (tsekh-1 (сервер автора)), add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, better-stack-heartbeat (tsekh-1 (сервер автора)), bitcoind-ots-verify (tsekh-1 (сервер автора)), bridge-2-events-poller (tsekh-1 (сервер автора)), build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, club-publisher-poll (tsekh-1 (сервер автора)), code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline-watchdog (tsekh-1 (сервер автора)), day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, image-bot (tsekh-1 (сервер автора)), image-service (tsekh-1 (сервер автора)), image-tunnel (tsekh-1 (сервер автора)), inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-activity-hub-sync (tsekh-1 (сервер автора)), iwe-audit.sh, iwe-drift.sh, iwe-engagement-collector-full (tsekh-1 (сервер автора)), iwe-grep-secret.sh, iwe-notification-center-canary (tsekh-1 (сервер автора)), iwe-notification-center-counter (tsekh-1 (сервер автора)), iwe-onboarding-controller (tsekh-1 (сервер автора)), iwe-prefetch-knowledge-snapshot (Mac автора), iwe-prefetch-knowledge-snapshot (tsekh-1 (сервер автора)), iwe-profiler (tsekh-1 (сервер автора)), iwe-render-pilot-guides (tsekh-1 (сервер автора)), iwe-stage-controller (tsekh-1 (сервер автора)), iwe-stage-evaluator (tsekh-1 (сервер автора)), iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl (tsekh-1 (сервер автора)), lms-subscription-reconciler (Mac автора), local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, payment-registry (tsekh-1 (сервер автора)), personal-guide-update (Mac автора), post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restic (tsekh-1 (сервер автора)), restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
 | не установлено | aisystant-com, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, open.aisystant.com, payment-service |
 
 ## Обращается к (DP.ARCH.001 §5.1 «Обращается к» (снято 01.11.2026), §10 и проба пути оплаты; «обращается» — направление не уточнено)
@@ -760,7 +772,6 @@ generator: .github/scripts/architecture-registry.py
 - **vscode-remote-access**: по записанным связям ничего
 - **iwe-activity-hub-sync**: по записанным связям ничего
 - **iwe-engagement-collector-full**: по записанным связям ничего
-- **iwe-dashboard-nightly-writer**: по записанным связям ничего
 - **iwe-notification-center-counter**: по записанным связям ничего
 - **iwe-notification-center-canary**: по записанным связям ничего
 - **iwe-prefetch-knowledge-snapshot**: по записанным связям ничего
@@ -848,23 +859,10 @@ flowchart LR
 - **zulip-listener**: «работает на» не установлено (решение пилота 29.11.2026, РП-616 Ф7)
 - **tailscaled**: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
 - **vscode-remote-access**: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
-- **iwe-activity-hub-sync**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **iwe-engagement-collector-full**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **iwe-dashboard-nightly-writer**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **iwe-notification-center-counter**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **iwe-notification-center-canary**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **iwe-prefetch-knowledge-snapshot**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **better-stack-heartbeat**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **club-publisher-poll**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **image-service**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **image-bot**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **image-tunnel**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **personal-guide-update**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **lms-identity-etl**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- **lms-subscription-reconciler**: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 
 Не перенесено как модуль:
 
+- iwe-dashboard-nightly-writer — программа IWE автора (ночная запись личного табло из его репозитория стратегии), не модуль платформы; учёт установки IWE автора — РП-616 (снят РП-73 Ф13, 09.12.2026)
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
 - bridge-scope-service — выведен 17.06.2026, защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)
