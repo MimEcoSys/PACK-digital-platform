@@ -568,6 +568,9 @@ performs:
 - module: lms-subscription-reconciler
   subsystem: cashier
   when: ежедневно в 09:00
+- module: calendar-module
+  subsystem: platform-calendar
+  when: 'проектируется: по вызову инструментов календаря и по сигналам внешнего календаря'
 - module: memory-module
   subsystem: personal-knowledge-keeper
   when: 'проектируется: по записи и поиску из окон без файлов'
@@ -974,6 +977,8 @@ deployed:
     site: Railway
   - module: user-profile-service
     site: Railway
+  - module: calendar-module
+    site: не установлено
   - module: memory-module
     site: не установлено
   - module: notification-center
