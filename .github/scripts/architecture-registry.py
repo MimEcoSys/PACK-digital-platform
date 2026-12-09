@@ -5,7 +5,7 @@ Source of truth: pack/digital-platform/architecture-registry/*.yaml
   subsystems.yaml   - subsystems (stable key, name, other names, status)
   modules.yaml      - modules: programs, program sets, databases, stores, queues
   environment.yaml  - environment systems (not ours) and sites
-  links.yaml        - performs, located_in, calls, deployed, paths
+  links.yaml        - performs, located_in, calls, deployed (site + optional instance), paths
 Generated view: pack/digital-platform/architecture-registry.md (do not edit).
 Generated tables: DP.ARCH.001 §4.1 and §11.1а between the markers
   <!-- architecture-registry:begin <label> --> ... <!-- architecture-registry:end <label> -->
@@ -356,7 +356,8 @@ def render(reg: Registry, findings):
             for link in sorted(reg.links["performs"], key=lambda l: (l["subsystem"], l["module"]))]
     by_site = defaultdict(list)
     for item in reg.links["deployed"]["items"]:
-        by_site[item["site"]].append(item["module"])
+        instance = item.get("instance")
+        by_site[item["site"]].append(f"{item['module']} ({instance})" if instance else item["module"])
     out += ["", f"## Стоит на: площадка → модули ({reg.links['deployed']['snapshot']})", "", "| Площадка | Модули |", "|---|---|"]
     out += [f"| {site} | {', '.join(sorted(mods))} |" for site, mods in sorted(by_site.items())]
     out += ["", f"## Обращается к ({reg.links['calls']['snapshot']})", "", "| Кто | Глагол | Кому |", "|---|---|---|"]

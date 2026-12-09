@@ -120,7 +120,6 @@ sites:
 - id: Railway
 - id: VK Cloud
 - id: VS Code пользователя
-- id: tsekh-1
 - id: браузер пользователя
 - id: машина пользователя
 - id: не установлено

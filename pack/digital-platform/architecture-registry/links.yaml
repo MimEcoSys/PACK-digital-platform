@@ -876,11 +876,14 @@ deployed:
   - module: learning-context-service
     site: Railway
   - module: iwe-profiler
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-stage-evaluator
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-stage-controller
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: event-gateway
     site: Cloudflare Workers
   - module: trace-accountant
@@ -888,7 +891,8 @@ deployed:
   - module: activity-hub
     site: Railway
   - module: bridge-2-events-poller
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: multi-domain-projection-worker
     site: Railway
   - module: fsm-mcp
@@ -902,9 +906,11 @@ deployed:
   - module: simulator-lab
     site: Railway
   - module: iwe-onboarding-controller
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-render-pilot-guides
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: observability-webhook
     site: Cloudflare Workers
   - module: OBSERVABILITY_STATE
@@ -914,7 +920,8 @@ deployed:
   - module: payment-receiver
     site: Cloudflare Workers
   - module: payment-registry
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: db:platform
     site: Neon
   - module: agent-runner
@@ -956,9 +963,11 @@ deployed:
   - module: aisystant-com
     site: не установлено
   - module: restic
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: bitcoind-ots-verify
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: Backblaze B2 бакет
     site: Backblaze B2
   - module: Metabase
@@ -970,7 +979,8 @@ deployed:
   - module: Railway Postgres
     site: Railway
   - module: PostgreSQL 16 с pgvector на tsekh-1
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-browser-extension
     site: браузер пользователя
   - module: DS-iwe-session-trigger
@@ -1028,7 +1038,8 @@ deployed:
   - module: iwe-interlocutor
     site: не установлено
   - module: day-open-pipeline-watchdog
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: claude-code
     site: машина пользователя
   - module: lazy-context-loader.sh
@@ -1168,35 +1179,50 @@ deployed:
   - module: restore-from-exocortex.sh
     site: машина пользователя
   - module: iwe-activity-hub-sync
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-engagement-collector-full
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-dashboard-nightly-writer
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-notification-center-counter
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-notification-center-canary
-    site: tsekh-1
-  - module: iwe-prefetch-knowledge-snapshot
-    site: tsekh-1
-  - module: better-stack-heartbeat
-    site: tsekh-1
-  - module: club-publisher-poll
-    site: tsekh-1
-  - module: image-service
-    site: tsekh-1
-  - module: image-bot
-    site: tsekh-1
-  - module: image-tunnel
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: iwe-prefetch-knowledge-snapshot
     site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: better-stack-heartbeat
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: club-publisher-poll
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: image-service
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: image-bot
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: image-tunnel
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
+  - module: iwe-prefetch-knowledge-snapshot
+    site: машина пользователя
+    instance: Mac автора
   - module: personal-guide-update
     site: машина пользователя
+    instance: Mac автора
   - module: lms-identity-etl
-    site: tsekh-1
+    site: машина пользователя
+    instance: tsekh-1 (сервер автора)
   - module: lms-subscription-reconciler
     site: машина пользователя
+    instance: Mac автора
   - module: chatgpt-company-agent
     site: ChatGPT (OpenAI)
 paths:
