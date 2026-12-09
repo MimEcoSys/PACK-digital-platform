@@ -1,6 +1,7 @@
 source: DP.ARCH.001 §4.1, §5.1, §5.3, §11.1а, PACK-digital-platform origin/main 19.11.2026; перенос РП-611 Ф34; сторона IWE — DP.ARCH.001 §4.2, §5.2, §11.1, PACK-digital-platform origin/main 21.11.2026;
   перенос РП-616 Ф7
 excluded:
+- 'iwe-dashboard-nightly-writer — программа IWE автора (ночная запись личного табло из его репозитория стратегии), не модуль платформы; учёт установки IWE автора — РП-616 (снят РП-73 Ф13, 09.12.2026)'
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
 - 'bridge-scope-service — выведен 17.06.2026, защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)'
@@ -1531,7 +1532,6 @@ modules:
   status: существует
   purpose: 'переносит активность IWE (GitHub, WakaTime) в Neon для Activity Hub, раз в сутки в 23:05 по Москве'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: iwe-engagement-collector-full
   name: iwe-engagement-collector-full
   kind: программа
@@ -1539,15 +1539,6 @@ modules:
   status: существует
   purpose: 'полный пересчёт вовлечённости по всей истории (РП-463), по воскресеньям в 05:15 по Москве'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
-- id: iwe-dashboard-nightly-writer
-  name: iwe-dashboard-nightly-writer
-  kind: программа
-  system: платформа
-  status: существует
-  purpose: 'ночная запись личного табло (PD-dashboard)'
-  source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: iwe-notification-center-counter
   name: iwe-notification-center-counter
   kind: программа
@@ -1555,7 +1546,6 @@ modules:
   status: существует
   purpose: 'Центр уведомлений: считает неразобранные уведомления раз в минуту'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: iwe-notification-center-canary
   name: iwe-notification-center-canary
   kind: программа
@@ -1563,7 +1553,6 @@ modules:
   status: существует
   purpose: 'Центр уведомлений: проверяет доступность программы на Railway (РП-568)'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: iwe-prefetch-knowledge-snapshot
   name: iwe-prefetch-knowledge-snapshot
   kind: программа
@@ -1571,7 +1560,6 @@ modules:
   status: существует
   purpose: 'снимок универсальных руководств для сборки персональных руководств (РП-149); работает в цеху и на Mac автора'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: better-stack-heartbeat
   name: better-stack-heartbeat
   kind: программа
@@ -1579,7 +1567,6 @@ modules:
   status: существует
   purpose: 'отправляет сигнал «жив» в Better Stack'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: club-publisher-poll
   name: club-publisher-poll
   kind: программа
@@ -1587,7 +1574,6 @@ modules:
   status: существует
   purpose: 'передаёт факты публикатора клуба в Центр уведомлений (РП-568 Ф13)'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: image-service
   name: image-service
   kind: программа
@@ -1595,7 +1581,6 @@ modules:
   status: существует
   purpose: 'служба картинок (РП-614): генерация, лимиты, доступ'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: image-bot
   name: image-bot
   kind: программа
@@ -1603,7 +1588,6 @@ modules:
   status: существует
   purpose: 'окно службы картинок в Zulip (РП-614)'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: image-tunnel
   name: image-tunnel
   kind: программа
@@ -1611,7 +1595,6 @@ modules:
   status: существует
   purpose: 'туннель Cloudflare image.aisystant.ai к службе картинок (РП-614)'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); снято с systemd tsekh-1 01.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: personal-guide-update
   name: personal-guide-update
   kind: программа
@@ -1619,7 +1602,6 @@ modules:
   status: существует
   purpose: 'обновляет персональные руководства; временный экземпляр платформы на Mac автора'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); задание launchd на Mac автора, назначение по имени задания, код не проверен
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: lms-identity-etl
   name: lms-identity-etl
   kind: программа
@@ -1627,7 +1609,6 @@ modules:
   status: существует
   purpose: 'переносит учётные записи из legacy LMS в базу persona раз в минуту через туннель wg-lms; временный экземпляр платформы на tsekh-1 (с 07.12.2026, до того — Mac автора); перенос в VK Cloud — РП-542 Ф9'
   source: РП-611 по заявке И-112; переезд на tsekh-1 — iwe-server-config modules/lms-identity-etl.nix (a5a81f1), сверка РП-73 Ф8 09.12.2026
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: lms-subscription-reconciler
   name: lms-subscription-reconciler
   kind: программа
@@ -1635,7 +1616,6 @@ modules:
   status: существует
   purpose: 'сверяет подписки legacy LMS с платформой; временный экземпляр платформы на Mac автора'
   source: РП-611 по заявке И-112 (РП-616 Ф7, раздел 4); задание launchd на Mac автора, назначение по имени задания, код не проверен
-  no_subsystem: в DP.ARCH.001 §11.1а не назван ни у одной подсистемы; заявка И-112, привязка к подсистемам — отдельным разбором
 - id: chatgpt-company-agent
   name: агент компании Aisystant в ChatGPT
   kind: программа

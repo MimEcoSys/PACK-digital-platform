@@ -529,6 +529,45 @@ performs:
 - module: chatgpt-company-agent
   subsystem: showcase
   when: на каждый разговор гостя с агентом
+- module: iwe-activity-hub-sync
+  subsystem: event-accountant
+  when: раз в сутки в 23:05 по Москве
+- module: iwe-engagement-collector-full
+  subsystem: portrait-keeper
+  when: по воскресеньям в 05:15 по Москве
+- module: iwe-notification-center-counter
+  subsystem: herald
+  when: раз в минуту
+- module: iwe-notification-center-canary
+  subsystem: health-watchman
+  when: 'по таймеру: проверяет доступность Центра уведомлений'
+- module: iwe-prefetch-knowledge-snapshot
+  subsystem: path-guide
+  when: перед сборкой персональных руководств
+- module: better-stack-heartbeat
+  subsystem: health-watchman
+  when: 'по таймеру: сигнал «жив» в Better Stack'
+- module: club-publisher-poll
+  subsystem: herald
+  when: при опросе публикатора клуба
+- module: image-service
+  subsystem: model-dispenser
+  when: 'по запросу картинки: проверяет лимиты и доступ, вызывает модель'
+- module: image-bot
+  subsystem: messenger
+  when: по сообщению в окне службы картинок в Zulip
+- module: image-tunnel
+  subsystem: model-dispenser
+  when: при обращении к image.aisystant.ai
+- module: personal-guide-update
+  subsystem: path-guide
+  when: по расписанию задания launchd
+- module: lms-identity-etl
+  subsystem: gatekeeper
+  when: раз в минуту
+- module: lms-subscription-reconciler
+  subsystem: cashier
+  when: ежедневно в 09:00
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
@@ -1182,9 +1221,6 @@ deployed:
     site: машина пользователя
     instance: tsekh-1 (сервер автора)
   - module: iwe-engagement-collector-full
-    site: машина пользователя
-    instance: tsekh-1 (сервер автора)
-  - module: iwe-dashboard-nightly-writer
     site: машина пользователя
     instance: tsekh-1 (сервер автора)
   - module: iwe-notification-center-counter
