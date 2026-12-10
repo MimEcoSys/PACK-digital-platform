@@ -913,7 +913,7 @@ deployed:
   - module: kimi-adapter
     site: не установлено
   - module: librechat-stand
-    site: не установлено
+    site: VK Cloud
   - module: knowledge-mcp
     site: Cloudflare Workers
   - module: full-ingest-batches
