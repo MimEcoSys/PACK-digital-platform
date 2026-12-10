@@ -67,7 +67,7 @@ environment:
   aliases:
   - VK Cloud (Kubernetes, registry)
   - VK registry docker-registry.system-school.ru
-  purpose: 'российская площадка: system-school.ru, Ory, open.system-school.ru и plus.system-school.ru (целевой MIM MCP; прежнее имя mcp.system-school.ru); werf-деплой'
+  purpose: 'российская площадка: system-school.ru, Ory, open.system-school.ru и plus.system-school.ru (целевой MIM MCP; прежнее имя mcp.system-school.ru), стенд iwe.system-school.ru (LibreChat); werf-деплой'
 - id: Nomad
   aliases: []
   purpose: запуск ssm2025
