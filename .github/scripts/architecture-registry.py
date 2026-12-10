@@ -342,6 +342,34 @@ def cell(text):
     return str(text).replace("|", "/").replace("\n", " ")
 
 
+def by_system(records, header, row):
+    """One folded table per system (платформа, IWE, ...), in registry order."""
+    groups = defaultdict(list)
+    for record in records:
+        groups[record["system"]].append(row(record))
+    out = []
+    for system, rows in groups.items():
+        out += ["<details>", f"<summary><b>{system[:1].upper() + system[1:]}</b> ({len(rows)})</summary>", "", *header, *rows, "", "</details>", ""]
+    return out
+
+
+def fold_sections(lines):
+    """Put every «## …» section of the view under its own spoiler, so the whole
+    structure of the registry fits on one screen (pilot request 10.12.2026, WP-73)."""
+    out, open_section = [], False
+    for line in lines:
+        if line.startswith("## "):
+            if open_section:
+                out += ["", "</details>", ""]
+            out += ["<details>", f"<summary><b>{line[3:]}</b></summary>", ""]
+            open_section = True
+        else:
+            out.append(line)
+    if open_section:
+        out += ["", "</details>"]
+    return out
+
+
 def render(reg: Registry, findings):
     subsystem_name = {s["id"]: s["name"] for s in reg.subsystems}
     out = ["---", "id: DP.ARCH.001-registry-view", "type: generated-view",
@@ -356,13 +384,16 @@ def render(reg: Registry, findings):
            "Правило и порядок изменения — абзац «Справочники имён и связей» в "
            "[DP.ARCH.001](02-domain-entities/DP.ARCH.001-platform-architecture.md). "
            "Имена систем, подсистем и модулей бери отсюда.", ""]
-    out += ["## Подсистемы", "", "| Ключ | Имя | Другие имена | Система | Статус | Что делает | Описание метода |",
-            "|---|---|---|---|---|---|---|"]
-    out += [f"| {s['id']} | {s['name']} | {cell('; '.join(s.get('aliases', [])))} | {s['system']} | {s['status']} | "
-            f"{cell(s['purpose'])} | {s.get('method_state', '—')} |" for s in reg.subsystems]
-    out += ["", "## Модули", "", "| id | Имя | Другие имена | Вид | Система | Статус | Что делает |", "|---|---|---|---|---|---|---|"]
-    out += [f"| {m['id']} | {cell(m['name'])} | {cell('; '.join(m.get('aliases', [])))} | {m['kind']} | {m['system']} | "
-            f"{m['status']} | {cell(m['purpose'])} |" for m in reg.modules]
+    out += ["## Подсистемы", ""]
+    out += by_system(reg.subsystems,
+                     ["| Ключ | Имя | Другие имена | Статус | Что делает | Описание метода |", "|---|---|---|---|---|---|"],
+                     lambda s: f"| {s['id']} | {s['name']} | {cell('; '.join(s.get('aliases', [])))} | {s['status']} | "
+                               f"{cell(s['purpose'])} | {s.get('method_state', '—')} |")
+    out += ["## Модули", ""]
+    out += by_system(reg.modules,
+                     ["| id | Имя | Другие имена | Вид | Статус | Что делает |", "|---|---|---|---|---|---|"],
+                     lambda m: f"| {m['id']} | {cell(m['name'])} | {cell('; '.join(m.get('aliases', [])))} | {m['kind']} | "
+                               f"{m['status']} | {cell(m['purpose'])} |")
     out += ["", "## Системы окружения", "", "| id | Другие имена | Что делает |", "|---|---|---|"]
     out += [f"| {e['id']} | {cell('; '.join(e.get('aliases', [])))} | {cell(e['purpose'])} |" for e in reg.environment]
     out += ["", "## Работает на: подсистема → модули", "", "| Подсистема | Модуль | Когда |", "|---|---|---|"]
@@ -403,7 +434,7 @@ def render(reg: Registry, findings):
     out += ["", "Не перенесено как модуль:", ""] + [f"- {reason}" for reason in reg.excluded]
     out += ["", "## Обратная сверка собранных таблиц DP.ARCH.001 со справочниками", ""]
     out += [f"- {f}" for f in findings] or ["- нет"]
-    return "\n".join(out) + "\n"
+    return "\n".join(fold_sections(out)) + "\n"
 
 
 def main(argv):
