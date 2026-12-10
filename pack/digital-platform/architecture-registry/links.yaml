@@ -196,6 +196,30 @@ performs:
 - module: iwe-translation-engine
   subsystem: translator
   when: не установлено
+- module: template-release-candidate
+  subsystem: template-supplier
+  when: по слову Выпускающего (запуск вручную)
+- module: template-release
+  subsystem: template-supplier
+  when: по слову Выпускающего (запуск вручную)
+- module: template-checks
+  subsystem: template-supplier
+  when: на каждый запрос на слияние в шаблон, каждую ночь и после выпуска x.y.0
+- module: template-attestation
+  subsystem: template-supplier
+  when: на каждый запрос на слияние (отпечаток); по одобрению аудитора (подпись)
+- module: template-release-watchdog
+  subsystem: template-supplier
+  when: каждый день в 07:30 МСК
+- module: template-release-notifier
+  subsystem: template-supplier
+  when: каждый день в 07:28 МСК; срочные исправления безопасности — при слиянии
+- module: template-org-sync
+  subsystem: template-supplier
+  when: запуск вручную
+- module: template-glossary-supplier
+  subsystem: translator
+  when: каждый день
 - module: gateway-mcp
   subsystem: gatekeeper
   when: не установлено
@@ -628,6 +652,9 @@ located_in:
 calls:
   snapshot: DP.ARCH.001 §5.1 «Обращается к» (снято 01.11.2026), §10 и проба пути оплаты; «обращается» — направление не уточнено
   items:
+  - from: template-release-notifier
+    to: aist_bot_newarchitecture
+    verb: вызывает
   - from: gateway-mcp
     to: knowledge-mcp
     verb: обращается
@@ -1068,6 +1095,22 @@ deployed:
     site: GitHub Actions
   - module: iwe-translation-engine
     site: не установлено
+  - module: template-release-candidate
+    site: GitHub Actions
+  - module: template-release
+    site: GitHub Actions
+  - module: template-checks
+    site: GitHub Actions
+  - module: template-attestation
+    site: GitHub Actions
+  - module: template-release-watchdog
+    site: GitHub Actions
+  - module: template-release-notifier
+    site: GitHub Actions
+  - module: template-org-sync
+    site: GitHub Actions
+  - module: template-glossary-supplier
+    site: GitHub Actions
   - module: db:persona
     site: Neon
   - module: db:journal

@@ -652,6 +652,70 @@ modules:
   aliases: []
   purpose: перевод по утверждённому словарю понятий
   source: §11.1а (в §5.1 нет)
+- id: template-release-candidate
+  name: сборка кандидата выпуска шаблона
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'собирает кандидата выпуска: по слову Выпускающего берёт названный коммит основной ветки, открывает ветку выпуска release/vX.Y.Z и ставит метку кандидата vX.Y.Z-rc.N; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release-candidate.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-release
+  name: выпуск версии шаблона
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'выпускает версию: ставит метку vX.Y.Z на проверенного кандидата ветки выпуска, только если проверка шаблона на этом коммите прошла; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-checks
+  name: проверки шаблона перед выпуском и после него
+  kind: набор программ
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'проверяет шаблон и заметки выпуска: целостность шаблона, запись в заметках выпуска на каждый запрос на слияние, ссылку на исходную правку автора, ночную проверку и проверку после выпуска x.y.0; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/validate-template.yml, changelog-gate.yml, author-source-gate.yml, nightly-template-audit.yml, post-release-audit.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-attestation
+  name: подпись выпуска шаблона
+  kind: набор программ
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'подписывает выпуск: считает отпечаток изменения в запросе на слияние (только для сведения) и подписывает его после одобрения проверяющего из списка аудиторов; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/attestation-compute.yml, attestation-sign.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-release-watchdog
+  name: сторож зависшего выпуска шаблона
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'каждый день ищет открытые запросы выпуска старше срока и заводит по одному обращению, чтобы Выпускающий получил уведомление; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release-watchdog.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-release-notifier
+  name: рассылка о выпуске шаблона
+  kind: набор программ
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'уведомляет подписчиков: каждый день собирает объявление о вышедших за сутки версиях, а срочные исправления безопасности рассылает сразу; отправляет через бота; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/notify-update.yml, notify-security.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-org-sync
+  name: копирование шаблона в репозитории организации
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'копирует шаблон в закрытые репозитории организации aisystant (только забор, без обратной записи); список репозиториев-получателей пока пуст; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/aisystant-sync.yml'
+  source: РП-73 Ф12, 10.12.2026
+- id: template-glossary-supplier
+  name: поставщик словаря перевода
+  kind: программа
+  system: платформа
+  status: существует
+  aliases: []
+  purpose: 'раз в сутки обходит граф понятий, пересобирает снимок словаря перевода и при изменении открывает запрос на слияние; пилот его сливает, до этого перевод работает по прежнему снимку; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/glossary-supplier.yml'
+  source: РП-73 Ф12, 10.12.2026
 - id: db:persona
   name: база persona
   kind: база данных

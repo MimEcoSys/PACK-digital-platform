@@ -89,7 +89,7 @@ generator: .github/scripts/architecture-registry.py
 
 
 <details>
-<summary><b>Платформа</b> (105)</summary>
+<summary><b>Платформа</b> (113)</summary>
 
 | id | Имя | Другие имена | Вид | Статус | Что делает |
 |---|---|---|---|---|---|
@@ -157,6 +157,14 @@ generator: .github/scripts/architecture-registry.py
 | PostgreSQL 16 с pgvector на tsekh-1 | PostgreSQL 16 с pgvector на tsekh-1 | PostgreSQL 16 с pgvector на tsekh-1 (времянка для проверок переноса баз) | база данных | существует | Docker-compose: PostgreSQL 16 с pgvector и Caddy; проверки переноса баз. Описание сервера tsekh-1 целиком (PostgreSQL, restic, таймеры) хранит репозиторий hetzner-backstage — документ, по которому сервер пересобирают, а не модуль. |
 | translate-sync | перевод шаблона при обновлении |  | программа | существует | переводит тексты шаблона IWE при обновлении основной ветки (GitHub Actions); запускает translate.py. |
 | iwe-translation-engine | движок перевода |  | программа | существует | перевод по утверждённому словарю понятий |
+| template-release-candidate | сборка кандидата выпуска шаблона |  | программа | существует | собирает кандидата выпуска: по слову Выпускающего берёт названный коммит основной ветки, открывает ветку выпуска release/vX.Y.Z и ставит метку кандидата vX.Y.Z-rc.N; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release-candidate.yml |
+| template-release | выпуск версии шаблона |  | программа | существует | выпускает версию: ставит метку vX.Y.Z на проверенного кандидата ветки выпуска, только если проверка шаблона на этом коммите прошла; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release.yml |
+| template-checks | проверки шаблона перед выпуском и после него |  | набор программ | существует | проверяет шаблон и заметки выпуска: целостность шаблона, запись в заметках выпуска на каждый запрос на слияние, ссылку на исходную правку автора, ночную проверку и проверку после выпуска x.y.0; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/validate-template.yml, changelog-gate.yml, author-source-gate.yml, nightly-template-audit.yml, post-release-audit.yml |
+| template-attestation | подпись выпуска шаблона |  | набор программ | существует | подписывает выпуск: считает отпечаток изменения в запросе на слияние (только для сведения) и подписывает его после одобрения проверяющего из списка аудиторов; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/attestation-compute.yml, attestation-sign.yml |
+| template-release-watchdog | сторож зависшего выпуска шаблона |  | программа | существует | каждый день ищет открытые запросы выпуска старше срока и заводит по одному обращению, чтобы Выпускающий получил уведомление; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/release-watchdog.yml |
+| template-release-notifier | рассылка о выпуске шаблона |  | набор программ | существует | уведомляет подписчиков: каждый день собирает объявление о вышедших за сутки версиях, а срочные исправления безопасности рассылает сразу; отправляет через бота; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/notify-update.yml, notify-security.yml |
+| template-org-sync | копирование шаблона в репозитории организации |  | программа | существует | копирует шаблон в закрытые репозитории организации aisystant (только забор, без обратной записи); список репозиториев-получателей пока пуст; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/aisystant-sync.yml |
+| template-glossary-supplier | поставщик словаря перевода |  | программа | существует | раз в сутки обходит граф понятий, пересобирает снимок словаря перевода и при изменении открывает запрос на слияние; пилот его сливает, до этого перевод работает по прежнему снимку; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/glossary-supplier.yml |
 | db:persona | база persona | база persona; БД persona | база данных | существует | база в проекте Neon aisystant (§5.1, строка проекта) |
 | db:journal | база journal | база journal; БД journal | база данных | существует | база в проекте Neon aisystant (§5.1, строка проекта) |
 | db:payment | база payment | база payment; БД payment | база данных | существует | база в проекте Neon aisystant (§5.1, строка проекта) |
@@ -519,6 +527,13 @@ generator: .github/scripts/architecture-registry.py
 | Маршрутизатор задач | artifactor.py | при разборе запроса |
 | Маршрутизатор задач | claude-code | когда скрипт передал задачу агенту |
 | Маршрутизатор задач | route-task.sh | при разборе запроса |
+| Поставщик шаблона IWE | template-attestation | на каждый запрос на слияние (отпечаток); по одобрению аудитора (подпись) |
+| Поставщик шаблона IWE | template-checks | на каждый запрос на слияние в шаблон, каждую ночь и после выпуска x.y.0 |
+| Поставщик шаблона IWE | template-org-sync | запуск вручную |
+| Поставщик шаблона IWE | template-release | по слову Выпускающего (запуск вручную) |
+| Поставщик шаблона IWE | template-release-candidate | по слову Выпускающего (запуск вручную) |
+| Поставщик шаблона IWE | template-release-notifier | каждый день в 07:28 МСК; срочные исправления безопасности — при слиянии |
+| Поставщик шаблона IWE | template-release-watchdog | каждый день в 07:30 МСК |
 | Учётчик времени | vscode-wakatime | на событиях рантайма и редактора |
 | Учётчик времени | wakatime-heartbeat.sh | на событиях рантайма и редактора |
 | Диспетчер инструментов | REFRESH_TOKEN_KV | не установлено |
@@ -526,6 +541,7 @@ generator: .github/scripts/architecture-registry.py
 | Диспетчер инструментов | gateway-mcp | на каждый вызов MCP |
 | Диспетчер инструментов | kimi-adapter | не установлено |
 | Переводчик | iwe-translation-engine | не установлено |
+| Переводчик | template-glossary-supplier | каждый день |
 | Переводчик | translate-sync | при обновлении основной ветки шаблона |
 | Доставщик обновлений | launchd | при установке, по вызову обновления и по расписанию |
 | Доставщик обновлений | setup.sh | при установке, по вызову обновления и по расписанию |
@@ -568,7 +584,7 @@ generator: .github/scripts/architecture-registry.py
 | Backblaze B2 | Backblaze B2 бакет |
 | ChatGPT (OpenAI) | chatgpt-company-agent |
 | Cloudflare Workers | OBSERVABILITY_STATE, REFRESH_TOKEN_KV, TokenRefreshCoalescer, db:open-tserenov-com, digital-twin-mcp, event-gateway, fsm-mcp, full-ingest-batches, gateway-mcp, guides-mcp, knowledge-mcp, method-library, observability-webhook, open-tserenov-com, payment-receiver, personal-knowledge-mcp, reindex, simulator-proxy, status-proxy |
-| GitHub Actions | translate-sync |
+| GitHub Actions | template-attestation, template-checks, template-glossary-supplier, template-org-sync, template-release, template-release-candidate, template-release-notifier, template-release-watchdog, translate-sync |
 | Kubernetes через werf | SystemsSchool_bot |
 | Neon | Neon: проект aisystant, Neon: проект mentorship, db:community, db:health, db:indicators, db:journal, db:knowledge, db:lead, db:learning, db:payment, db:persona, db:platform, db:publication, db:reference, db:rewards, db:secrets, db:subscription |
 | Nomad | ssm2025 |
@@ -589,6 +605,7 @@ generator: .github/scripts/architecture-registry.py
 
 | Кто | Глагол | Кому |
 |---|---|---|
+| template-release-notifier | вызывает | aist_bot_newarchitecture |
 | gateway-mcp | обращается | knowledge-mcp |
 | gateway-mcp | обращается | digital-twin-mcp |
 | gateway-mcp | обращается | personal-knowledge-mcp |
@@ -690,27 +707,27 @@ generator: .github/scripts/architecture-registry.py
 
 > По записанным связям; «затронет» значит «есть связь», а не «точно сломается». Через базу влияние идёт только по связям с явным «пишет»; связи «обращается» без направления к базе считаются чтением. Ссылки из раздела «Уточнить у владельцев модулей» в расчёт не входят.
 
-- **gateway-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **gateway-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **TokenRefreshCoalescer**: по записанным связям ничего
 - **kimi-adapter**: по записанным связям ничего
-- **knowledge-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает knowledge-mcp); github-integration-service (вызывает knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **knowledge-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает knowledge-mcp); github-integration-service (вызывает knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **guides-mcp**: по записанным связям ничего
 - **open-tserenov-com**: по записанным связям ничего
 - **open.system-school.ru**: по записанным связям ничего
 - **open.aisystant.com**: по записанным связям ничего
 - **plus.system-school.ru**: по записанным связям ничего
-- **personal-knowledge-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает personal-knowledge-mcp); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **personal-knowledge-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает personal-knowledge-mcp); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **github-integration-service**: по записанным связям ничего
-- **digital-twin-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает digital-twin-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **digital-twin-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает digital-twin-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **learning-context-service**: по записанным связям ничего
 - **iwe-profiler**: по записанным связям ничего
 - **iwe-stage-evaluator**: по записанным связям ничего
 - **iwe-stage-controller**: по записанным связям ничего
-- **event-gateway**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет event-gateway); bridge-2-events-poller (вызывает event-gateway); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет event-gateway); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); librechat-stand (вызывает gateway-mcp); multi-domain-projection-worker (читает db:learning, куда пишет event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
+- **event-gateway**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет event-gateway); bridge-2-events-poller (вызывает event-gateway); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет event-gateway); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); librechat-stand (вызывает gateway-mcp); multi-domain-projection-worker (читает db:learning, куда пишет event-gateway); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); template-release-notifier (вызывает aist_bot_newarchitecture); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
 - **trace-accountant**: по записанным связям ничего
-- **activity-hub**: agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет activity-hub); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет activity-hub); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (вызывает activity-hub); iwe-stage-evaluator (вызывает activity-hub); kimi-adapter (вызывает gateway-mcp); learning-context-service (читает db:learning, куда пишет activity-hub); librechat-stand (вызывает gateway-mcp); multi-domain-projection-worker (читает db:learning, куда пишет activity-hub); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет activity-hub); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
+- **activity-hub**: agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:learning, куда пишет activity-hub); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (читает db:learning, куда пишет activity-hub); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (вызывает activity-hub); iwe-stage-evaluator (вызывает activity-hub); kimi-adapter (вызывает gateway-mcp); learning-context-service (читает db:learning, куда пишет activity-hub); librechat-stand (вызывает gateway-mcp); multi-domain-projection-worker (читает db:learning, куда пишет activity-hub); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); template-release-notifier (вызывает aist_bot_newarchitecture); trace-accountant (читает db:learning, куда пишет activity-hub); user-profile-service (вызывает aist_bot_newarchitecture); ЮKassa (вызывает payment-receiver)
 - **bridge-2-events-poller**: по записанным связям ничего
-- **multi-domain-projection-worker**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:indicators, куда пишет multi-domain-projection-worker); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); librechat-stand (вызывает gateway-mcp); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (читает db:subscription, куда пишет multi-domain-projection-worker); ЮKassa (вызывает payment-receiver)
+- **multi-domain-projection-worker**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:indicators, куда пишет multi-domain-projection-worker); bridge-2-events-poller (вызывает event-gateway); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); librechat-stand (вызывает gateway-mcp); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); template-release-notifier (вызывает aist_bot_newarchitecture); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (читает db:subscription, куда пишет multi-domain-projection-worker); ЮKassa (вызывает payment-receiver)
 - **fsm-mcp**: по записанным связям ничего
 - **simulator-proxy**: по записанным связям ничего
 - **checklist-mcp**: по записанным связям ничего
@@ -721,7 +738,7 @@ generator: .github/scripts/architecture-registry.py
 - **observability-webhook**: по записанным связям ничего
 - **status-proxy**: по записанным связям ничего
 - **payment-receiver**: ЮKassa (вызывает payment-receiver)
-- **payment-registry**: aist_bot_newarchitecture (читает db:subscription, куда пишет payment-registry); gateway-mcp (читает db:subscription, куда пишет payment-registry); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (читает db:subscription, куда пишет payment-registry)
+- **payment-registry**: aist_bot_newarchitecture (читает db:subscription, куда пишет payment-registry); gateway-mcp (читает db:subscription, куда пишет payment-registry); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (читает db:subscription, куда пишет payment-registry)
 - **agent-runner**: по записанным связям ничего
 - **agent-status-service**: по записанным связям ничего
 - **hermes-agent**: по записанным связям ничего
@@ -729,9 +746,9 @@ generator: .github/scripts/architecture-registry.py
 - **Ory**: TokenRefreshCoalescer (вызывает Ory); agent-status-service (вызывает Ory); fsm-mcp (вызывает Ory); kimi-adapter (вызывает Ory); librechat-stand (вызывает Ory); trace-accountant (вызывает Ory); user-profile-service (вызывает Ory)
 - **mentorship-service**: по записанным связям ничего
 - **chat-analyst-service**: по записанным связям ничего
-- **iwe-llm-proxy**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); user-profile-service (вызывает aist_bot_newarchitecture)
-- **litellm**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); iwe-llm-proxy (вызывает litellm); user-profile-service (вызывает aist_bot_newarchitecture)
-- **aist_bot_newarchitecture**: iwe-browser-extension (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
+- **iwe-llm-proxy**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
+- **litellm**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); iwe-llm-proxy (вызывает litellm); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
+- **aist_bot_newarchitecture**: iwe-browser-extension (вызывает aist_bot_newarchitecture); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **SystemsSchool_bot**: по записанным связям ничего
 - **system-school.ru**: по записанным связям ничего
 - **ssm2025**: по записанным связям ничего
@@ -750,7 +767,15 @@ generator: .github/scripts/architecture-registry.py
 - **agent-trace-uploader**: по записанным связям ничего
 - **translate-sync**: по записанным связям ничего
 - **iwe-translation-engine**: по записанным связям ничего
-- **iwe-interlocutor**: aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
+- **template-release-candidate**: по записанным связям ничего
+- **template-release**: по записанным связям ничего
+- **template-checks**: по записанным связям ничего
+- **template-attestation**: по записанным связям ничего
+- **template-release-watchdog**: по записанным связям ничего
+- **template-release-notifier**: по записанным связям ничего
+- **template-org-sync**: по записанным связям ничего
+- **template-glossary-supplier**: по записанным связям ничего
+- **iwe-interlocutor**: aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **day-open-pipeline-watchdog**: по записанным связям ничего
 - **claude-code**: по записанным связям ничего
 - **lazy-context-loader.sh**: по записанным связям ничего
@@ -862,7 +887,7 @@ generator: .github/scripts/architecture-registry.py
 - **chatgpt-company-agent**: по записанным связям ничего
 - **calendar-module**: по записанным связям ничего
 - **memory-module**: по записанным связям ничего
-- **notification-center**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает notification-center); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); user-profile-service (вызывает aist_bot_newarchitecture)
+- **notification-center**: aist_bot_newarchitecture (вызывает iwe-interlocutor); gateway-mcp (вызывает notification-center); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **method-library**: по записанным связям ничего
 - **payment-service**: по записанным связям ничего
 
