@@ -182,6 +182,24 @@ related:
 | Активный вывод | Active Inference | имя теории, не переводить | DP.METHOD.053 | пилот, 2026-11-09 |
 | Выпускающий | Release Owner | не «Release Issuer» | DP.ROLE.120 | пилот, 2026-11-07 |
 | Библиотека методов | Method Library | — | DP.METHOD.263 | пилот, 2026-12-09 |
+| Метод освоения IWE | Mastering IWE | не «IWE Onboarding» (онбординг — только подметоды 1-3) | DP.METHOD.268 |  |
+| Маршрут из подметодов | Submethod route | тип метода по DP.WP.018 §6а | DP.METHOD.268 |  |
+| Подметод | Submethod | не «Substep»; в карточке подметоды — раздел `Stages` | DP.METHOD.268 |  |
+| Быстрый старт | Quick Start | — | DP.METHOD.268 |  |
+| Развитие среды | Growing Your Environment | — | DP.METHOD.268 |  |
+| Знакомство | Getting Acquainted | не «First contact» (занято вехой Э1 чек-листа) | DP.METHOD.268 |  |
+| Первый результат | First Result | — | DP.METHOD.268 |  |
+| Свой цикл работы | Your Own Work Cycle | — | DP.METHOD.268 |  |
+| Своя база | Your Own Knowledge Base | — | DP.METHOD.268 |  |
+| Регулярность | Regularity | Consistency — альтернатива на выбор автора; Routine — не основное | DP.METHOD.268 |  |
+| Чек-лист участника экосистемы | Ecosystem participant checklist | — | DP.METHOD.268 |  |
+| Окно (IWE) | Window | Channel — только пояснение; не «Surface» (так в чек-листе участника) | DP.METHOD.268 |  |
+| ИИ-среда (своя) | Your AI environment | — | DP.METHOD.268 |  |
+| Помощник IWE (ведущий) | Guide | так в DP.WP.018 | DP.METHOD.268 |  |
+| Диагностика ступени | Stage diagnostics | — | DP.METHOD.268 |  |
+| Персональное руководство | Personal guide | — | DP.METHOD.268 |  |
+| Цифровой двойник | Digital twin | — | DP.METHOD.268 |  |
+| Рабочая сессия | Work session | — | DP.METHOD.268 |  |
 
 ---
 
