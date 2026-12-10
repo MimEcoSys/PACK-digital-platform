@@ -1,7 +1,6 @@
 source: DP.ARCH.001 §4.1, §5.1, §5.3, §11.1а, PACK-digital-platform origin/main 19.11.2026; перенос РП-611 Ф34; сторона IWE — DP.ARCH.001 §4.2, §5.2, §11.1, PACK-digital-platform origin/main 21.11.2026;
   перенос РП-616 Ф7
 excluded:
-- 'iwe-dashboard-nightly-writer — программа IWE автора (ночная запись личного табло из его репозитория стратегии), не модуль платформы; учёт установки IWE автора — РП-616 (снят РП-73 Ф13, 09.12.2026)'
 - knowledge-mcp-template — документ (заготовка воркера), не модуль
 - Aisystant LMS PostgreSQL — чужая система (§5.3); строка §5.1 — расхождение (Р8)
 - 'bridge-scope-service — выведен 17.06.2026, защита записи перенесена в personal-knowledge-mcp (РП-410); в шлюзе осталась только необязательная настройка SCOPE_SERVICE_URL (снят РП-73 Ф8, 09.12.2026)'
@@ -893,7 +892,7 @@ modules:
   system: IWE
   status: существует
   aliases: []
-  purpose: 'CLI-рантайм агента; варианты — Codex CLI, Kimi CLI, Hermes Agent; происхождение: поставляет вендор или хост (х); в шаблоне нет'
+  purpose: 'CLI-рантайм агента; варианты — Codex CLI (codex-cli), Kimi CLI (kimi-cli), Hermes Agent; происхождение: поставляет вендор или хост (х); в шаблоне нет'
 - id: lazy-context-loader.sh
   name: lazy-context-loader.sh
   kind: программа
@@ -1426,7 +1425,7 @@ modules:
   system: IWE
   status: существует
   aliases: [overnight-auditor]
-  purpose: 'ночная проверка безопасности, техдолга и диска: пользовательская служба, запускает DS-my-strategy/scripts/overnight-auditor.sh; системная служба с тем же именем (агент R24, DS-autonomous-agents) — другая программа, здесь не записана; происхождение: только в установке автора (а); в шаблоне нет'
+  purpose: 'ночная проверка безопасности, техдолга и диска: пользовательская служба, запускает DS-my-strategy/scripts/overnight-auditor.sh; системная служба с тем же именем (агент R24) запускает другую программу — DS-autonomous-agents/overnight-auditor.sh; происхождение: только в установке автора (а); в шаблоне нет'
   source: РП-616 Ф7, снято с установки автора 29.11.2026 (systemd и launchd)
 - id: ledger-publish
   name: ledger-publish
@@ -1763,3 +1762,676 @@ modules:
   aliases: []
   purpose: 'новый платёжный сервис (разработчик — Дима); на 08.12.2026 реальных платежей не принимает; место в общей схеме платежей и состав первого переноса в VK согласуются в РП-542'
   source: 'MimEcoSys/payment-service; РП-542 (ответ Димы 07–08.12.2026); место работы не установлено; сверка РП-73 Ф8 09.12.2026'
+- id: kimi-cli
+  name: Kimi CLI
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'CLI-рантайм агента Kimi; вариант Claude Code; происхождение: поставляет вендор или хост (х); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: codex-cli
+  name: Codex CLI
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'CLI-рантайм агента Codex; вариант Claude Code; происхождение: поставляет вендор или хост (х); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: night-cycle-runner.sh
+  name: night-cycle-runner.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-day-open (служба автора)
+  purpose: 'запускает ночной конвейер открытия дня (process-runner.py start day-open) в отдельной копии хранилища управления; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: day-close-pipeline-watchdog.sh
+  name: day-close-pipeline-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сторожит конвейер закрытия дня по принципу «мёртвой руки»: только сигналит, сам ничего не чинит; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: mac-hygiene.sh
+  name: mac-hygiene.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'следит за памятью, нагрузкой и диском Mac и убирает старые временные папки сессий Claude; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: rotate-launchd-logs.sh
+  name: rotate-launchd-logs.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'поворачивает журналы служб launchd без перезапуска служб (копирует и усекает файл); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: remind-day-open.sh
+  name: remind-day-open.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'напоминает человеку в Telegram открыть день; носитель ступени 1 функциональной части «Камердинер» (DP.ROLE.128); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: remind-week-close.sh
+  name: remind-week-close.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'напоминает человеку в Telegram закрыть неделю; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: remind-strategy-session.sh
+  name: remind-strategy-session.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'напоминает человеку в Telegram провести стратегическую сессию; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: remind-month-close.sh
+  name: remind-month-close.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'напоминает человеку в Telegram закрыть месяц; день выбирает сам; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: remind-deps-check.sh
+  name: remind-deps-check.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'напоминает человеку в Telegram проверить зависимости pip и npm; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: monthly-maintenance.sh
+  name: monthly-maintenance.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'обслуживает приложения GitHub и журналы; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: mcp-healthcheck.sh
+  name: mcp-healthcheck.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет серверы MCP, в том числе локальный шлюз; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: token-rotation-check.sh
+  name: token-rotation-check.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет сроки жизни токенов по описи процессов и предупреждает о замене; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: data-gap-watchdog.sh
+  name: data-gap-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет свежесть самих данных личных потоков (время последней строки), а не успех запуска; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: kimi-session-watchdog.sh
+  name: kimi-session-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - kimi-watchdog (служба автора)
+  purpose: 'сторожит зависшие и замолчавшие сессии агентов; копия автора отличается от шаблонной; происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/kimi-session-watchdog.sh'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: kimi-compaction-watchdog.sh
+  name: kimi-compaction-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'следит за журналами Kimi CLI и уведомляет о сжатии беседы и высоком расходе; происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/kimi-compaction-watchdog.sh'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: tsekh1-mac-publish-watchdog.sh
+  name: tsekh1-mac-publish-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет живость публикации машинного журнала с машины, где нет своего таймера синхронизации; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: convergence-alarm.py
+  name: convergence-alarm.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сигналит днём, если управляемая копия хранилища дольше порога отстаёт от своей основной ветки; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: convergence-digest.sh
+  name: convergence-digest.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'собирает утреннюю сводку человеку о расхождении копий хранилищ на его машинах; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: date-watchdog.sh
+  name: date-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-date-watchdog (служба автора)
+  purpose: 'находит пропущенные ритмические процессы; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: notify-digest-drain.sh
+  name: notify-digest-drain.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'собирает накопленные уведомления в одну сводку Telegram; тихие часы 23:00–07:00 заданы в программе; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: notify-admission-janitor.sh
+  name: notify-admission-janitor.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'независимо разбирает очередь допуска уведомлений; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: canon-dirty-early-warning.sh
+  name: canon-dirty-early-warning.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'рано сигналит о хронически грязной основной копии хранилища управления; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: llm-health-check.sh
+  name: llm-health-check.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-llm-health (служба автора)
+  purpose: 'проверяет доступность адресов языковых моделей; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: iwe-health-update
+  name: iwe-health-update
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'обновляет файл состояния здоровья служб; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: iwe-failure-alert
+  name: iwe-failure-alert
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-alert
+  purpose: 'сигналит в Telegram о сбое любой службы (служба-образец systemd с «@»); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: night-cycle-verify.sh
+  name: night-cycle-verify.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет со стороны ночной цикл открытия дня и недели: сверяет итог по основной ветке, а не по коду возврата; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: night-cycle-week.sh
+  name: night-cycle-week.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'закрывает и открывает неделю ночью; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: deploy-watchdog.sh
+  name: deploy-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - deploy-watchdog (служба автора)
+  purpose: 'следит за статусом выкладок бота на Railway (прод и пилот), чтобы упавшая выкладка не оставалась незамеченной; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: release-drift-watchdog.sh
+  name: release-drift-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - release-drift-watchdog (служба автора)
+  purpose: 'запускает детектор смыслового расхождения веток бота pilot и production; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: release-watch.sh
+  name: release-watch.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - release-watch (служба автора)
+  purpose: 'сторожит зависшие обращения о выпуске шаблона IWE; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: knowledge-audit-watchdog.sh
+  name: knowledge-audit-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - knowledge-audit-watchdog (служба автора)
+  purpose: 'по очереди запускает аудит знаний одного пака Экстрактором; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: rewards-accrual-watchdog.sh
+  name: rewards-accrual-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - rewards-accrual-watchdog (служба автора)
+  purpose: 'сигналит, если за сутки не было начислений вознаграждений; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: iwe-issue-watcher.sh
+  name: iwe-issue-watcher.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - issue-watcher (служба автора)
+  purpose: 'сторожит новые задачи (issues) в репозиториях IWE на GitHub; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: unsatisfied-report.sh
+  name: unsatisfied-report.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - feedback-triage (служба автора)
+  purpose: 'собирает отчёт по разбору отзывов пользователей бота; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: notification-center-monitor.py
+  name: notification-center-monitor.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сигналит о пределе доставки Центра уведомлений; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: neon-conn-sampler.py
+  name: neon-conn-sampler.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'замеряет число подключений к Neon по ролям, без секретов в журнале; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: check-wp353-trigger.sh
+  name: check-wp353-trigger.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - wp353-trigger-check (служба автора)
+  purpose: 'считает пользователей из контрольной группы с появившейся оценкой ступени (условие РП-353); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: systemsworld-watchdog.sh
+  name: systemsworld-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - systemsworld-watchdog (служба автора)
+  purpose: 'сторожит доступность форума systemsworld.club; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: backup-stress-test.sh
+  name: backup-stress-test.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет восстановление резервных копий баз Neon платформы; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: 'следит за платформой, а не за IWE пользователя: работа автора как разработчика платформы; подсистемы IWE для неё нет (критерий РП-616 Ф12)'
+- id: build-process-board.py
+  name: build-process-board.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-wp-panel-snapshot (служба автора)
+  purpose: 'собирает табло прогонов процессов из карточек прогонов и JSON-снимок для общей панели; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: wp417-panel-worker.sh
+  name: wp417-panel-worker.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ночью рассчитывает панель дня пользователя; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: wp-sync-bundle-batch.sh
+  name: wp-sync-bundle-batch.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'актуализирует все активные РП; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: wp244-collect-metrics.sh
+  name: wp244-collect-metrics.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'собирает метрики стоимости, задержки и размера для решения по РП-244; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: tsekh1-git-sync.sh
+  name: tsekh1-git-sync.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-tsekh1-sync (служба автора)
+  purpose: 'безопасно синхронизирует хранилище управления с origin; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: iwe-pull-repos
+  name: iwe-pull-repos
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'получает изменения хранилищ (fetch) и сторожит отставание; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: iwe-push-ahead
+  name: iwe-push-ahead
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'отправляет неотправленные коммиты хранилищ; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: shared-copies-refresh.py
+  name: shared-copies-refresh.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'возвращает общие копии хранилищ на их основную ветку; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: stash-reaper.sh
+  name: stash-reaper.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'убирает старые отложенные правки git только в карантин, без удаления; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: refs-sync-broker.sh
+  name: refs-sync-broker.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'получает изменения только в ссылки удалённых веток, рабочие деревья не трогает; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: reader-copies-sync.py
+  name: reader-copies-sync.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'перематывает копии для чтения вперёд до основной ветки; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: mac-canon-sync-backstop.sh
+  name: mac-canon-sync-backstop.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'подстраховывает публикацию машинного журнала и безопасную синхронизацию основной копии; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: sync-extensions-auto.sh
+  name: sync-extensions-auto.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - sync-server-extensions (служба автора)
+  purpose: 'доставляет расширения настройки на сервер; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: wp-dashboard-main-sync
+  name: wp-dashboard-main-sync
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'назначение не установлено: скрипта нет в хранилищах сервера, сверить на Mac (РП-616 Ф12); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: wakatime-export.sh
+  name: wakatime-export.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'выгружает сырые данные WakaTime, пока сервис их не стёр (поток личных данных PIPE-03); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: backup-icloud.sh
+  name: backup-icloud.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'собирает архив IWE без .git и зависимостей в папку копий (по умолчанию iCloud Drive) и хранит последние четыре; происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/backup-icloud.sh'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+- id: iwe-dashboard-nightly-writer
+  name: iwe-dashboard-nightly-writer
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ночью записывает личное табло в хранилище табло (PD-dashboard); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: показывает состояние работ вне редактора; подсистемы для табло вне редактора в справочнике нет
+- id: iwe-mobile-overview-export
+  name: iwe-mobile-overview-export
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'выгружает мобильный обзор РП (export.cjs); происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: показывает состояние работ вне редактора; подсистемы для табло вне редактора в справочнике нет
+- id: wp-secretary-queue.sh
+  name: wp-secretary-queue.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'по карточкам, ждущим решения человека, готовит пары «вопрос и предложенный ответ» (Секретарь очереди решений РП-503, не роль «Секретарь» §17 и не модуль secretary); происхождение: только в установке
+    автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа безголового конвейера РП-503, не функциональной подсистемы (DP.ARCH.001 §11.1)
+- id: wp-pool-cascade.sh
+  name: wp-pool-cascade.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'отбирает двоичными фильтрами кандидатов предодобренного пула РП для безголового запуска; происхождение: есть в шаблоне IWE (ш); в шаблоне: scripts/wp-pool-cascade.sh'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа безголового конвейера РП-503 (предодобренный пул), не функциональной подсистемы
+- id: wp-pool-tiebreak.sh
+  name: wp-pool-tiebreak.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'выбирает между равными кандидатами пула через /bottleneck-pick; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа безголового конвейера РП-503 (предодобренный пул), не функциональной подсистемы
+- id: DS-autonomous-agents/overnight-auditor.sh
+  name: overnight-auditor.sh (DS-autonomous-agents)
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - iwe-overnight-auditor (системная служба автора)
+  - auditor (контейнер docker)
+  purpose: 'запускает агента Аудитор (VR.R.002, R24) на проверку безопасности; другая программа, чем iwe-overnight-auditor; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа роли Аудитор (VR.R.002), не функциональной подсистемы
+- id: r30-pack-gap-observer.sh
+  name: r30-pack-gap-observer.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - r30-observer (служба автора)
+  purpose: 'наблюдает пробелы паков; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа роли DP.ROLE.062, не функциональной подсистемы
+- id: r31-orgdev-detector.sh
+  name: r31-orgdev-detector.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases:
+  - r31-detector (служба автора)
+  purpose: 'находит оргхаос в потоке задач человека; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа роли DP.ROLE.063, не функциональной подсистемы
+- id: visionary-night.py
+  name: visionary-night.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'ночью завершает выдачу Визионера к утреннему сообщению; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа роли Визионер (DP.ROLE.127), не функциональной подсистемы
+- id: dispatcher-drift-test.sh
+  name: dispatcher-drift-test.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'сверяет выложенный на сервер диспетчер агентов с основной веткой; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: update-claude-cli
+  name: update-claude-cli
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'обновляет Claude CLI до последней версии; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: gate-sweep-watchdog.sh
+  name: gate-sweep-watchdog.sh
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'подтверждает, что плановая проверка обхода шлюзов на GitHub жива; своих сообщений не шлёт; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: calendar-project
+  name: программы календаря проектов
+  kind: набор программ
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'переносят сроки РП из карточек и расписание описи процессов в календари «Сроки РП» и «Системные таймеры» (calendar-project-deadlines.py, calendar-project-timers.py); происхождение: только в
+    установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: подсистема «Календарь IWE» проектируется (DP.ARCH.001 §9.9), в справочнике подсистем её пока нет
+- id: method-card-refresh.py
+  name: method-card-refresh.py
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'выравнивает английские карточки Библиотеки методов по русским источникам; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: служебная программа автора без функциональной подсистемы IWE (DP.ARCH.001 §11.1)
+- id: caddy
+  name: caddy
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'веб-сервер и обратный прокси машины; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: fail2ban
+  name: fail2ban
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'блокирует адреса после неудачных попыток входа; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: herdr-core
+  name: herdr-core
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'держит терминалы с программами и агентами живыми между подключениями; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: nixos-upgrade
+  name: nixos-upgrade
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'обновляет систему NixOS; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: zfs-auto-snapshot
+  name: zfs-auto-snapshot
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'делает снимки файловой системы ZFS; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
+- id: zfs-scrub
+  name: zfs-scrub
+  kind: программа
+  system: IWE
+  status: существует
+  aliases: []
+  purpose: 'проверяет целостность дисков ZFS; происхождение: только в установке автора (а); в шаблоне нет'
+  source: РП-616 Ф12, учёт установки автора 10.12.2026
+  no_subsystem: программа уровня ОС, как systemd и launchd (решение пилота 29.11.2026)
