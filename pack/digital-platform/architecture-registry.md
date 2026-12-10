@@ -89,7 +89,7 @@ generator: .github/scripts/architecture-registry.py
 
 
 <details>
-<summary><b>Платформа</b> (104)</summary>
+<summary><b>Платформа</b> (105)</summary>
 
 | id | Имя | Другие имена | Вид | Статус | Что делает |
 |---|---|---|---|---|---|
@@ -149,6 +149,7 @@ generator: .github/scripts/architecture-registry.py
 | restic | restic | restic (программа резервного копирования баз Neon и локальных файлов) | программа | существует | Дампит базы Neon через pg_dump и шифрованно копирует в Backblaze B2; чистит старые копии. |
 | bitcoind-ots-verify | bitcoind-ots-verify и программа якорения OpenTimestamps | bitcoind-ots-verify и программа якорения OpenTimestamps; bitcoind-ots-verify и программа якорения OpenTimestamps (wp455); программа якорения OpenTimestamps | набор программ | существует | Независимо проверяет якоря цепочки хешей в OpenTimestamps; делает новые якоря, наблюдает за ними. |
 | Backblaze B2 бакет | Backblaze B2 | Backblaze B2 (бакет резервных копий) | хранилище | существует | Внешнее хранилище шифрованных копий Neon и файлов. |
+| librechat-stand | стенд iwe.system-school.ru | iwe.system-school.ru; стенд LibreChat | программа | существует | общий чат с платформенным агентом в браузере (LibreChat с подключёнными MCP платформы, вход через Ory) для всех участников; модуль платформы — решение пилота 10.12.2026; настройку выпускает Паша (DP.ARCH.001 §2) |
 | Metabase | Metabase |  | программа | существует | BI по шестнадцати источникам Neon. |
 | Directus | Directus |  | программа | существует | Админка и CMS для справочников, платежей и ручных операций. |
 | Neon: проект aisystant | Neon: проект aisystant | Neon: проект aisystant (кластер баз данных) | проект баз данных | существует | Миграции создают БД persona, journal, payment, subscription, indicators, learning, knowledge, reference, rewards, publication, community, lead, health, secrets и схемы audit, agent_trace, concept_graph. |
@@ -575,7 +576,7 @@ generator: .github/scripts/architecture-registry.py
 | VS Code пользователя | DS-iwe-session-trigger, DS-iwe-wp-panel, vscode-wakatime |
 | браузер пользователя | iwe-browser-extension |
 | машина пользователя | PostgreSQL 16 с pgvector на tsekh-1 (tsekh-1 (сервер автора)), add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, better-stack-heartbeat (tsekh-1 (сервер автора)), bitcoind-ots-verify (tsekh-1 (сервер автора)), bridge-2-events-poller (tsekh-1 (сервер автора)), build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, club-publisher-poll (tsekh-1 (сервер автора)), code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline-watchdog (tsekh-1 (сервер автора)), day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, image-bot (tsekh-1 (сервер автора)), image-service (tsekh-1 (сервер автора)), image-tunnel (tsekh-1 (сервер автора)), inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-activity-hub-sync (tsekh-1 (сервер автора)), iwe-audit.sh, iwe-drift.sh, iwe-engagement-collector-full (tsekh-1 (сервер автора)), iwe-grep-secret.sh, iwe-notification-center-canary (tsekh-1 (сервер автора)), iwe-notification-center-counter (tsekh-1 (сервер автора)), iwe-onboarding-controller (tsekh-1 (сервер автора)), iwe-prefetch-knowledge-snapshot (Mac автора), iwe-prefetch-knowledge-snapshot (tsekh-1 (сервер автора)), iwe-profiler (tsekh-1 (сервер автора)), iwe-render-pilot-guides (tsekh-1 (сервер автора)), iwe-stage-controller (tsekh-1 (сервер автора)), iwe-stage-evaluator (tsekh-1 (сервер автора)), iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl (tsekh-1 (сервер автора)), lms-subscription-reconciler (Mac автора), local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, payment-registry (tsekh-1 (сервер автора)), personal-guide-update (Mac автора), post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restic (tsekh-1 (сервер автора)), restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
-| не установлено | aisystant-com, calendar-module, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, memory-module, open.aisystant.com, payment-service |
+| не установлено | aisystant-com, calendar-module, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, librechat-stand, memory-module, open.aisystant.com, payment-service |
 
 
 </details>
@@ -733,6 +734,7 @@ generator: .github/scripts/architecture-registry.py
 - **aisystant-com**: по записанным связям ничего
 - **restic**: по записанным связям ничего
 - **bitcoind-ots-verify**: по записанным связям ничего
+- **librechat-stand**: по записанным связям ничего
 - **Metabase**: по записанным связям ничего
 - **Directus**: по записанным связям ничего
 - **iwe-browser-extension**: по записанным связям ничего
@@ -932,6 +934,7 @@ flowchart LR
 
 Программы без подсистемы (с причиной):
 
+- **librechat-stand**: подсистема — решение пилота (РП-73 Ф12): окно того же класса, что бот (DP.IWE.004); ближайшие — «Окно разговора» (сейчас описана только для мессенджера) и «Собеседник»
 - **Metabase**: отчёты для команды по базам Neon; функции платформы для пользователей не выполняет (решение 19.11.2026: «Общие базы и управление данными» — подпись группы, не подсистема)
 - **secret-leak-redact.sh**: в DP.ARCH.001 §11.1 не назван ни у одной подсистемы
 - **dt-collect-neon.py**: в DP.ARCH.001 §11.1 не назван ни у одной подсистемы
