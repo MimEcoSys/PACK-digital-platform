@@ -610,6 +610,141 @@ performs:
 - module: memory-module
   subsystem: personal-knowledge-keeper
   when: 'проектируется: по записи и поиску из окон без файлов'
+- module: kimi-cli
+  subsystem: work-executor
+  when: 'в каждой сессии: агент выполняет задачу'
+- module: kimi-cli
+  subsystem: context-loader
+  when: при старте сессии читает инструкции и память
+- module: codex-cli
+  subsystem: work-executor
+  when: 'в каждой сессии: агент выполняет задачу'
+- module: codex-cli
+  subsystem: context-loader
+  when: при старте сессии читает инструкции и память
+- module: night-cycle-runner.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: day-close-pipeline-watchdog.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: mac-hygiene.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: rotate-launchd-logs.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: remind-day-open.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: remind-week-close.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: remind-strategy-session.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: remind-month-close.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: remind-deps-check.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: monthly-maintenance.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: mcp-healthcheck.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: token-rotation-check.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: data-gap-watchdog.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: kimi-session-watchdog.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: kimi-compaction-watchdog.sh
+  subsystem: background-attendant
+  when: постоянно
+- module: tsekh1-mac-publish-watchdog.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: convergence-alarm.py
+  subsystem: background-attendant
+  when: по расписанию
+- module: convergence-digest.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: date-watchdog.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: notify-digest-drain.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: notify-admission-janitor.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: canon-dirty-early-warning.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: llm-health-check.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: iwe-health-update
+  subsystem: background-attendant
+  when: по расписанию
+- module: iwe-failure-alert
+  subsystem: background-attendant
+  when: при отказе службы
+- module: night-cycle-verify.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: night-cycle-week.sh
+  subsystem: background-attendant
+  when: по расписанию
+- module: build-process-board.py
+  subsystem: work-board
+  when: по расписанию
+- module: wp417-panel-worker.sh
+  subsystem: work-accountant
+  when: по расписанию
+- module: wp-sync-bundle-batch.sh
+  subsystem: work-accountant
+  when: по расписанию
+- module: tsekh1-git-sync.sh
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: iwe-pull-repos
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: iwe-push-ahead
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: shared-copies-refresh.py
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: stash-reaper.sh
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: refs-sync-broker.sh
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: reader-copies-sync.py
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: mac-canon-sync-backstop.sh
+  subsystem: agent-coordinator
+  when: по расписанию
+- module: sync-extensions-auto.sh
+  subsystem: update-deliverer
+  when: по расписанию
+- module: wakatime-export.sh
+  subsystem: personal-data-collector
+  when: по расписанию
+- module: backup-icloud.sh
+  subsystem: version-keeper
+  when: по расписанию
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
