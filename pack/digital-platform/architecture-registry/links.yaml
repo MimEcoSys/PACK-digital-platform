@@ -213,7 +213,7 @@ performs:
   when: по сообщению человека в окне разговора и по собственной инициативе (проектируется)
 - module: day-open-pipeline-watchdog
   subsystem: background-attendant
-  when: ежедневно в 06:30 по таймеру на Цехе
+  when: ежедневно по таймеру
 - module: claude-code
   subsystem: work-executor
   when: 'в каждой сессии: агент выполняет задачу'
@@ -1108,7 +1108,6 @@ deployed:
     site: не установлено
   - module: day-open-pipeline-watchdog
     site: машина пользователя
-    instance: tsekh-1 (сервер автора)
   - module: claude-code
     site: машина пользователя
   - module: lazy-context-loader.sh
