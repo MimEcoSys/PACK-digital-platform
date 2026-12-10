@@ -1,6 +1,7 @@
 ---
 id: DP.AISYS.016
 name: Помощник
+name_ru: Помощник
 name_en: Assistant
 type: ai-system-passport
 status: draft
