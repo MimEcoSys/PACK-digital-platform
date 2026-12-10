@@ -202,6 +202,12 @@ performs:
 - module: Directus
   subsystem: cashier
   when: при ручных правках платежей и выдаче подписки (DP.ARCH.001 §5.3)
+- module: librechat-stand
+  subsystem: conversation-window
+  when: на каждое сообщение человека в браузере
+- module: librechat-stand
+  subsystem: interlocutor
+  when: 'на каждое сообщение человека: ведёт цикл агента — вызывает модель и инструменты MCP его пропуском; частично — первым не пишет (решение пилота 10.12.2026 по разбору Fable)'
 - module: iwe-interlocutor
   subsystem: interlocutor
   when: по сообщению человека в окне разговора и по собственной инициативе (проектируется)
@@ -632,6 +638,12 @@ calls:
     to: personal-knowledge-mcp
     verb: обращается
   - from: TokenRefreshCoalescer
+    to: Ory
+    verb: обращается
+  - from: librechat-stand
+    to: gateway-mcp
+    verb: вызывает
+  - from: librechat-stand
     to: Ory
     verb: обращается
   - from: kimi-adapter
