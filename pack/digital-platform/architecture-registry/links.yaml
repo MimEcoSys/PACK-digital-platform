@@ -745,6 +745,12 @@ performs:
 - module: backup-icloud.sh
   subsystem: version-keeper
   when: по расписанию
+- module: sync-dashboard-mirror.sh
+  subsystem: work-board
+  when: по расписанию
+- module: day-open-alert.sh
+  subsystem: background-attendant
+  when: при отказе ночного конвейера открытия дня
 located_in:
 - module: db:persona
   in: 'Neon: проект aisystant'
