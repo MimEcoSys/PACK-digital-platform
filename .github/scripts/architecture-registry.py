@@ -10,6 +10,8 @@ Generated view: pack/digital-platform/architecture-registry.md (do not edit).
 Generated tables: DP.ARCH.001 §4.1 and §11.1а between the markers
   <!-- architecture-registry:begin <label> --> ... <!-- architecture-registry:end <label> -->
   (the «Модули» column and, in §11.1а, the «when» column come from the registry;
+  in §4.1 also «Метод (описание)» and «Рабочие продукты» from the platform subsystem
+  fields method, work_products, method_state (WP-73 F14);
   the «Что делает для целого» text of §4.1 stays hand-written).
 
 Usage:
@@ -32,6 +34,10 @@ MODULE_KINDS = {"программа", "набор программ", "база �
 RUNNABLE = {"программа", "набор программ"}
 STATUSES = {"существует", "проектируется", "есть только функция или метод"}
 VERBS = {"читает", "пишет", "вызывает", "обращается"}
+# State of the method description of a platform subsystem (WP-73 F14, peer session
+# 2026-12-10-01): a gap must stay visible with its owner, not be a blank cell.
+METHOD_STATES = {"определён", "уточняется", "не определено"}
+METHOD_FIELDS = ("method", "work_products", "method_state")
 REQUIRED = {
     "подсистема": ("id", "name", "system", "status", "purpose"),
     "модуль": ("id", "name", "kind", "system", "status", "purpose"),
@@ -75,6 +81,12 @@ def check_values(reg: Registry, errors):
     for s in reg.subsystems:
         if s.get("status") not in STATUSES:
             errors.append(f"подсистема {s.get('id')}: недопустимый статус {s.get('status')}")
+    for s in platform_subsystems(reg):
+        missing = [field for field in METHOD_FIELDS if not s.get(field)]
+        if missing:
+            errors.append(f"подсистема платформы {s.get('id')}: нет полей {', '.join(missing)}")
+        elif s["method_state"] not in METHOD_STATES:
+            errors.append(f"подсистема {s.get('id')}: недопустимое состояние метода {s['method_state']}")
     for m in reg.modules:
         if m.get("kind") not in MODULE_KINDS:
             errors.append(f"модуль {m.get('id')}: недопустимый вид {m.get('kind')}")
@@ -245,11 +257,12 @@ def modules_cell(subsystem, pairs, separator):
 def table_41(reg: Registry, doc: str):
     heading, key_col, _ = COMPARED_TABLES["4.1"]
     purposes = table_rows(doc, heading, key_col, "Что делает для целого")
-    rows = ["| Подсистема | Что делает для целого | Модули |", "| --- | --- | --- |"]
+    rows = ["| Подсистема | Что делает для целого | Метод (описание) | Рабочие продукты | Модули |",
+            "| --- | --- | --- | --- | --- |"]
     for s in platform_subsystems(reg):
         purpose = purposes.get(s["name"]) or cell(s["purpose"])
         modules = modules_cell(s, performed_by(reg, s["id"]), ", ")
-        rows.append(f"| {s['name']} | {purpose} | {cell(modules)} |")
+        rows.append(f"| {s['name']} | {purpose} | {cell(s['method'])} | {cell(s['work_products'])} | {cell(modules)} |")
     return rows
 
 
@@ -343,9 +356,10 @@ def render(reg: Registry, findings):
            "Правило и порядок изменения — абзац «Справочники имён и связей» в "
            "[DP.ARCH.001](02-domain-entities/DP.ARCH.001-platform-architecture.md). "
            "Имена систем, подсистем и модулей бери отсюда.", ""]
-    out += ["## Подсистемы", "", "| Ключ | Имя | Другие имена | Система | Статус | Что делает |", "|---|---|---|---|---|---|"]
+    out += ["## Подсистемы", "", "| Ключ | Имя | Другие имена | Система | Статус | Что делает | Описание метода |",
+            "|---|---|---|---|---|---|---|"]
     out += [f"| {s['id']} | {s['name']} | {cell('; '.join(s.get('aliases', [])))} | {s['system']} | {s['status']} | "
-            f"{cell(s['purpose'])} |" for s in reg.subsystems]
+            f"{cell(s['purpose'])} | {s.get('method_state', '—')} |" for s in reg.subsystems]
     out += ["", "## Модули", "", "| id | Имя | Другие имена | Вид | Система | Статус | Что делает |", "|---|---|---|---|---|---|---|"]
     out += [f"| {m['id']} | {cell(m['name'])} | {cell('; '.join(m.get('aliases', [])))} | {m['kind']} | {m['system']} | "
             f"{m['status']} | {cell(m['purpose'])} |" for m in reg.modules]
