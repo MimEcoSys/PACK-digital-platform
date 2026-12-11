@@ -6,6 +6,7 @@ Source of truth: pack/digital-platform/architecture-registry/*.yaml
   modules.yaml      - modules: programs, program sets, databases, stores, queues
   environment.yaml  - environment systems (not ours) and sites
   links.yaml        - performs, located_in, calls, deployed (site + optional instance), paths
+  methods.yaml      - approved public method snapshot for local build and check
 Generated view: pack/digital-platform/architecture-registry.md (do not edit).
 Generated tables: DP.ARCH.001 §4.1 and §11.1а between the markers
   <!-- architecture-registry:begin <label> --> ... <!-- architecture-registry:end <label> -->
@@ -466,7 +467,10 @@ def main(argv):
             print(f"справочники архитектуры: ошибок {len(errors)}", file=sys.stderr)
             print("\n".join(f"ОШИБКА: {e}" for e in errors), file=sys.stderr)
             return 1
-        relations = MethodRelations(reg, args.methods, args.declaration, args.release, args.project)
+        methods = args.methods
+        if methods is None and (REGISTRY / "methods.yaml").is_file():
+            methods = REGISTRY / "methods.yaml"
+        relations = MethodRelations(reg, methods, args.declaration, args.release, args.project)
         if args.command == "publish":
             today = datetime.now(timezone.utc).date()
             rows = relations.public_rows(read_mapping(args.publication), today)

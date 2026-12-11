@@ -2,7 +2,13 @@ source: DP.ARCH.001 §4.1, §5.1, §5.3, §11.1а, PACK-digital-platform origin/
   перенос РП-616 Ф7
 method_relations:
   version: 1
-  items: []
+  items:
+  - kind: helps_with_method
+    from: {kind: subsystem, key: messenger}
+    to: {kind: method, key: PD.METHOD.019}
+    step: Запись мимолётной заметки из сообщения с начальной точкой
+    readiness: подтверждена
+    source: https://github.com/MimEcoSys/PACK-personal/blob/c98bd2248357/pack/personal-development/03-methods/PD.METHOD.019-creative-pipeline.md#стадия-1-сырьё-capture
 performs:
 - module: gateway-mcp
   subsystem: tool-dispatcher
