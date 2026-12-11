@@ -23,9 +23,11 @@ def read_mapping(path):
     return data
 
 
-def check_version(data):
-    if type(data.get("version")) is not int or data["version"] != 1:
-        raise ValueError("связи методов: требуется версия схемы 1")
+def check_version(data, *allowed):
+    allowed = allowed or (1,)
+    if type(data.get("version")) is not int or data["version"] not in allowed:
+        versions = " или ".join(map(str, allowed))
+        raise ValueError(f"связи методов: требуется версия схемы {versions}")
 
 
 def nonempty(value):
@@ -218,7 +220,8 @@ class MethodRelations:
     def public_rows(self, publication, today):
         if self.project:
             raise ValueError("проектная выборка не публикуется")
-        check_version(publication)
+        check_version(publication, 1, 2)
+        with_scope_and_expiry = publication["version"] == 2
         terms = publication["access_conditions"]
         scopes = publication["scopes"]
         if not all(nonempty(label) for label in (*terms.values(), *scopes.values())):
@@ -226,6 +229,9 @@ class MethodRelations:
 
         rows = []
         seen = set()
+        public_cells = set()
+        public_groups = {}
+        public_windows = {}
         for request in publication["requests"]:
             require_text(request, "subsystem", "window", "method", "scope")
             check_context(request)
@@ -251,18 +257,36 @@ class MethodRelations:
                 "status": PENDING,
                 "access": [terms[term] for term in request["access"]] if access_known else [],
             }
+            if with_scope_and_expiry:
+                row["scope"] = scopes.get(request["scope"])
             if tool is not None:
                 row["tool"] = self.tools[tool]["name"]
+            if with_scope_and_expiry:
+                if public_windows.setdefault(row["window"], window) != window:
+                    raise ValueError("связи методов: публичное название окна неоднозначно")
+                group = (row["subsystem"], row["method"], row["scope"], row.get("tool"))
+                source_group = (subsystem, method, request["scope"], tool)
+                if public_groups.setdefault(group, source_group) != source_group:
+                    raise ValueError("связи методов: публичные названия строки неоднозначны")
+                cell = (*group, row["window"])
+                if cell in public_cells:
+                    raise ValueError("связи методов: у строки в одном окне должен быть один запрос")
+                public_cells.add(cell)
             if access_known and request["scope"] in scopes:
                 confirmed = self.confirmed(request, today)
                 if confirmed:
                     availability, check = confirmed
                     row["status"] = availability["status"]
-                    row["confirmation"] = {
-                        "scope": scopes[request["scope"]],
+                    confirmation = {
                         "date": checked_dates(check)[0].isoformat(),
                         "version": check["version"],
                     }
+                    if with_scope_and_expiry:
+                        until = min(checked_dates(availability)[1], checked_dates(check)[1])
+                        confirmation["validUntil"] = until.isoformat()
+                    else:
+                        confirmation = {"scope": scopes[request["scope"]], **confirmation}
+                    row["confirmation"] = confirmation
             rows.append(row)
         return rows
 

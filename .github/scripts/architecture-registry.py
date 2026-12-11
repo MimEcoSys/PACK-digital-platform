@@ -473,8 +473,9 @@ def main(argv):
         relations = MethodRelations(reg, methods, args.declaration, args.release, args.project)
         if args.command == "publish":
             today = datetime.now(timezone.utc).date()
-            rows = relations.public_rows(read_mapping(args.publication), today)
-            print(json.dumps({"version": 1, "rows": rows}, ensure_ascii=False, indent=2))
+            publication = read_mapping(args.publication)
+            rows = relations.public_rows(publication, today)
+            print(json.dumps({"version": publication["version"], "rows": rows}, ensure_ascii=False, indent=2))
             return 0
     except (OSError, KeyError, TypeError, AttributeError, ValueError, yaml.YAMLError) as exc:
         # Release inputs can contain internal references. Keep them out of public build logs.
