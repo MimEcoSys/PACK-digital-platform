@@ -17,13 +17,20 @@ Generated tables: DP.ARCH.001 §4.1 and §11.1а between the markers
 Usage:
   architecture-registry.py build   # validate, write the generated view and tables
   architecture-registry.py check   # validate, fail if the view or the tables are stale (CI)
+  architecture-registry.py publish --methods METHODS --publication PUBLICATION
+                                  # write only the /iwe projection to stdout (JSON)
 """
+import argparse
+import json
 import re
 import sys
 from collections import defaultdict
+from datetime import datetime, timezone
 from pathlib import Path
 
 import yaml
+
+from method_relations import MethodRelations, read_mapping
 
 ROOT = Path(__file__).resolve().parents[2] / "pack" / "digital-platform"
 REGISTRY = ROOT / "architecture-registry"
@@ -438,17 +445,41 @@ def render(reg: Registry, findings):
 
 
 def main(argv):
-    if len(argv) != 2 or argv[1] not in ("build", "check"):
-        sys.exit(__doc__)
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("command", choices=("build", "check", "publish"))
+    parser.add_argument("--methods", type=Path)
+    parser.add_argument("--declaration", type=Path, action="append", default=[])
+    parser.add_argument("--release", type=Path, action="append", default=[])
+    parser.add_argument("--project", type=Path)
+    parser.add_argument("--publication", type=Path)
+    args = parser.parse_args(argv[1:])
+    if args.project and args.command != "check":
+        parser.error("--project разрешён только с check")
+    if (args.command == "publish") != bool(args.publication):
+        parser.error("--publication используется только с publish и обязателен для него")
+    if args.command == "publish" and not args.methods:
+        parser.error("publish требует --methods")
     try:
         reg = Registry(REGISTRY)
         errors = validate(reg)
-    except (KeyError, TypeError, AttributeError, yaml.YAMLError) as exc:
-        print(f"справочники архитектуры: файл повреждён или не хватает раздела ({type(exc).__name__}: {exc})")
-        return 1
-    if errors:
-        print(f"справочники архитектуры: ошибок {len(errors)}")
-        print("\n".join(f"ОШИБКА: {e}" for e in errors))
+        if errors:
+            print(f"справочники архитектуры: ошибок {len(errors)}", file=sys.stderr)
+            print("\n".join(f"ОШИБКА: {e}" for e in errors), file=sys.stderr)
+            return 1
+        relations = MethodRelations(reg, args.methods, args.declaration, args.release, args.project)
+        if args.command == "publish":
+            today = datetime.now(timezone.utc).date()
+            rows = relations.public_rows(read_mapping(args.publication), today)
+            print(json.dumps({"version": 1, "rows": rows}, ensure_ascii=False, indent=2))
+            return 0
+    except (OSError, KeyError, TypeError, AttributeError, ValueError, yaml.YAMLError) as exc:
+        # Release inputs can contain internal references. Keep them out of public build logs.
+        if args.command == "publish":
+            print("справочники архитектуры: входные данные не прошли проверку; проверьте отдельно командой check",
+                  file=sys.stderr)
+        else:
+            print(f"справочники архитектуры: ошибка входных данных ({type(exc).__name__}: {exc})",
+                  file=sys.stderr)
         return 1
     current_doc = ARCH_DOC.read_text()
     doc, doc_errors = render_document(reg, current_doc)
@@ -457,7 +488,7 @@ def main(argv):
         return 1
     findings = compare_with_document(reg, doc)
     view = render(reg, findings)
-    if argv[1] == "check":
+    if args.command == "check":
         stale = [name for name, fresh in ((VIEW.name, VIEW.exists() and VIEW.read_text() == view),
                                           (ARCH_DOC.name, current_doc == doc)) if not fresh]
         if stale:

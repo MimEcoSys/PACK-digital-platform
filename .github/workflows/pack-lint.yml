@@ -32,6 +32,9 @@ jobs:
       - name: Check registry
         run: python3 .github/scripts/architecture-registry.py check
 
+      - name: Check method relations and public projection
+        run: python3 -m unittest discover -s .github/scripts -p test_method_relations.py
+
   typical-errors-registry:
     name: Typical errors registry — structure
     runs-on: ubuntu-latest

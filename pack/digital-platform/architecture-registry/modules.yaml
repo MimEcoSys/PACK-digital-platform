@@ -448,6 +448,7 @@ modules:
 - id: aist_bot_newarchitecture
   name: aist_bot_newarchitecture
   kind: программа
+  human_interface: true
   system: платформа
   status: существует
   aliases:
@@ -527,6 +528,7 @@ modules:
 - id: librechat-stand
   name: стенд iwe.system-school.ru
   kind: программа
+  human_interface: true
   system: платформа
   status: существует
   aliases:
@@ -597,6 +599,7 @@ modules:
 - id: DS-iwe-wp-panel
   name: DS-iwe-wp-panel
   kind: программа
+  human_interface: true
   system: IWE
   status: существует
   aliases:
@@ -889,6 +892,7 @@ modules:
 - id: claude-code
   name: Claude Code
   kind: программа
+  human_interface: true
   system: IWE
   status: существует
   aliases: []
