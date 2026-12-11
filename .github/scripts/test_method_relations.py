@@ -37,15 +37,17 @@ class MethodRelationsTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.folder = Path(folder.name)
-        self.methods = self.write("methods.yaml", {
-            "version": 1,
-            "methods": [
-                {"key": METHOD, "name": "Извлечение заметок", "status": "active", "public": True},
-                {"key": "other", "name": "Другой метод", "status": "active", "public": True},
-                {"key": "hidden", "name": "Закрытый метод", "status": "active"},
-                {"key": CALENDAR, "name": "Подключение Google-календаря", "status": "draft"},
-            ],
-        })
+        snapshot = ROOT / "pack/digital-platform/architecture-registry/methods.yaml"
+        baseline = yaml.safe_load(snapshot.read_text(encoding="utf-8"))["methods"] if snapshot.exists() else []
+        methods = {method["key"]: method for method in baseline}
+        cases = [
+            {"key": METHOD, "name": "Извлечение заметок", "status": "active", "public": True},
+            {"key": "other", "name": "Другой метод", "status": "active", "public": True},
+            {"key": "hidden", "name": "Закрытый метод", "status": "active"},
+            {"key": CALENDAR, "name": "Подключение Google-календаря", "status": "draft"},
+        ]
+        methods.update({method["key"]: method for method in cases})
+        self.methods = self.write("methods.yaml", {"version": 1, "methods": list(methods.values())})
         (self.folder / "skill.md").write_text("# Навык\n", encoding="utf-8")
         self.declaration = self.write("skill.yaml", {
             "version": 1,
