@@ -119,6 +119,55 @@ class MethodRelationsTest(unittest.TestCase):
             row, = self.assemble().public_rows(self.publication, day)
             self.assertEqual(row["status"], "частично")
 
+    def test_version_two_keeps_scope_when_confirmation_is_missing_or_expired(self):
+        publication = dict(self.publication, version=2, requests=[
+            self.request, dict(self.request, window="librechat-stand"),
+            dict(self.request, scope="private-scope"),
+        ])
+        for earlier, later in (
+            (self.window, self.check), (self.check, self.window),
+        ):
+            earlier["valid_until"] = "2026-12-13"
+            later["valid_until"] = "2026-12-15"
+            bot, neighbor, unknown = self.assemble().public_rows(publication, TODAY)
+            self.assertEqual(bot["scope"], "Извлечение")
+            self.assertEqual(bot["confirmation"], {
+                "date": "2026-12-10", "version": "2.0", "validUntil": "2026-12-13",
+            })
+            self.assertEqual(neighbor["scope"], bot["scope"])
+            self.assertEqual(neighbor["status"], PENDING)
+            self.assertNotIn("confirmation", neighbor)
+            self.assertIsNone(unknown["scope"])
+            self.assertNotIn("private-scope", json.dumps(unknown))
+            expired = self.assemble().public_rows(publication, date(2026, 12, 14))[0]
+            self.assertEqual(expired["scope"], bot["scope"])
+            self.assertEqual(expired["status"], PENDING)
+            self.assertNotIn("confirmation", expired)
+
+    def test_version_two_rejects_multiple_requests_for_one_public_cell(self):
+        for alternate in (dict(self.request, version="3.0"), dict(self.request, access=[])):
+            with self.subTest(alternate=alternate):
+                publication = dict(self.publication, version=2, requests=[self.request, alternate])
+                with self.assertRaisesRegex(ValueError, "один запрос"):
+                    self.assemble().public_rows(publication, TODAY)
+
+    def test_version_two_rejects_ambiguous_public_scope_names(self):
+        for aliases in ({}, {"first": "Одинаковое название", "second": "Одинаковое название"}):
+            with self.subTest(aliases=aliases):
+                publication = dict(self.publication, version=2, scopes=aliases, requests=[
+                    dict(self.request, scope="first"), dict(self.request, scope="second"),
+                ])
+                with self.assertRaisesRegex(ValueError, "публичные названия строки неоднозначны"):
+                    self.assemble().public_rows(publication, TODAY)
+
+    def test_version_two_rejects_distinct_windows_with_the_same_public_name(self):
+        self.reg.module_by_id["librechat-stand"]["name"] = "Claude Code"
+        publication = dict(self.publication, version=2, requests=[
+            self.request, dict(self.request, window="librechat-stand", method="other"),
+        ])
+        with self.assertRaisesRegex(ValueError, "публичное название окна неоднозначно"):
+            self.assemble().public_rows(publication, TODAY)
+
     def test_closed_failed_or_unverified_tool_check(self):
         for field, value in (("publish", False), ("status", "не пройдена"), ("tools", []),
                              ("valid_until", "2026-12-11")):
@@ -219,20 +268,23 @@ class MethodRelationsTest(unittest.TestCase):
         for item in (self.window, self.check):
             item.update(checked_on=today, valid_until=today)
         self.check["publish"] = False
-        publication = self.write("publication.yaml", self.publication)
+        publication = self.write("publication.yaml", dict(self.publication, version=2))
         release = self.write("release.yaml", {"version": 1, "items": [self.window]})
         args = ("publish", "--publication", publication, "--methods", self.methods,
                 "--declaration", self.declaration, "--release", release)
         result = self.cli(*args, script=script)
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(json.loads(result.stdout)["rows"][0]["status"], PENDING)
+        pending = json.loads(result.stdout)
+        self.assertEqual(pending["version"], 2)
+        self.assertEqual(pending["rows"][0]["status"], PENDING)
+        self.assertEqual(pending["rows"][0]["scope"], "Извлечение")
         self.check["publish"] = True
         self.write("release.yaml", {"version": 1, "items": [self.window]})
         result = self.cli(*args, script=script)
         self.assertEqual(result.returncode, 0, result.stderr)
         row, = json.loads(result.stdout)["rows"]
         self.assertEqual(row["status"], "частично")
-        self.assertEqual(row["confirmation"], {"scope": "Извлечение", "date": today, "version": "2.0"})
+        self.assertEqual(row["confirmation"], {"date": today, "version": "2.0", "validUntil": today})
         for private in (PRIVATE, "private/release-probe", self.helps["source"], METHOD, SUBSYSTEM):
             self.assertNotIn(private, result.stdout)
 
