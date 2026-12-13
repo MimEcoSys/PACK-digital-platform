@@ -1,6 +1,8 @@
 ---
 id: DP.SC.241
 name: Новая сессия РП начинает с того места, где закончила прошлая
+name_ru: Новая сессия РП начинает с того места, где закончила прошлая
+name_en: A new work-product session picks up where the previous one ended
 type: sc
 status: draft
 layer: L3-Template
