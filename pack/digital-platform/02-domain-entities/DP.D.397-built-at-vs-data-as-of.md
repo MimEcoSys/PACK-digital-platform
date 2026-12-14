@@ -17,7 +17,7 @@ source_capture: "DS-my-strategy/inbox/captures/2026-11.md — «Собрано �
 extraction_report: "DS-my-strategy/inbox/extraction-reports/2026-11-24-inbox-check-6.md"
 source_candidate: 4
 related:
-  see_also: [DP.METHOD.248, DP.D.180, DP.FM.566]
+  see_also: [DP.METHOD.248, DP.FM.566]
 summary: "Представление хранит момент сборки и момент, на который верны данные; повторная сборка той же ревизии меняет только первый."
 ---
 
