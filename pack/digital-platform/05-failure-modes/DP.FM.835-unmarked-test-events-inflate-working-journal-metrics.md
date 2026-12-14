@@ -17,7 +17,7 @@ source_capture: "DS-my-strategy/inbox/captures/2026-11.md:6344"
 extraction_report: "DS-my-strategy/inbox/extraction-reports/2026-11-24-inbox-check-4.md"
 source_candidate: 3
 related:
-  see_also: [VR.FM.054, DP.FM.168]
+  see_also: [VR.FM.054]
 summary: "Сводка по общему журналу засчитала e2e и unit-прогоны как разговоры; без явного признака теста читатель не может правильно собрать совокупность."
 ---
 
