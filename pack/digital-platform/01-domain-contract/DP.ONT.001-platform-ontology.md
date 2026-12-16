@@ -152,7 +152,7 @@ related:
 
 | Термин (RU) | Term (EN) | Не использовать / альтернативы | Где употребляется | Утвердил |
 |-------------|-----------|-------------------------------|-------------------|----------|
-| Метод извлечения НЭП | DEP Extraction Method | DEP Method (допустимо кратко); не «DEP analysis», не «PDE» | DP.METHOD.053 | пилот, 2026-11-09 |
+| Разбор неудовлетворённостей (было «Метод извлечения НЭП») | Dissatisfaction Analysis | DEP Extraction Method — прежнее имя; не «DEP analysis», не «PDE» | DP.METHOD.053 | пилот, 2026-11-09; новое имя — пилот, 2026-12-16 |
 | НЭП | DEP (Dissatisfaction–Emotion–Problem) | не «PDE» | DP.METHOD.053 | пилот, 2026-11-09 |
 | Проблема | Problem | gap — только пояснение | DP.METHOD.053, DP.D.053 | пилот, 2026-11-09 |
 | Неудовлетворённость | Dissatisfaction | не «unmet need» (смешивается с Need) | DP.METHOD.053 | пилот, 2026-11-09 |
