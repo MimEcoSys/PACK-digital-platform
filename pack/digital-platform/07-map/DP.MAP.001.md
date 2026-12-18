@@ -31,7 +31,7 @@ generated: true
 | KR (KR) | 3 |
 | Methods (M) | 590 |
 | Maps (MAP) | 5 |
-| METHOD (METHOD) | 185 |
+| METHOD (METHOD) | 186 |
 | NAV (NAV) | 1 |
 | ONT (ONT) | 1 |
 | ORG (ORG) | 1 |
@@ -43,7 +43,7 @@ generated: true
 | SYS (SYS) | 1 |
 | VM (VM) | 1 |
 | Work Products (WP) | 18 |
-| **Total** | **2317** |
+| **Total** | **2318** |
 
 ## Distinctions
 
@@ -3663,6 +3663,7 @@ generated: true
 | DP.M.055 | 131 |
 | DP.METHOD.010 | 131 |
 | DP.METHOD.020 | 131 |
+| DP.METHOD.270 | Методология испытаний на стенде | Функции стенда испытаний, передача рабочих продуктов и правила повтора для разных предметов. | draft |
 | DP.M.199 | 126 |
 | DP.M.200 | 126 |
 | DP.M.201 | 126 |
