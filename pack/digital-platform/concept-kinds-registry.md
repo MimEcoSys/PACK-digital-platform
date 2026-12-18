@@ -5,7 +5,8 @@ type: reference
 generated_from: concept-kinds-registry.yaml
 ---
 
-<!-- index-health: skip-cells reference table, long basis cells are expected -->
+<!-- index-health: skip -->
+<!-- Причина: справочная таблица понятий и родов; длинные основания и признаки относятся к жанру реестра. -->
 
 # Реестр понятий и родов
 
