@@ -4,8 +4,8 @@ name: LMS Subscription Webhook (Bridge-2 контракт с LMS Aisystant)
 type: sc
 status: draft-not-delivered
 layer: L2-Platform
-summary: "Контракт endpoint'а на стороне LMS Aisystant для приёма подписок от нашего payment-receiver. Артефакт для передачи Диме."
-consumer: LMS Aisystant (команда Димы)
+summary: "Контракт endpoint'а на стороне LMS Aisystant для приёма подписок от нашего payment-receiver. Артефакт для передачи разработчику LMS."
+consumer: LMS Aisystant (команда разработчика LMS)
 provider: IWE payment-receiver
 created: 2026-04-24
 updated: 2026-04-24
@@ -14,7 +14,7 @@ related:
   uses: [DP.SC.020]
   source: "WP-253 Ф9 — Bridge-2 контракт"
 handoff:
-  to: "Дмитрий Ляшенко (LMS Aisystant)"
+  to: "разработчик LMS Aisystant"
   when: "после стабилизации MVP на волонтёрах (≈17 мая)"
   status: "not-delivered-yet"
 ---
@@ -23,11 +23,11 @@ handoff:
 
 ## Статус документа
 
-**Draft, не передан Диме.** Передача планируется **после** стабилизации MVP на волонтёрах (≈17 мая). До этого момента подписки волонтёров живут только в нашем Neon `subscription` — LMS их не видит. Это приемлемо, потому что волонтёры — core team (5 человек), они не оплачивают через LMS в MVP-период.
+**Draft, не передан разработчику LMS.** Передача планируется **после** стабилизации MVP на волонтёрах (≈17 мая). До этого момента подписки волонтёров живут только в нашем Neon `subscription` — LMS их не видит. Это приемлемо, потому что волонтёры — core team (5 человек), они не оплачивают через LMS в MVP-период.
 
-## Обещание (что мы просим у Димы)
+## Обещание (что мы просим у разработчика LMS)
 
-**Кому:** Dimитрий Ляшенко / команда LMS Aisystant.
+**Кому:** разработчик LMS Aisystant / команда LMS.
 
 **Зачем:** Источник истины по подпискам переезжает в наш Neon (`subscription.subscription_grants`). LMS сейчас ведёт собственный `user_subscriptions` для гейта к курсам. Чтобы оба сервиса видели одну картину — нужен **webhook**: мы уведомляем LMS о каждом INSERT/UPDATE `subscription_grants`, LMS зеркалит у себя.
 
@@ -52,7 +52,7 @@ Authorization: Bearer <IWE_LMS_SERVICE_TOKEN>
 Content-Type: application/json
 ```
 
-`IWE_LMS_SERVICE_TOKEN` — общий секрет, ротируется раз в квартал. Генерим мы, передаём Диме в vault.
+`IWE_LMS_SERVICE_TOKEN` — общий секрет, ротируется раз в квартал. Генерим мы, передаём разработчику LMS в vault.
 
 ### Request body
 
@@ -107,7 +107,7 @@ HTTP 200 OK
 - **Ordered per-user** — для одного `user.ory_id` события приходят в порядке `occurred_at` (мы не шлём `grant.revoked` до `grant.created`).
 - **Retry budget** — 5 попыток с backoff 5s/30s/5min/30min/6h. После — событие в DLQ + алерт нам.
 - **Throughput** — в MVP ≤10 событий/сутки. Можно без оптимизаций.
-- **Не передаём payment_credentials.** По DP.ARCH.004 §2 П6.1 `external_payment_id` (handle к транзакции YooKassa/Stars) относится к классу `payment_credentials` (строже PII). В payload передаётся только односторонний хэш `external_payment_ref_hash = sha256(payment_system + ':' + external_payment_id)` — позволяет Диме связать запросы поддержки от пользователя с конкретной транзакцией без передачи самого handle. Сопоставление с YooKassa-кабинетом остаётся на нашей стороне (payment-receiver hashes → external_id mapping в `subscription.payment_audit`).
+- **Не передаём payment_credentials.** По DP.ARCH.004 §2 П6.1 `external_payment_id` (handle к транзакции YooKassa/Stars) относится к классу `payment_credentials` (строже PII). В payload передаётся только односторонний хэш `external_payment_ref_hash = sha256(payment_system + ':' + external_payment_id)` — позволяет разработчику LMS связать запросы поддержки от пользователя с конкретной транзакцией без передачи самого handle. Сопоставление с YooKassa-кабинетом остаётся на нашей стороне (payment-receiver hashes → external_id mapping в `subscription.payment_audit`).
 
 ### Гарантии, которые ждём от LMS
 
@@ -116,15 +116,15 @@ HTTP 200 OK
 3. Field `source='iwe-payment-receiver'` не перезаписывается LMS-логикой (позволяет Bridge-1 фильтровать наши же записи).
 4. При `grant.revoked` — доступ к курсам закрывается ≤15 мин.
 
-## Альтернативы (если endpoint Диме не подходит)
+## Альтернативы (если endpoint разработчику LMS не подходит)
 
-**Альт-1 (append-only outbox):** Мы пишем события в публичную таблицу `subscription.outbox_for_lms`, Дима pull'ит её cursor'ом по `created_at DESC`. Плюс: нет endpoint'а на стороне LMS. Минус: задержка зависит от pull-частоты Димы.
+**Альт-1 (append-only outbox):** Мы пишем события в публичную таблицу `subscription.outbox_for_lms`, разработчик LMS забирает (pull) её cursor'ом по `created_at DESC`. Плюс: нет endpoint'а на стороне LMS. Минус: задержка зависит от pull-частоты разработчика LMS.
 
-**Альт-2 (shared table):** Мы даём Диме service-user с `INSERT` на `subscription.subscription_grants` напрямую. Плюс: zero coordination. Минус: нарушает OwnerIntegrity (`subscription` становится с двумя writer'ами).
+**Альт-2 (shared table):** Мы даём разработчику LMS service-user с `INSERT` на `subscription.subscription_grants` напрямую. Плюс: zero coordination. Минус: нарушает OwnerIntegrity (`subscription` становится с двумя writer'ами).
 
-Рекомендуем основной вариант (webhook). Альт-1 — fallback если Дима занят.
+Рекомендуем основной вариант (webhook). Альт-1 — fallback если разработчик LMS занят.
 
-## Вопросы к Диме (к обсуждению при передаче)
+## Вопросы к разработчику LMS (к обсуждению при передаче)
 
 1. Какой схемой зеркалить у вас — `user_subscriptions` или отдельная таблица `iwe_subscriptions`?
 2. Как обрабатывать overlap с текущими подписками LMS (пользователь купил курс в LMS *и* имеет IWE-подписку)?
@@ -142,7 +142,7 @@ HTTP 200 OK
 
 | Дата | Событие | Исполнитель |
 |------|---------|-------------|
-| 2026-04-24 | Draft создан в Pack | Tseren |
-| ≈2026-05-17 | Передача Диме (после MVP smoke) | Tseren |
-| TBD | LMS реализация endpoint'а | Дима |
+| 2026-04-24 | Draft создан в Pack | пилот |
+| ≈2026-05-17 | Передача разработчику LMS (после MVP smoke) | пилот |
+| TBD | LMS реализация endpoint'а | разработчик LMS |
 | TBD | Интеграционный smoke-test | Совместно |

@@ -27,7 +27,7 @@ wp: WP-305 Ф1
 <!-- see DP.SC.130, WP-305 Ф1 -->
 
 > **Kind:** Service role (роль сервиса в L2 платформенном слое, реализуется модулем в CF Worker `gateway-mcp`).
-> **Owner Role:** Platform Architect (Дмитрий Церенцеренов) — на этапе bootstrap; в будущем — DP.ROLE.012 Стратег + DevOps.
+> **Owner Role:** Platform Architect (архитектор платформы) — на этапе bootstrap; в будущем — DP.ROLE.012 Стратег + DevOps.
 
 ## 1. Миссия
 

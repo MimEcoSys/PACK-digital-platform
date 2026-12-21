@@ -90,7 +90,7 @@ _Куда систематически съезжает внимание пра�
 
 ## 8. Пример (WP-296, 17 мая 2026)
 
-Ф4 шаг 1: ORY SSO от Andrey ✅ готов, но deploy на club.ony требует unblock. Параллельно — bridge backfill через `aisystant_suser_id`:
+Ф4 шаг 1: ORY SSO от инженера инфраструктуры ✅ готов, но deploy на club.ony требует unblock. Параллельно — bridge backfill через `aisystant_suser_id`:
 
 ```python
 # pseudo

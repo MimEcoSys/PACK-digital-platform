@@ -31,7 +31,7 @@ updated: 2026-04-27
 > - **24 апр** — переработка volunteer-first → infra-first (нельзя тестировать на несуществующих БД).
 > - **25 апр** — 4 internal gates (Ф9.1-Ф9.4) пройдены за день через multi-instance (другой инстанс + субагент-ревью + production toolchain). MVP узкое место снято на 5 дней раньше плана.
 > - **26-27 апр** — cut-over W18 executed: ~36h aggregate (план 168h календарных, сжатие 4.7×). 4 legacy БД DROPPED + 6 schemas в `platform` DROPPED + WP-269 bot read-path migrated + WP-244 Ф3b LIVE.
-> - **30 апр – 3 мая** — Ф9.5 core-team прогон (5 чел: Дима, Ильшат, Наталья, Инга, Паша).
+> - **30 апр – 3 мая** — Ф9.5 core-team прогон (5 чел: команда ядра).
 > - **4-6 мая** — Ф9.6 reliability gate (48-72h наблюдения).
 > - **7-15 мая** — Ф9.7 волонтёрский пилот.
 > - **≥18 мая** — Ф9.8 knowledge-platform shadow.
@@ -44,7 +44,7 @@ updated: 2026-04-27
 
 | Критерий | DP.ROADMAP.001 (основной) | DP.ROADMAP.001-A (MVP-greenfield) |
 |---------|---------------------------|-----------------------------------|
-| Аудитория | Все пользователи (~5000) | Core team (Дима, Ильшат, Наталья, Инга, Паша) → затем волонтёры |
+| Аудитория | Все пользователи (~5000) | Core team (команда ядра, 5 человек) → затем волонтёры |
 | Длительность | 4 месяца | ~2-3 недели (infra-first, по готовности) |
 | Dual-write | Да, 14 дней parity | Нет, greenfield |
 | Трогает прод-БД | Да (rename digital-twin, split knowledge) | Нет, новые БД с нуля |
@@ -62,7 +62,7 @@ updated: 2026-04-27
 | 1 | **persona** | onboarding + captures + IWE-скиллы + ETL backfill | /personal-guide-start, Портной, bot WP-269 | ✅ LIVE (post-cutover) |
 | 2 | **journal** | event-gateway (raw телеметрия) | aggregator → event-gateway | ✅ LIVE |
 | 3 | **payment** | payment-receiver (наш Worker) | `subscription` checker | ✅ LIVE |
-| 4 | **subscription** | payment-receiver | gateway-mcp JWT entitlement, bot WP-269 `has_gateway_access()` | ✅ LIVE. Таблицы: `contract` + `contract_event` (audit-trail). Bridge-2 webhook к Диме отложен до ≈17 мая |
+| 4 | **subscription** | payment-receiver | gateway-mcp JWT entitlement, bot WP-269 `has_gateway_access()` | ✅ LIVE. Таблицы: `contract` + `contract_event` (audit-trail). Bridge-2 webhook к разработчику LMS отложен до ≈17 мая |
 | 5 | **indicators** | calculators (baseline, RCS, potential) | /personal-guide-start, Портной | ✅ LIVE. Структура: `calculated_profile` + `indicator_history`. **Не** rename digital-twin (новая БД greenfield) |
 | 6 | **learning** | event-gateway (DP.ROLE.032) | projection-worker → rewards, bot WP-269 `was_notification_sent()` | ✅ LIVE. Единая таблица `domain_event` с `source` + `external_id` UNIQUE для idempotency |
 | 7 | **rewards** | projection-worker (LISTEN/NOTIFY на learning.domain_event) | gateway-mcp `/balance`, /personal-guide | ✅ LIVE. `point_balances` + `processed_events` (cursor) + projection-worker (**не** SQL trigger) |
@@ -175,11 +175,11 @@ updated: 2026-04-27
 
 **Pre-flight (см. [`WP-253-F9.5-deploy-runbook.md`](../../../../DS-my-strategy/inbox/WP-253-F9.5-deploy-runbook.md)):**
 - 🔴 § 0 BLOCKING — verify-backfill-wp253.sql PASS (persona.ory_identity COUNT >= legacy aist_bot.users COUNT, % с telegram_id ≥ 95%, SMOKE для 5+ users → all found). FAIL → cherry-pick `ff1d6dd` из pilot в new-architecture
-- § 1 — health checks (event-gateway /health, projection-worker running, БД endpoints), Tseren UUID lookup в `persona.ory_identity`, smoke 1 event, failure-mode F1-F6
+- § 1 — health checks (event-gateway /health, projection-worker running, БД endpoints), UUID пилота, lookup в `persona.ory_identity`, smoke 1 event, failure-mode F1-F6
 
 **Exit-gate:** ≥3 человека прошли E2E `/personal-guide-start` без помощи + ≥3 ненулевых баланса в `rewards.point_balances` + ≥3 PR/комментария фидбека + 0 потерянных событий.
 
-**Бюджет:** ~6-8h за 4 дня каждый core-team участник + ~1.5h Tseren pre-flight + ~30 мин TG-отправка.
+**Бюджет:** ~6-8h за 4 дня каждый core-team участник + ~1.5h пилот pre-flight + ~30 мин TG-отправка.
 
 ### Ф9.6 — Reliability gate (4-6 мая, 48-72h наблюдения)
 
@@ -211,7 +211,7 @@ updated: 2026-04-27
 
 **Exit-gate:** ≥5 волонтёров запустили `/personal-guide-start`; ≥1 critical bug найден и пофикшен; D7 retention ≥ 60%.
 
-**Бюджет:** ~10-15h Tseren (onboarding + поддержка) + ~5-8h каждый волонтёр.
+**Бюджет:** ~10-15h пилот (onboarding + поддержка) + ~5-8h каждый волонтёр.
 
 ### Ф9.8 — Knowledge-platform shadow (≥18 мая)
 
@@ -233,7 +233,7 @@ updated: 2026-04-27
 - **Volunteer wave 2** (~10h): остальные 4-7 волонтёров после стабилизации
 - **publication БД + content-pipeline MVP** (~10h): WP-155 координация
 - **community placeholder БД + writer** (~10h): Q3 в WP-256 (Random Coffee legacy port)
-- **DP.SC.101 передача Диме + Bridge-2 webhook actвация** (~3h)
+- **DP.SC.101 передача разработчику LMS + Bridge-2 webhook actвация** (~3h)
 - **3 архитектурных пробела WP-269** (Ф11.11, см. context-file):
   - FSM state target (`platform.public.users` + `development.user_state` hold-out → `bot_state` БД или event-sourcing)
   - Q&A history content (qa_query payload metadata-only после DROP `aist_bot.qa_history` — backup restore или payload расширение)
@@ -249,11 +249,11 @@ updated: 2026-04-27
 | Ф9.3 LISTEN/NOTIFY rewards-projection-worker | ✅ DONE 25 апр | ~6h |
 | Ф9.4 Internal smoke G-I4 | ✅ DONE 25 апр | ~3h |
 | Cut-over Ф11 (W18) | ✅ DONE 26-27 апр | **~42h aggregate факт ~36h** (multi-instance + 17 субагентов на WP-268) |
-| Ф9.5 Core-team prep + прогон | 🔴 PREP, прогон 30 апр – 3 мая | ~1.5h Tseren pre-flight + ~6-8h каждый × 5 = ~30-40h core-team aggregate |
+| Ф9.5 Core-team prep + прогон | 🔴 PREP, прогон 30 апр – 3 мая | ~1.5h пилот pre-flight + ~6-8h каждый × 5 = ~30-40h core-team aggregate |
 | Ф9.6 Reliability gate | 📅 4-6 мая | ~1h active + 48-72h passive |
-| Ф9.7 Волонтёрский пилот | 📅 7-15 мая | ~10-15h Tseren + ~5-8h каждый × ≥5 |
+| Ф9.7 Волонтёрский пилот | 📅 7-15 мая | ~10-15h пилот + ~5-8h каждый × ≥5 |
 | Ф9.8 Knowledge-platform shadow | 📅 ≥18 мая | ~6h active + 48h наблюдение |
-| **Ф9.1-Ф9.4 + Cut-over (DONE)** | | **~64h aggregate** (~17h физ Tseren) |
+| **Ф9.1-Ф9.4 + Cut-over (DONE)** | | **~64h aggregate** (~17h физ. пилота) |
 | **Ф9.5-Ф9.8 (план)** | | **~50-70h aggregate** + passive окна |
 
 **Сжатие vs первоначальный план v0.5:** v0.5 закладывал ~92h за 14 дней. Факт Ф9.1-Ф9.4 + Cut-over = ~64h за 4 дня (24-27 апр). Multi-instance + субагентское ускорение реально работает.
@@ -261,7 +261,7 @@ updated: 2026-04-27
 **Cut-line при отставании (что режется первым):**
 1. Ф9.8 knowledge-platform shadow — откладывается до Q3.
 2. post-MVP aggregator (journal → derived events) — derived events можно не делать в MVP.
-3. DP.SC.101 Bridge-2 webhook к Диме — уже отложен до ≥17 мая.
+3. DP.SC.101 Bridge-2 webhook к разработчику LMS — уже отложен до ≥17 мая.
 
 **Не режутся (мандат):**
 - Ф9.5 core-team прогон, Ф9.6 reliability gate, Ф9.7 волонтёрский пилот — без них MVP не валидирован.
@@ -271,7 +271,7 @@ updated: 2026-04-27
 | Риск | Вероятность | Эффект | Митигация |
 |------|-------------|--------|-----------|
 | **R-A1** | pg_fdw Neon→LMS не работает | Средняя (sn) | Bridge-2 events poller не запускается | Fallback на Cloudflare Worker polling (проверено в WP-183) — post-cutover Bridge-2 LIVE |
-| **R-A2** | LMS схема меняется в Ф9.5+ | Низкая | Bridge-2 теряет данные | Дима предупреждён + schema_version cursor |
+| **R-A2** | LMS схема меняется в Ф9.5+ | Низкая | Bridge-2 теряет данные | разработчик LMS предупреждён + schema_version cursor |
 | **R-A3** | Event-gateway bottleneck 50 rps | Низкая | POST latency > 500ms | Buffer (Cloudflare Queues) + 202 Accepted; масштабирование автоматом CF |
 | **R-A4** | Knowledge reindex parity fail | Средняя | Ф9.8 откат, cut-line | Shadow + dual-read 48h даёт защиту; worst case — режем фазу |
 | **R-A5** | PII утечка в payload JSONB | Средняя | Security Gate блок | JSON Schema валидация на ingress (DP.SC.020 критерий приёмки) |
@@ -361,7 +361,7 @@ WHERE flag_name = 'mvp_greenfield' AND ory_user_id IN (<5 uuids>);
 - [ ] event-gateway p95 ≤500ms при реальной нагрузке (verified в Ф9.6)
 - [ ] 0 PII-утечек в `learning.domain_event` за 14 дней (проверка `learning.security_reject_log`)
 - [ ] Parity check knowledge-platform ≥99.5% (если Ф9.8 запущен)
-- [ ] DP.SC.101 передан Диме с согласованной датой запуска LMS endpoint'а
+- [ ] DP.SC.101 передан разработчику LMS с согласованной датой запуска LMS endpoint'а
 - [ ] 3 архитектурных пробела WP-269 (FSM state, Q&A history, GitHub connections) — решения зафиксированы в Strategy Session W19+
 
 ## ArchGate event-gateway single-writer (24 апр 2026)
@@ -466,7 +466,7 @@ WHERE flag_name = 'mvp_greenfield' AND ory_user_id IN (<5 uuids>);
 - Появление 2-го writer'а в production (нарушение П3 OwnerIntegrity).
 - Запрос на bidirectional sync (event-gateway → источник) — переоценка модели.
 
-**Подпись:** Tseren, 2026-04-24, Opus 4.7. Прошёл 3 независимых субагент-ревю (5+3+1 находки до создания, 3 nit'а после). ArchGate перепрошит в v3-формате после обратной связи о score-форме.
+**Подпись:** пилот, 2026-04-24, Opus 4.7. Прошёл 3 независимых субагент-ревю (5+3+1 находки до создания, 3 nit'а после). ArchGate перепрошит в v3-формате после обратной связи о score-форме.
 
 ## Карта статусов фаз (на 27 апр Пн вечер)
 

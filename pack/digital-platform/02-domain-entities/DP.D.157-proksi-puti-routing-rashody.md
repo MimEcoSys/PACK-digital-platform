@@ -31,4 +31,4 @@ schema_version: 1
 
 **Связано с:** [[Замена runtime ≠ Замена модели]] (distinctions.md); [DP.SOTA.015] (3+1 framework, таксономия «AI gateways» vs «AI-native tracing»); WP-400 (LiteLLM proxy), WP-444 (observability).
 
-**Источник:** session-transcript 2026-06-25 (Оперативка ИТ; прокси Ильшата через OpenRouter + LangFuse), WP-444.
+**Источник:** session-transcript 2026-06-25 (Оперативка ИТ; прокси сотрудника команды через OpenRouter + LangFuse), WP-444.

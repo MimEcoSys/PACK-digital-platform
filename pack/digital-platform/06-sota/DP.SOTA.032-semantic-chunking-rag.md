@@ -7,7 +7,7 @@ status: draft
 valid_from: 2026-06-25
 fpf_parent: U.Method
 sources:
-  - session-transcript 2026-06-25 (Оперативка ИТ, Андрей — внешнее исследование)
+  - session-transcript 2026-06-25 (Оперативка ИТ — внешнее исследование)
   - WP-443
 applicability:
   - knowledge_search / knowledge-mcp (качество retrieval)
@@ -25,7 +25,7 @@ tags: [rag, semantic-chunking, retrieval-quality, embeddings, local-model, conte
 Нарезка текста на чанки специально обученной нейросетью (semantic chunking) даёт заметно
 более релевантный поиск, чем фиксированная нарезка по символам / предложениям / абзацам —
 на тех же запросах. Модель небольшая, запускается локально. Подтверждено внешним
-исследованием (Андрей, Оперативка ИТ 25 июня 2026).
+исследованием (Оперативка ИТ 25 июня 2026).
 
 ## Значение для IWE
 
