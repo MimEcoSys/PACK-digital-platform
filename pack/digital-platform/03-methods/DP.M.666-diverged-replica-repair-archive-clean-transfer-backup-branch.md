@@ -16,7 +16,7 @@ summary: "Архивировать состояние реплики, отдел
 related:
   see_also: [DP.M.437, DP.M.481, DP.METHOD.258, DP.M.577, DP.FM.701, DP.FM.716, DP.FM.133]
 tags: [git, replica, divergence, repair, backup-branch, multi-host, no-data-loss]
-source: "session-transcript 2026-11-16; факты по захвату, коммит и ветка при извлечении не открывались"
+source: "session-transcript 2026-11-16; коммит 86e2735a46, резервная ветка backup/tsekh-local-130a16bc12 — указаны в исходном отчёте, при извлечении не открывались"
 source_capture: "DS-my-strategy/inbox/captures/2026-11.md — «Починка разошедшейся реплики без потери работы…»"
 extraction_report: "DS-my-strategy/inbox/extraction-reports/2026-11-25-inbox-check-9.md"
 source_candidate: 3
