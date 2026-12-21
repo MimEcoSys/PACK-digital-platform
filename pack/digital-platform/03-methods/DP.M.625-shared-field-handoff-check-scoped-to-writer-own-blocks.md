@@ -2,7 +2,7 @@
 id: DP.M.625
 name: "Проверка общего поля при параллельных писателях сравнивает только собственные блоки писателя; объявленная фаза с блоком в поле обязана быть среди блоков писателя; текст вне блоков — откат к сравнению всего поля"
 name_ru: "Проверка общего поля при параллельных писателях — по собственным блокам писателя"
-name_en: "A shared-field handoff check under parallel writers compares only the writer's own blocks; phases declared at open are mandatory; text outside blocks falls back to whole-field comparison"
+name_en: "A shared-field handoff check under parallel writers compares only the writer's own blocks; a declared phase that has a block in the shared field must be present in the writer's text; text outside blocks falls back to whole-field comparison"
 type: method
 status: draft
 created: "2026-11-13"
@@ -63,7 +63,7 @@ source_candidate: 2
 | Сила 1 | Сила 2 | Как метод их удерживает |
 |---|---|---|
 | Параллельная работа в одном поле | Строгая проверка обновления при закрытии | Строгость сохраняется, но только на своих блоках |
-| Меньше ложных провалов | Не открыть лазейку «ничего не обновил» | Объявленные фазы обязательны, «не изменилось» судится по своим блокам |
+| Меньше ложных провалов | Не открыть лазейку «ничего не обновил» | Если у объявленной фазы есть блок в общем поле, писатель обязан привести его в своём тексте; «не изменилось» проверяется по своим блокам |
 | Новая логика | Старые записи без разметки | Откат к сравнению всего поля |
 
 ## Ограничения
