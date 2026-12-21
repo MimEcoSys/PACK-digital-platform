@@ -1,5 +1,5 @@
 ---
-id: DP.M.675
+id: DP.M.676
 type: method
 status: draft
 created: "2026-11-28"
@@ -22,7 +22,7 @@ related:
 tags: [calculation, change-control, feature-flag, behavior-change]
 ---
 
-# DP.M.675 — Изменение выхода расчёта внедряется как изменение поведения
+# DP.M.676 — Изменение выхода расчёта внедряется как изменение поведения
 
 ## Тест различения
 

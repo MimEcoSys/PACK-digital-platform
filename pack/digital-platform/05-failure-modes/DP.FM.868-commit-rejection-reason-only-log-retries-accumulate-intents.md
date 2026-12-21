@@ -1,5 +1,5 @@
 ---
-id: DP.FM.862
+id: DP.FM.868
 type: failure-mode
 status: draft
 created: "2026-11-28"
@@ -22,7 +22,7 @@ related:
 tags: [session-close, commit-hook, error-masking, intents]
 ---
 
-# DP.FM.862 — Причина отказа коммита скрыта в журнале; повторы копят намерения
+# DP.FM.868 — Причина отказа коммита скрыта в журнале; повторы копят намерения
 
 ## Симптом
 

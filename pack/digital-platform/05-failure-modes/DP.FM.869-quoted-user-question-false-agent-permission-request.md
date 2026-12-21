@@ -1,5 +1,5 @@
 ---
-id: DP.FM.863
+id: DP.FM.869
 type: failure-mode
 status: draft
 created: "2026-11-29"
@@ -22,7 +22,7 @@ related:
 tags: [stop-hook, detector, false-positive, question-form, agent-behaviour]
 ---
 
-# DP.FM.863 — Детектор принимает цитату вопроса пользователя за вопрос агента
+# DP.FM.869 — Детектор принимает цитату вопроса пользователя за вопрос агента
 
 ## Механизм
 

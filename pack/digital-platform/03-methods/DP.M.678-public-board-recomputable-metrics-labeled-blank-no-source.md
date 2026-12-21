@@ -1,5 +1,5 @@
 ---
-id: DP.M.677
+id: DP.M.678
 type: method
 status: draft
 created: "2026-11-30"
@@ -18,11 +18,11 @@ source_capture: "DS-my-strategy/inbox/captures/2026-11.md — «Табло: по
 extraction_report: "DS-my-strategy/inbox/extraction-reports/2026-11-30-inbox-check-2.md"
 source_candidate: 2
 related:
-  see_also: [DP.M.640, DP.CHR.001, DP.M.676]
+  see_also: [DP.M.640, DP.CHR.001, DP.M.677]
 tags: [dashboard, metrics, provenance, unknown-not-estimate, public-page]
 ---
 
-# DP.M.677 — Открытое табло: пересчитываемые цифры или подписанное пустое место
+# DP.M.678 — Открытое табло: пересчитываемые цифры или подписанное пустое место
 
 ## Метод
 
@@ -36,7 +36,7 @@ tags: [dashboard, metrics, provenance, unknown-not-estimate, public-page]
 
 ## Проверка
 
-У каждой цифры можно заново выполнить расчёт по названному правилу; у каждого пустого места указана причина; значения разных способов подсчёта разведены по DP.M.676.
+У каждой цифры можно заново выполнить расчёт по названному правилу; у каждого пустого места указана причина; значения разных способов подсчёта разведены по DP.M.677.
 
 ## Прецедент
 

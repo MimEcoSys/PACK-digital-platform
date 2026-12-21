@@ -1,5 +1,5 @@
 ---
-id: DP.M.674
+id: DP.M.675
 type: method
 status: draft
 created: "2026-11-26"
@@ -22,7 +22,7 @@ related:
 tags: [exception-registry, owner-approval, gate-bypass, diff-scoped-check, no-migration]
 ---
 
-# DP.M.674 — Изменённая запись реестра исключений требует одобрения владельца
+# DP.M.675 — Изменённая запись реестра исключений требует одобрения владельца
 
 ## Входы и выходы
 

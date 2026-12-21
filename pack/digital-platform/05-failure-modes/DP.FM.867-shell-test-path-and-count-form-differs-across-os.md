@@ -1,5 +1,5 @@
 ---
-id: DP.FM.861
+id: DP.FM.867
 type: failure-mode
 status: draft
 created: "2026-11-26"
@@ -22,7 +22,7 @@ related:
 tags: [cross-platform, macos, bsd, shell-test, path-canonicalization, delivery-blocked]
 ---
 
-# DP.FM.861 — Утверждения теста зависят от формы пути и вывода одной ОС
+# DP.FM.867 — Утверждения теста зависят от формы пути и вывода одной ОС
 
 ## Механизм
 

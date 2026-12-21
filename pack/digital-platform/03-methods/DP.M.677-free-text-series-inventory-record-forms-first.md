@@ -1,5 +1,5 @@
 ---
-id: DP.M.676
+id: DP.M.677
 type: method
 status: draft
 created: "2026-11-30"
@@ -18,11 +18,11 @@ source_capture: "DS-my-strategy/inbox/captures/2026-11.md — «Ряд из св
 extraction_report: "DS-my-strategy/inbox/extraction-reports/2026-11-30-inbox-check.md"
 source_candidate: 2
 related:
-  see_also: [DP.FM.568, DP.FM.735, DP.FM.750, VR.FM.044, DP.M.677]
+  see_also: [DP.FM.568, DP.FM.735, DP.FM.750, VR.FM.044, DP.M.678]
 tags: [parsing, free-text, time-series, metrics, record-forms, coverage]
 ---
 
-# DP.M.676 — Сначала перечень форм свободных записей, потом ряд
+# DP.M.677 — Сначала перечень форм свободных записей, потом ряд
 
 ## Когда применять
 
@@ -46,4 +46,4 @@ tags: [parsing, free-text, time-series, metrics, record-forms, coverage]
 
 ## Границы
 
-Один архив и один автор. Шаг 5 выведен из этого случая и отдельно не проверялся. Для публикации готовой цифры дополнительно применяется DP.M.677: источник, дата и правило пересчёта.
+Один архив и один автор. Шаг 5 выведен из этого случая и отдельно не проверялся. Для публикации готовой цифры дополнительно применяется DP.M.678: источник, дата и правило пересчёта.
