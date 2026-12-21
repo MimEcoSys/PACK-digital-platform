@@ -5,7 +5,7 @@ type: failure-mode
 domain: DP
 status: active
 valid_from: 2026-07-10
-source: "WP-467 ревью Дима+Андрей, вопрос Андрея Д10 (session-close 2026-07-10, commit 30421a1c5)"
+source: "WP-467 ревью разработчика команды и инженера инфраструктуры, вопрос инженера инфраструктуры Д10 (session-close 2026-07-10, commit 30421a1c5)"
 related:
   see_also:
     - "DP.D.034: Three-Axis Access Control Model (правильный дизайн авторизации)"

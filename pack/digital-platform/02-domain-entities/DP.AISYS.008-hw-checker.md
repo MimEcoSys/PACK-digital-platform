@@ -76,7 +76,7 @@ related:
 
 | Компонент | Технология | Владелец |
 |-----------|-----------|----------|
-| Workflow | n8n (hw-checker-v2) | Церен Церенценов |
+| Workflow | n8n (hw-checker-v2) | пилот |
 | LLM | Claude Haiku 4.5 (Anthropic API) | Anthropic |
 | Семантический поиск | guides-mcp (Cloudflare Worker) | DS-MCP |
 | Vector store | Neon pgvector (HNSW) | DS-MCP |

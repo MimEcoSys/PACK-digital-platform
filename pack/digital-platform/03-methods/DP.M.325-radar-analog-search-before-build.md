@@ -7,7 +7,7 @@ status: draft
 valid_from: 2026-06-23
 fpf_parent: U.Method
 sources:
-  - Андрей (ИТ-встреча 2026-06-23)
+  - ИТ-встреча 2026-06-23
   - WP-436 (каталог рефлексов, Ф2-Ф4)
 related:
   see_also: [DP.M.001, DP.M.005]

@@ -89,7 +89,7 @@ forbidden_fields: [email, telegram_id, phone, message_text]
 
 | Source | Event types | Режим доставки |
 |--------|-------------|----------------|
-| `lms-aisystant` | lesson_completed, qualification_granted, payment_received | Bridge-1 (Cloudflare Worker polling 15 мин — фаза coexistence) → прямой POST (после переделки LMS Димой) |
+| `lms-aisystant` | lesson_completed, qualification_granted, payment_received | Bridge-1 (Cloudflare Worker polling 15 мин — фаза coexistence) → прямой POST (после переделки LMS разработчиком LMS Aisystant) |
 | `aist-bot` | slot_logged, command_invoked | Inline в bot handler → POST |
 | `mcp-knowledge` | knowledge_searched, document_accessed | Inline в MCP tool handler |
 | `skill-personal-guide` | skill_invoked, guide_rendered | Inline в skill |

@@ -27,7 +27,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 ## 1. Зачем
 
-Текущая архитектура 9 БД (v1, 14 апр 2026) имеет 3 структурных проблемы, выявленных Ф24 Андрея и каноном WP-257:
+Текущая архитектура 9 БД (v1, 14 апр 2026) имеет 3 структурных проблемы, выявленных Ф24 инженера инфраструктуры и каноном WP-257:
 
 1. **Монолитный ЦД** — `digital-twin` смешивал декларативные данные пользователя (ответы, настройки), расчётные показатели (baseline, potential) и runtime-контексты агентов. Разный writer — разный владелец (DP.D.052).
 2. **Activity-hub как контейнер-смесь** — события публикаций, лиды, начисления и сообщества складывались в одну БД «событий». Нарушение Event ≠ Container: лид-событие и награда-событие живут в разных BC с разными retention/PII.
@@ -97,7 +97,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 - DP.ARCH.004 v2.3 approved (done 22 апр + Ф27/Ф30 patches).
 - DP.ROADMAP.001 (этот документ) approved через ArchGate v3 (DONE 26 апр, PASS — см. §16).
 - MVP 1 мая — live, ≥5 команд onboarded.
-- 3 ответа Андрея (§16): L2.5 sandbox-test до P2 / temporal slack / Metabase механизм.
+- 3 ответа инженера инфраструктуры (§16): L2.5 sandbox-test до P2 / temporal slack / Metabase механизм.
 
 **Содержание:**
 1. Проверить лимиты Neon: может ли текущий план держать 12 БД. Если нет — upgrade tier.
@@ -106,7 +106,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
    - `neon-migrate.sh` — обёртка над `pg_dump | pg_restore` для per-table copy между БД Neon.
    - `dual-write-shim.ts` — middleware для двойной записи в старую+новую БД.
    - `count-parity.sql` — generic скрипт сверки `COUNT(*)` + `MD5(concat(*))` на выборке.
-4. Pack-level approve: DP.ROADMAP.001 → review Андрея → фиксация в pack-manifest.
+4. Pack-level approve: DP.ROADMAP.001 → ревью инженера инфраструктуры → фиксация в pack-manifest.
 
 **Выход:**
 - [x] Neon tier вмещает 9 БД на dev-branch (✅ 25 апр на schema-only ветке `mvp-greenfield-dryrun-2026-04-25` — все 9 CREATE DATABASE PASS на одном compute endpoint).
@@ -116,7 +116,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 **Откат:** не применим — только подготовка, без изменений live.
 
-**Владелец:** Tseren (Pack) + Паша (infra).
+**Владелец:** основатель платформы (Pack) + сотрудник команды (infra).
 
 ---
 
@@ -195,7 +195,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 ### 5.2b P2b — dt-collect миграция на event-gateway (июнь, 8-10h)
 
-**Контекст.** Скрипт `FMT-exocortex-template/roles/synchronizer/scripts/dt-collect.sh` (в связке с `dt-collect-neon.py`) писал активность пользователя напрямую в `digital-twin.public.digital_twins` + `development.user_events` через `psycopg2.connect(NEON_URL)`. Это L3-утечка: FMT-шаблон требовал от конечных пользователей производственных секретов платформы (`NEON_URL`, `DT_USER_ID`). 24 апр 2026 инцидент по запросу пользователя boberru@gmail.com — scope-fix: скрипт помечен author-only, scheduler guard пропускает без env автора. Сам writer остаётся переходным артефактом до этой фазы.
+**Контекст.** Скрипт `FMT-exocortex-template/roles/synchronizer/scripts/dt-collect.sh` (в связке с `dt-collect-neon.py`) писал активность пользователя напрямую в `digital-twin.public.digital_twins` + `development.user_events` через `psycopg2.connect(NEON_URL)`. Это L3-утечка: FMT-шаблон требовал от конечных пользователей производственных секретов платформы (`NEON_URL`, `DT_USER_ID`). 24 апр 2026 инцидент по обращению пользователя шаблона — scope-fix: скрипт помечен author-only, scheduler guard пропускает без env автора. Сам writer остаётся переходным артефактом до этой фазы.
 
 **Вход:**
 - P2 DONE (`journal` #2 принимает events, outbox-реле работает).
@@ -283,7 +283,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 **Бюджет:** 8h (3h DDL + copy, 3h writers update, 2h verification).
 
-**Владелец:** WP-246 (subscription), WP-253 (координация), Tseren (persona).
+**Владелец:** WP-246 (subscription), WP-253 (координация), пилот (persona).
 
 ---
 
@@ -325,7 +325,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 **Бюджет:** 10h (3h knowledge split, 5h aist-bot (WP-254 Ф1-Ф5), 2h verification + dual-write windows).
 
-**Владелец:** WP-187 (knowledge), WP-254 (learning), Паша (Redis).
+**Владелец:** WP-187 (knowledge), WP-254 (learning), сотрудник команды (Redis).
 
 ---
 
@@ -396,7 +396,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 **Бюджет:** 4h.
 
-**Владелец:** Паша (DBA) + WP-244 (health SaaS) + Tseren (grep-verification).
+**Владелец:** сотрудник команды (DBA) + WP-244 (health SaaS) + основатель платформы (grep-verification).
 
 ---
 
@@ -414,7 +414,7 @@ summary: "Фазовый план перехода Neon с 9 БД (v1 14 апр)
 
 **Выход:** zero drift report в 4+ consecutive weeks после P6.
 
-**Владелец:** Tseren + автоматизация.
+**Владелец:** пилот + автоматизация.
 
 ---
 
@@ -467,15 +467,15 @@ flowchart LR
 | R4 | Outbox-реле потеряло сообщения | низкая | высокий | Idempotent consumer + watermark replay + manual reconciliation SQL |
 | R5 | Cross-BC JOIN отсутствует после split (сервис сломался) | средняя | средний | Outbox + projection до cut-over, не после |
 | R6 | Retention/GDPR нарушено после split (данные разбросаны) | средняя | высокий (комплаенс) | WP-212 B7.3.1 data classification перед P3, WP-240 retention policies |
-| R7 | Cut-over в нерабочие часы нарушил production | средняя | средний | Все cut-over — рабочие часы, Tseren+Паша online, rollback ≤15 мин |
+| R7 | Cut-over в нерабочие часы нарушил production | средняя | средний | Все cut-over — рабочие часы, основатель платформы + сотрудник команды online, rollback ≤15 мин |
 | R8 | FSM в Redis теряется при рестарте (aist-bot) | низкая | низкий (UX hiccup) | Redis persistence on + acceptable loss window 5 min |
 | R9 | LMS bridge разорван при переименовании aist-bot | низкая | высокий (учебные объекты недоступны) | WP-254 Ф0 контракт bridge формализован до P4 |
 | R10 | Ø rollback рассчитан на одну фазу, а сломалось каскадом | низкая | высокий | 30-дневные окна dual-read, НЕ удалять старые БД раньше времени |
 | R11 | Anthropic MCP schema breaking changes во время P4 (knowledge-mcp) | низкая | высокий (переделка) | Weekly monitoring Anthropic releases, pin MCP lib версии на время P4 |
-| R12 | Ключевой исполнитель (Tseren/Паша) out-of-office в cut-over окне | средняя | высокий (затор) | P0 согласование окон cut-over с календарём исполнителей, +2 недели slack в Timeline |
+| R12 | Ключевой исполнитель (основатель платформы / сотрудник команды) out-of-office в cut-over окне | средняя | высокий (затор) | P0 согласование окон cut-over с календарём исполнителей, +2 недели slack в Timeline |
 | R13 | Neon tier upgrade cost превышает бюджет | низкая | низкий | P0 явный расчёт storage/compute delta для 12 vs 9 БД, approval до P1 |
 | R14 | Orphaned connection strings в `.github/workflows/*.yml` или одноразовых скриптах не попали в inventory | средняя | средний | P0 inventory покрывает не только код, но и CI YAML + shell-скрипты в `/scripts/` |
-| R15 | L3-утечка: FMT-шаблон требует секретов автора платформы (NEON_URL/DT_USER_ID) | **материализовался 24 апр** (boberru) | средний (user confusion, security posture) | Scope-fix 24 апр: author-only маркер + scheduler guard. Системная замена — P2b |
+| R15 | L3-утечка: FMT-шаблон требует секретов автора платформы (NEON_URL/DT_USER_ID) | **материализовался 24 апр** (обращение пользователя шаблона) | средний (user confusion, security posture) | Scope-fix 24 апр: author-only маркер + scheduler guard. Системная замена — P2b |
 | R16 | Cron-скрипт на пользовательской машине утечёт service-token в `~/.config/aist/env` | средняя | средний (spoofed events от пользователя) | P2b ArchGate выбирает OAuth-for-cron ИЛИ короткоживущий rotated service-token |
 
 ---
@@ -586,7 +586,7 @@ railway redeploy --service <name>
 3. После расследования — merge исправленной миграции на main branch.
 
 **Playbook L4 (full snapshot restore):**
-Не предусмотрено в автоматике. Escalation: Tseren + Паша + Neon support. SLA: ≤24h.
+Не предусмотрено в автоматике. Escalation: основатель платформы + сотрудник команды + Neon support. SLA: ≤24h.
 
 ---
 
@@ -630,7 +630,7 @@ railway redeploy --service <name>
 1. **Timing MVP → P1.** «14 дней стабильной работы content-pipeline» — достаточно ли? Или лучше 30 дней? Решение — после sprint 1 MVP.
 2. **Redis для FSM aist-bot.** Self-host Redis или Upstash/Railway Redis? Стоимость vs надёжность. P0 определяет.
 3. **Outbox implementation.** Своя lib или библиотека (pgmq/river)? ArchGate в P2 entry.
-4. ~~**Metabase read-replica.**~~ ✅ RESOLVED 25 апр (Tseren): (c) direct read-only ×12 БД для MVP P6, (a) logical replication Phase 2 при росте нагрузки/внешних BI.
+4. ~~**Metabase read-replica.**~~ ✅ RESOLVED 25 апр (пилот): (c) direct read-only ×12 БД для MVP P6, (a) logical replication Phase 2 при росте нагрузки/внешних BI.
 5. **Backup retention.** 90 дней для dropped DBs — достаточно ли? Согласовать с юрдоком (WP-212 B8.0).
 6. **Cross-DB JOIN замена.** Где неизбежны JOIN между БД — использовать projection или API gateway? Per-case в каждой фазе.
 7. **Cost projection.** 12 БД в Neon vs 9 — дельта цены? P0 калькуляция.
@@ -658,7 +658,7 @@ railway redeploy --service <name>
 
 ## 15. Deferred к ArchGate review
 
-ArchGate v3 проведён 26 апр (§16). Все 3 пункта закрыты 25 апр (Tseren — без эскалации Андрею):
+ArchGate v3 проведён 26 апр (§16). Все 3 пункта закрыты 25 апр (пилот — без эскалации инженеру инфраструктуры):
 
 1. ~~**L3 rollback playbook для P2-P4.**~~ ✅ RESOLVED: добавлен Playbook L2.5 (outbox-replay) в §10 с sandbox-prerequisite на postgresql@16 до старта P2.
 2. ~~**Temporal slack в P2-P3.**~~ ✅ RESOLVED 25 апр: принят +2-3 нед явно. Timeline §14 finish сдвинут на октябрь-ноябрь 2026.
@@ -680,8 +680,8 @@ ArchGate v3 проведён 26 апр (§16). Все 3 пункта закры�
 | 2 | Cut-over windows | **A3 адаптивные**: 7d/14d/30d для P1, 14d/30d/60d для P2-P4 | 8✅ 0⚠️ | ПРОХОДИТ |
 | 3 | Rollback playbook | **A2 +L2.5 outbox-replay** (sandbox-тест ~2h до P2) | 7✅ 1⚠️ (О) | ПРОХОДИТ |
 | 4a | L3 playbook P2-P4 | Закрыто принятием A2 в #3 | — | RESOLVED |
-| 4b | Temporal slack | Принят явно: finish октябрь-ноябрь (R12 митигация) | 3✅ 0⚠️ | **RESOLVED 25 апр** (Tseren — без эскалации Андрею) |
-| 4c | Metabase механизм | (c) direct read-only ×12 для MVP, (a) Phase 2 | 4✅ 1⚠️ (Э) | **RESOLVED 25 апр** (Tseren — без эскалации Андрею) |
+| 4b | Temporal slack | Принят явно: finish октябрь-ноябрь (R12 митигация) | 3✅ 0⚠️ | **RESOLVED 25 апр** (пилот — без эскалации инженеру инфраструктуры) |
+| 4c | Metabase механизм | (c) direct read-only ×12 для MVP, (a) Phase 2 | 4✅ 1⚠️ (Э) | **RESOLVED 25 апр** (пилот — без эскалации инженеру инфраструктуры) |
 
 **Вето-фильтр (conjunctive screening):**
 - Правило 1 (критические Э+Б): обе ⚠️, не ❌ — не сработало.
@@ -706,7 +706,7 @@ ArchGate v3 проведён 26 апр (§16). Все 3 пункта закры�
 | Обучаемость ⚠️ Решение 3 | §10 + §11 | Sandbox-тест L2.5 на postgresql@16 (1000 событий) — entry для P2 |
 | Эволюционируемость ⚠️ Решение 4c | §15 + §13 #4 | (c) MVP принят, Phase 2 (a) при росте нагрузки/внешних BI |
 
-### 3 решения автора 25 апр (RESOLVED — без эскалации Андрею)
+### 3 решения автора 25 апр (RESOLVED — без эскалации инженеру инфраструктуры)
 
 1. **L2.5 outbox-replay sandbox-тест до P2 — ПРИНЯТО.** +3-4h до P2 (1-2h доку + 2h sandbox-тест на postgresql@16, 1000 событий с искусственным drift 0.5%). Аргумент: цена страховки 3-4h vs 4h downtime + post-mortem под давлением.
 2. **Temporal slack +2-3 нед — ПРИНЯТО.** Timeline §14 finish сдвигается на октябрь-ноябрь 2026. Аргумент: эмпирически (W17 off-plan ~7h на skeleton) оптимистичные оценки слайдают; буфер встроен явно.
@@ -720,8 +720,8 @@ ArchGate v3 проведён 26 апр (§16). Все 3 пункта закры�
 
 | Версия | Дата | Описание |
 |---|---|---|
-| v0.1 draft | 22 апр 2026 | Первая версия после Ф25 DONE. Скелет 7 фаз, матрица рисков, координация child-WP. Ждёт ArchGate + ревью Андрея. |
-| v0.2 draft | 24 апр 2026 | +P2b «dt-collect миграция на event-gateway». Триггер — L3-утечка scope в FMT (boberru инцидент 24 апр, scope-fix DONE). Системная замена psycopg2-writer на REST endpoint через Activity Hub. +R15/R16 риски, +WP-139/WP-109 координация, +DAG node P2b. Бюджет фазы 8-10h, активация после P2. |
-| v0.3 ArchGate PASS | 26 апр 2026 | Батчевый ArchGate v3 на 4 миграционных решениях — PASS с условием A2 в Решении 3 (L2.5 outbox-replay). 5 митигаций внесены: B7.3.1 entry для P2, DAG checkpoint, адаптивные cut-over окна, L2.5 уровень rollback, sandbox-тест. 3 вопроса для Андрея в §16. Status WP-253 Ф1 → DONE. |
-| v0.4 решения закрыты | 25 апр 2026 | Tseren принял все 3 OPEN-решения автономно (без эскалации Андрею): L2.5 sandbox до P2, temporal slack +2-3 нед (finish окт-нояб), Metabase (c) MVP / (a) Phase 2. Roadmap полностью разблокирован для исполнения. Timeline §14 finish сдвинут на октябрь-ноябрь. |
+| v0.1 draft | 22 апр 2026 | Первая версия после Ф25 DONE. Скелет 7 фаз, матрица рисков, координация child-WP. Ждёт ArchGate + ревью инженера инфраструктуры. |
+| v0.2 draft | 24 апр 2026 | +P2b «dt-collect миграция на event-gateway». Триггер — L3-утечка scope в FMT (инцидент 24 апр по обращению пользователя шаблона, scope-fix DONE). Системная замена psycopg2-writer на REST endpoint через Activity Hub. +R15/R16 риски, +WP-139/WP-109 координация, +DAG node P2b. Бюджет фазы 8-10h, активация после P2. |
+| v0.3 ArchGate PASS | 26 апр 2026 | Батчевый ArchGate v3 на 4 миграционных решениях — PASS с условием A2 в Решении 3 (L2.5 outbox-replay). 5 митигаций внесены: B7.3.1 entry для P2, DAG checkpoint, адаптивные cut-over окна, L2.5 уровень rollback, sandbox-тест. 3 вопроса для инженера инфраструктуры в §16. Status WP-253 Ф1 → DONE. |
+| v0.4 решения закрыты | 25 апр 2026 | Пилот принял все 3 OPEN-решения автономно (без эскалации инженеру инфраструктуры): L2.5 sandbox до P2, temporal slack +2-3 нед (finish окт-нояб), Metabase (c) MVP / (a) Phase 2. Roadmap полностью разблокирован для исполнения. Timeline §14 finish сдвинут на октябрь-ноябрь. |
 | v0.5 P0 prep done | 25 апр 2026 | L2.5 production-toolchain готов: (1) `outbox_replay.py` production-script с advisory lock timeout 5 min + chunking; (2) `count-parity.sql` для drift-детектора; (3) DP.RUNBOOK.002-l2.5-outbox-replay.md procedure для SRE; (4) routing-фикс §11 (`DS-IT-systems/neon-migrations/scripts/` для code, `DS-ecosystem-development/.../Runbooks/` для документов). Pack convention: code в DS/instrument, runbooks в DS/governance. |

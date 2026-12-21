@@ -142,7 +142,7 @@ U_composite = min(U_critical_services)  # worst-of по critical-path
 - **Платные tier features Better Stack:** custom branding до уровня enterprise, white-label, SAML SSO для команды — на free tier не критично, рассмотрим при росте.
 - **Push-нотификации в браузер** (Web Push API) — техзадача, не приоритетна, добавляется при появлении web-UI (после WP-188 Ф10.0 Landing).
 - **SMS-нотификации** — слишком дорого + не нужно для нашей аудитории.
-- **24/7 on-call** для команды — отдельная роль, не покрывается этим SC. Сейчас on-call = best-effort (Tseren днём, никто ночью).
+- **24/7 on-call** для команды — отдельная роль, не покрывается этим SC. Сейчас on-call = best-effort (пилот днём, никто ночью).
 
 ## Эволюция доставки (push ↔ pull, 25 апр 2026)
 

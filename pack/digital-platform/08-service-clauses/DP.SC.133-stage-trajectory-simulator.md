@@ -88,7 +88,7 @@ related:
 
 | Свидетельство | Источник |
 |--------------|---------|
-| Smoke S1: Тсерен видит ступень 1, bottleneck «учебные часы», рекомендацию `/slot 60` | Скриншот / лог Ф7 |
+| Smoke S1: Участник видит ступень 1, bottleneck «учебные часы», рекомендацию `/slot 60` | Скриншот / лог Ф7 |
 | Smoke S3: 7 wave-1 профилей → все ст.1 | DataFrame из S3 в Expert-mode |
 | Read-only: INSERT → permission denied | Лог Railway |
 

@@ -11,7 +11,7 @@ trust: confirmed
 epistemic_stage: observed
 valid_from: 2026-07-07
 sources:
-  - "WP-467 ревью (Андрей), прецедент WP-457 ArchGate 08.07, commit 30421a1c5; session-close 2026-07-10"
+  - "WP-467 ревью (инженер инфраструктуры), прецедент WP-457 ArchGate 08.07, commit 30421a1c5; session-close 2026-07-10"
 related:
   complements: [DP.D.034]
   see_also: []

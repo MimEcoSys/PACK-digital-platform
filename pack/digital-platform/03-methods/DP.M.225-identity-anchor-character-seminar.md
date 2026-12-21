@@ -8,7 +8,7 @@ status: draft
 trust: observed
 epistemic_stage: example
 valid_from: 2026-05-29
-source: WP-351 v3.2.2 (DS-ecosystem-development, 1913b790); peer-сессия Алёна + пилот
+source: WP-351 v3.2.2 (DS-ecosystem-development, 1913b790); peer-сессия руководитель продвижения + пилот
 last_updated: 2026-08-01
 ---
 
