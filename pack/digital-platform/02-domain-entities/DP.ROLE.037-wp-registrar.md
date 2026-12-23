@@ -10,7 +10,7 @@ status: active
 valid_from: 2026-05-08
 summary: "Координатор целостности: гарантирует, что статус любого РП одинаков во всех 5 хранилищах IWE. Не исполняет работу по РП — исполняет работу ПО МЕТАДАННЫМ РП."
 related:
-  specializes: [U.RoleAssignment]
+  specializes: [U.RoleAssignment, DP.ROLE.134]  # разновидность общей роли «Учётчик» (решение пилота 23.12.2026)
   realizes: [DP.SC.033]
   uses:
     - DP.M.010   # методика lifecycle
