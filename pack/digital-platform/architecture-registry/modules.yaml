@@ -66,7 +66,6 @@ modules:
   - guides-mcp (руководства)
   purpose: Список, разделы, текст и смысловой поиск по платформенным руководствам из таблицы knowledge_chunk.
   calls_unresolved:
-  - 'Neon: knowledge_chunk с source=docs-courses'
   - Neon (knowledge_chunk с source=docs-courses)
 - id: open-tserenov-com
   name: open-tserenov-com
@@ -104,8 +103,11 @@ modules:
   status: существует
   aliases:
   - open.aisystant.com (Open Aisystant, гостевой MCP мира)
-  purpose: 'Прокси к `mcp.fpf.tools`: те же инструменты поиска и чтения опубликованных FPF и DPF без аккаунта; собственный поисковый корпус не подтверждён (DP.MAP.004). Отвечает как сервер MCP (проверено
-    11.11.2026). Выпуск — у выпускающего MCP (§2).'
+  purpose: 'С 13.12.2026 — Библиотека методов (сервер `aisystant/method-library`, Cloudflare Worker; выпуск — у выпускающего MCP (§2); с 13.12.2026): инструменты search и read по карточкам методов без аккаунта;
+    до 13.12 — прокси к `mcp.fpf.tools`. Решение АрхГейта 14.12.2026 (РП-608): гость подключает один этот адрес; отдельный тонкий вход передаёт вызов Библиотеке (методы) или knowledge-mcp (тексты авторов,
+    только открытые гостям источники, после трёх условий запуска). Выпускающий — выпускающий MCP (§2).'
+  calls_unresolved:
+  - knowledge-mcp (решено, не построено)
 - id: plus.system-school.ru
   name: plus.system-school.ru
   kind: программа
@@ -148,7 +150,6 @@ modules:
   - digital-twin-mcp (цифровой двойник)
   purpose: Читает и пишет поля, профиль и показатели цифрового двойника ученика по метамодели.
   calls_unresolved:
-  - 'Neon: DATABASE_URL'
   - Neon (DATABASE_URL)
   - проверка токенов Ory и подписи шлюза (GATEWAY_JWKS_URL)
 - id: learning-context-service
@@ -211,8 +212,6 @@ modules:
   status: существует
   aliases: []
   purpose: Собирает события активности (GitHub, WakaTime, LMS), считает стадии и когнитивные справки, хранит счёт в Neon.
-  calls_unresolved:
-  - 'Neon: др.'
 - id: bridge-2-events-poller
   name: bridge-2-events-poller
   kind: программа
@@ -252,7 +251,6 @@ modules:
   aliases: []
   purpose: 'Выдаёт чек-лист участника: факты, этап и прогресс.'
   calls_unresolved:
-  - 'Neon: NEON_DATABASE_URL, PANEL_DATABASE_URL'
   - Neon (NEON_DATABASE_URL, PANEL_DATABASE_URL)
   - проверка подписи шлюза
 - id: iwe-guide-web
@@ -264,7 +262,6 @@ modules:
   - iwe-guide-web (читалка руководств, guide.system-school.ru)
   purpose: Показывает персональные и универсальные руководства пилотов IWE.
   calls_unresolved:
-  - 'Neon: PostgreSQL'
   - Neon (PostgreSQL)
 - id: simulator-lab
   name: simulator-lab
@@ -274,7 +271,6 @@ modules:
   aliases: []
   purpose: Программа-тренажёр, за которой стоит simulator-proxy.
   calls_unresolved:
-  - 'Neon: политика simulator_ro в migrations 217'
   - Neon (политика simulator_ro в migrations 217)
 - id: iwe-onboarding-controller
   name: iwe-onboarding-controller
@@ -285,7 +281,6 @@ modules:
   - контроллер онбординга
   purpose: Контроллер онбординга пользователя (DP.ROLE.046) по таймеру.
   calls_unresolved:
-  - 'Neon: onboarding_state'
   - Neon (onboarding_state)
 - id: iwe-render-pilot-guides
   name: iwe-render-pilot-guides
@@ -332,7 +327,6 @@ modules:
   aliases: []
   purpose: Принимает уведомления ЮKassa о платежах, проверяет адрес и подпись, пересылает событие в event-gateway и дальше.
   calls_unresolved:
-  - 'Neon: схема finance, FINTECH_DB_SCHEMA'
   - Neon (схема finance, FINTECH_DB_SCHEMA)
   - пересылка на FORWARD_URL
 - id: payment-registry
@@ -353,7 +347,8 @@ modules:
   aliases:
   - 'Neon: БД platform'
   - 'Neon: БД platform (finance_payments)'
-  purpose: Единый журнал платежей экосистемы.
+  purpose: 'Задумана как единый журнал платежей экосистемы. Фактически журнал платежей (finance_payments), выдачи подписок (subscription_grants) и состояние синхронизации лежат в bot_data на Railway Postgres:
+    переменная NEON_DIRECTUS_URL указывает туда (проверено по коду 13.11.2026, РП-542).'
 - id: agent-runner
   name: agent-runner
   kind: программа
@@ -434,7 +429,6 @@ modules:
   - iwe-llm-proxy (auth-gateway)
   purpose: Проверяет подписку и дневной лимит перед вызовами модели, переводит форматы Anthropic и OpenAI, ведёт журнал вызовов; отдаёт данные сессий для дашборда.
   calls_unresolved:
-  - 'Neon: proxy_calls, usage_cache'
   - Neon (proxy_calls, usage_cache)
 - id: litellm
   name: litellm
@@ -501,7 +495,6 @@ modules:
   - restic (программа резервного копирования баз Neon и локальных файлов)
   purpose: Дампит базы Neon через pg_dump и шифрованно копирует в Backblaze B2; чистит старые копии.
   calls_unresolved:
-  - 'Neon: строки подключения в /etc/restic/neon-connections'
   - Neon (строки подключения в /etc/restic/neon-connections)
   - Better S
 - id: bitcoind-ots-verify
@@ -515,7 +508,6 @@ modules:
   - программа якорения OpenTimestamps
   purpose: Независимо проверяет якоря цепочки хешей в OpenTimestamps; делает новые якоря, наблюдает за ними.
   calls_unresolved:
-  - 'Neon: таблицы hash-chain, ots_anchors'
   - Neon (таблицы hash-chain, ots_anchors)
 - id: Backblaze B2 бакет
   name: Backblaze B2
@@ -534,7 +526,10 @@ modules:
   aliases:
   - iwe.system-school.ru
   - стенд LibreChat
-  purpose: 'общий чат с платформенным агентом в браузере (LibreChat с подключёнными MCP платформы, вход через Ory) для всех участников; модуль платформы — решение пилота 10.12.2026; настройку выпускает ответственный за стенд iwe.system-school.ru (DP.ARCH.001 §2)'
+  purpose: 'Общий для всех участников чат с платформенным агентом в браузере (LibreChat с подключёнными MCP платформы): показывает переписку, ведёт цикл агента, вызывает модель и инструменты пропуском человека;
+    переписку хранит в MongoDB и раз в сутки выгружает копии (§4.1). Настройку выпускает ответственный за стенд (§2, предварительно).'
+  calls_unresolved:
+  - модель — система окружения (§5.3)
 - id: Metabase
   name: Metabase
   kind: программа
@@ -717,6 +712,8 @@ modules:
   status: существует
   aliases: []
   purpose: 'раз в сутки обходит граф понятий, пересобирает снимок словаря перевода и при изменении открывает запрос на слияние; пилот его сливает, до этого перевод работает по прежнему снимку; источник — TserenTserenov/FMT-exocortex-template, .github/workflows/glossary-supplier.yml'
+  calls_unresolved:
+  - не установлено
   source: РП-73 Ф12, 10.12.2026
 - id: db:persona
   name: база persona
@@ -879,7 +876,7 @@ modules:
   status: проектируется
   aliases: []
   purpose: прототип РП-262 (хранилище aisystant/iwe-interlocutor); проверяет пропуск человека, обращается к шлюзу MCP его пропуском и к раздатчику моделей; постоянный владелец — команда ИТ (имя выбрал пилот
-    19.11, заявка И-61)
+    19.11, заявка И-61); в окнах без вендора выполняет функцию «Сборщик контекста для Помощника» (DP.AISYS.016 §5); ИнфоЯдро запрашивает инструментом шлюза по двум ключам — своему и пропуску человека (§9.8, проектируется)
 - id: day-open-pipeline-watchdog
   name: дежурный открытия дня
   kind: программа
@@ -1707,6 +1704,11 @@ modules:
   status: проектируется
   aliases: []
   purpose: 'Адаптер к календарю человека без хранения содержимого событий: договор для людей, агентов и программ, пять видов событий (два хранимых, три проекции), права, ключи против повтора в скрытых свойствах события, журнал без содержимого 30 дней (DP.ARCH.014)'
+  calls_unresolved:
+  - CalDAV (iCloud, Яндекс)
+  - хранилище секретов
+  - Вестник
+  - Почтальон
   source: 'решение пилота 09.12.2026; РП-73 Ф16; реализация — РП-389 Ф12'
 - id: memory-module
   name: модуль памяти
@@ -1715,6 +1717,8 @@ modules:
   status: проектируется
   aliases: []
   purpose: 'вход для окон без файлов к общей памяти человека: очередь записей, приём уведомлений о коммитах, поисковый указатель в регионе человека; главный носитель — Git-репозиторий, место которого выбирает человек (DP.ARCH.015)'
+  calls_unresolved:
+  - Git-хостинг человека
   source: 'решение пилота 09.12.2026; РП-616 Ф23; РП-73 Ф17'
 - id: secrets-store
   name: хранилище секретов платформы
@@ -1722,7 +1726,8 @@ modules:
   system: платформа
   status: проектируется
   aliases: []
-  purpose: 'готовое хранилище собственных секретов платформы с версиями, отзывом и журналом; отдельные экземпляры: мир — Google Secret Manager и Cloud KMS, Россия — Infisical на своём сервере в VK Cloud (АрхГейт 09.12.2026, условно до пробы РП-544)'
+  purpose: 'готовое хранилище собственных секретов платформы с версиями, отзывом и журналом без значений; отдельные экземпляры: мир — Google Secret Manager и Cloud KMS, Россия — Infisical на своём сервере в VK Cloud (АрхГейт
+    09.12.2026, условно до пробы РП-544); выдаёт секрет только потребителю из описи по его машинной идентичности (§9.8)'
   source: 'решение пилота 09.12.2026; РП-73 Ф18; реализация — РП-544'
 - id: user-secrets-vault
   name: контур секретов пользователей
@@ -1739,7 +1744,8 @@ modules:
   status: существует
   aliases:
   - Центр уведомлений
-  purpose: 'держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; перевод напоминаний на него идёт (РП-568 Ф19); инструменты шлюза с префиксом notifications_'
+  purpose: держит правила и настройки уведомлений, отправителей, согласия и выпуски; решает, когда и в какой канал доставить, и поручает доставку; с 06.12.2026 через него идут все напоминания; инструменты
+    шлюза с префиксом notifications_
   source: 'gateway-mcp src/backend-registry.public.ts (запись notification-center, Railway); MimEcoSys/notification-center; РП-568; сверка РП-73 Ф8 09.12.2026'
 - id: method-library
   name: method-library

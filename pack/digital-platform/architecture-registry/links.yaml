@@ -802,6 +802,15 @@ located_in:
 calls:
   snapshot: DP.ARCH.001 §5.1 «Обращается к» (снято 01.11.2026), §10 и проба пути оплаты; «обращается» — направление не уточнено
   items:
+  - from: memory-module
+    to: gateway-mcp
+    verb: обращается
+  - from: calendar-module
+    to: Google Calendar
+    verb: обращается
+  - from: calendar-module
+    to: gateway-mcp
+    verb: обращается
   - from: template-release-notifier
     to: aist_bot_newarchitecture
     verb: вызывает
@@ -840,9 +849,6 @@ calls:
     verb: обращается
   - from: guides-mcp
     to: OpenRouter
-    verb: обращается
-  - from: open.aisystant.com
-    to: FPF Library
     verb: обращается
   - from: personal-knowledge-mcp
     to: db:indicators
