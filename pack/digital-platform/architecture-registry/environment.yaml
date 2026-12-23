@@ -4,21 +4,28 @@ environment:
   aliases:
   - Cloudflare (Workers, KV, Durable Objects, Queues, D1, Rate Limiting, DNS aisystant.com)
   purpose: исполнение воркеров, очереди и кеши, домены mcp/oauth/twin/simulator/status.aisystant.com и open.tserenov.com
+  label: Cloudflare (Workers, KV, Durable Objects, Queues, D1, Rate Limiting, DNS aisystant.com)
+  impact: вход MCP (mcp.aisystant.com), приём событий и платежей, индексация знаний, личные источники.
 - id: Railway
   aliases: []
   purpose: 'запуск программ из Dockerfile или nixpacks: бот, activity-hub, agent-runner, user-profile-service, github-integration-service, checklist-mcp, trace-accountant, agent-status-service, mentorship-service,
-    iwe-guide-web, bridge-2-events-poller, multi-domain-projection-worker, iwe-llm-proxy, litellm, hermes-agent, simulator-lab; Postgres (bot_data, fsm, directus)'
+    iwe-guide-web, multi-domain-projection-worker, iwe-llm-proxy, litellm, hermes-agent, simulator-lab, learning-context-service, notification-center; Postgres (bot_data, fsm, directus)'
+  impact: бот, серверные агенты, профили, чек-листы, LLM-прокси, проекции данных, Центр уведомлений, журнал платежей в bot_data.
 - id: GitHub
   aliases:
   - GitHub (репозитории, GitHub App, Actions, ghcr.io)
   - GitHub Actions
   - GitHub App
   purpose: хранение кода, Паков и репозиториев пользователей; сборка и выпуск воркеров; вебхуки установки приложения
+  label: GitHub (репозитории, GitHub App, Actions, ghcr.io)
+  impact: публикация кода, индексация знаний из репозиториев, запись агентов в репозитории пользователей, автодеплой.
 - id: Telegram Bot API
   aliases:
   - Telegram
   - Telegram (Bot API)
   purpose: интерфейс ботов и уведомления
+  label: Telegram (Bot API)
+  impact: ученики теряют канал общения и ленты; пропадают уведомления об инцидентах.
 - id: Anthropic
   aliases: []
   purpose: 'генерация ответов и эмбеддингов: Anthropic напрямую (ключ в боте), OpenRouter через litellm и hermes-agent, эмбеддинги text-embedding-3-small через OpenRouter и OpenAI'
@@ -28,6 +35,13 @@ environment:
 - id: OpenAI
   aliases: []
   purpose: 'генерация ответов и эмбеддингов: Anthropic напрямую (ключ в боте), OpenRouter через litellm и hermes-agent, эмбеддинги text-embedding-3-small через OpenRouter и OpenAI'
+- id: ChatGPT (OpenAI)
+  aliases:
+  - ChatGPT
+  - кабинет компаний OpenAI
+  purpose: чат вендора, где работает агент компании Aisystant (модуль chatgpt-company-agent, Витрина); кабинет компаний — интерфейс публикации текстов агента
+  label: ChatGPT и кабинет компаний OpenAI
+  impact: 'агент компании в ChatGPT: рассказ гостю об экосистеме и переход к подключению из чата вендора.'
 - id: рантаймы агентов
   aliases:
   - Claude Code
@@ -35,6 +49,8 @@ environment:
   - Codex
   - Kimi
   purpose: клиенты MCP на стороне пользователя
+  label: Claude Code, Codex, Kimi и другие рантаймы агентов
+  impact: вызовы платформы пользователями.
 - id: Aisystant LMS
   aliases:
   - Aisystant LMS (legacy, PostgreSQL и API)
@@ -43,6 +59,8 @@ environment:
   - Aisystant LMS PostgreSQL (legacy)
   - LMS API
   purpose: исходный источник платежей, подписок и учебного прогресса ШСМ
+  label: Aisystant LMS (legacy, PostgreSQL и API)
+  impact: перенос платежей, подписок и событий в Neon; статус оплаты и расписание обучения.
 - id: ЮKassa
   aliases: []
   purpose: приём платежей
@@ -54,26 +72,39 @@ environment:
   - Discourse (systemsworld.club)
   - systemsworld.club
   purpose: 'клуб: публикации и комментарии'
+  label: Discourse (systemsworld.club)
+  impact: публикация постов, проверка комментариев, события клуба.
 - id: Better Stack
   aliases: []
   purpose: мониторинг, страница статуса, heartbeat
+  impact: оповещения об инцидентах и публичная страница статуса.
 - id: Backblaze B2
   aliases: []
   purpose: хранение зашифрованных резервных копий
+  impact: восстановление баз из копий.
+- id: Neon
+  aliases: []
+  purpose: 'поставщик управляемого PostgreSQL: в нём работают проекты aisystant и mentorship (модули §5.1)'
+  impact: все базы платформы до переездов в VK Cloud и Cloud SQL (§2).
 - id: Hetzner
   aliases: []
   purpose: аренда личного сервера автора tsekh-1 (Финляндия); платформа пользуется им временно, до переноса в GKE или VK Cloud
+  impact: программы платформы по расписанию и резервное копирование баз (§2). Как устроен сам сервер — дело автора, здесь не описано.
 - id: VK Cloud
   aliases:
   - VK Cloud (Kubernetes, registry)
   - VK registry docker-registry.system-school.ru
-  purpose: 'российская площадка: system-school.ru, Ory, open.system-school.ru и plus.system-school.ru (целевой MIM MCP; прежнее имя mcp.system-school.ru), стенд iwe.system-school.ru (LibreChat); werf-деплой'
+  purpose: 'российская площадка: system-school.ru, Ory, open.system-school.ru и plus.system-school.ru (целевой MIM MCP; прежнее имя mcp.system-school.ru); werf-деплой'
+  label: VK Cloud (Kubernetes, registry)
+  impact: российский сайт, учётка Ory, российские входы MCP.
 - id: Nomad
   aliases: []
   purpose: запуск ssm2025
+  impact: сайт ШСМ 2025.
 - id: Langfuse
   aliases: []
   purpose: трассировка вызовов моделей
+  impact: наблюдение за вызовами моделей; на бизнес-логику не влияет.
 - id: WakaTime
   aliases: []
   purpose: 'интеграции пользователя: учёт времени, задачи, календарь, файлы'
@@ -86,11 +117,17 @@ environment:
 - id: Google Drive
   aliases: []
   purpose: 'интеграции пользователя: учёт времени, задачи, календарь, файлы'
+- id: Qdrant
+  aliases: []
+  purpose: 'хранилище коллекции methods Библиотеки методов: копии описаний методов выпуска (полный текст с указанием источника у автора), векторы и манифесты выпусков'
+  impact: поиск и чтение Библиотеки методов.
 - id: FPF Library
   aliases:
   - FPF Library (mcp.fpf.tools)
   - mcp.fpf.tools
   purpose: внешний публичный MCP по FPF, исходный код не установлен
+  label: FPF Library (mcp.fpf.tools)
+  impact: до 13.12.2026 — гостевой доступ к FPF через open.aisystant.com; с 13.12 этот адрес отдаёт Библиотеку методов, гостевой FPF — по решению 14.12 через knowledge-mcp (РП-608).
 - id: npm
   aliases: []
   purpose: поставка зависимостей и образов
@@ -100,26 +137,73 @@ environment:
 - id: ghcr.io
   aliases: []
   purpose: поставка зависимостей и образов
-- id: ChatGPT (OpenAI)
-  aliases:
-  - ChatGPT
-  - кабинет компаний OpenAI
-  purpose: чат вендора и кабинет компаний OpenAI, где работает агент компании Aisystant (заявка И-110)
-- id: Qdrant
-  aliases: []
-  purpose: внешнее векторное хранилище; в нём лежит коллекция methods Библиотеки методов
+environment_groups:
+- label: 'Модели ИИ: Anthropic, OpenRouter, OpenAI'
+  members:
+  - Anthropic
+  - OpenRouter
+  - OpenAI
+  purpose: 'генерация ответов и эмбеддингов: Anthropic напрямую (ключ в боте), OpenRouter через litellm и hermes-agent, эмбеддинги text-embedding-3-small через OpenRouter и OpenAI'
+  impact: ответы бота и агентов, векторный поиск, серверные агенты.
+- label: ЮKassa и Telegram Stars
+  members:
+  - ЮKassa
+  - Telegram Stars
+  purpose: приём платежей
+  impact: оплата и подтверждение подписки.
+- label: WakaTime, Linear, Google Calendar, Google Drive
+  members:
+  - WakaTime
+  - Linear
+  - Google Calendar
+  - Google Drive
+  purpose: 'интеграции пользователя: учёт времени, задачи, календарь, файлы; Google Calendar человека — хранилище и показ его календаря для Календаря платформы (проектируется, §9.5; Apple iCloud — по выбору
+    человека)'
+  impact: соответствующие функции бота и сбор времени.
+- label: npm, PyPI, ghcr.io
+  members:
+  - npm
+  - PyPI
+  - ghcr.io
+  purpose: поставка зависимостей и образов
+  impact: сборка и выпуск.
 sites:
-- id: Backblaze B2
-- id: ChatGPT (OpenAI)
 - id: Cloudflare Workers
-- id: GitHub Actions
-- id: Kubernetes через werf
-- id: Neon
-- id: Nomad
-- id: Qdrant
+  owner: аккаунт организации
+  environment: Cloudflare
 - id: Railway
-- id: VK Cloud
-- id: VS Code пользователя
-- id: браузер пользователя
+  owner: аккаунт организации
+  environment: Railway
 - id: машина пользователя
+  label: Машина пользователя
+  owner: пользователь; программы платформы стоят на ней временно, всё платформенное переносится в GKE или VK Cloud (§2); модули IWE на машинах пользователей — §6.2
+- id: Neon
+  owner: аккаунт организации
+  environment: Neon
+- id: VK Cloud
+  owner: аккаунт организации, Россия
+  environment: VK Cloud
+- id: ChatGPT (OpenAI)
+  owner: учётная запись компании Aisystant в кабинете компаний OpenAI
+  environment: ChatGPT (OpenAI)
+- id: Backblaze B2
+  owner: аккаунт организации
+  environment: Backblaze B2
+- id: Qdrant
+  owner: внешний сервис векторного хранения (чей аккаунт — не установлено)
+  environment: Qdrant
+- id: GitHub Actions
+  owner: аккаунт организации на GitHub; репозиторий шаблона — аккаунт автора
+  environment: GitHub
 - id: не установлено
+  label: Другое или не установлено
+  owner: не установлено
+- id: Kubernetes через werf
+  owner: аккаунт МИМ (до переноса)
+- id: Nomad
+  owner: аккаунт МИМ
+  environment: Nomad
+- id: VS Code пользователя
+  owner: пользователь
+- id: браузер пользователя
+  owner: пользователь

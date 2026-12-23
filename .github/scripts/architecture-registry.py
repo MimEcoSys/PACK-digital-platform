@@ -4,16 +4,20 @@
 Source of truth: pack/digital-platform/architecture-registry/*.yaml
   subsystems.yaml   - subsystems (stable key, name, other names, status)
   modules.yaml      - modules: programs, program sets, databases, stores, queues
-  environment.yaml  - environment systems (not ours) and sites
+  environment.yaml  - environment systems (not ours) with impact, groups of merged
+                      §5.3 rows (environment_groups) and sites with their owner
   links.yaml        - performs, located_in, calls, deployed (site + optional instance), paths
   methods.yaml      - approved public method snapshot for local build and check
 Generated view: pack/digital-platform/architecture-registry.md (do not edit).
-Generated tables: DP.ARCH.001 §4.1 and §11.1а between the markers
+Generated tables: DP.ARCH.001 §4.1, §5.1, §5.3, §6.1 and §11.1а between the markers
   <!-- architecture-registry:begin <label> --> ... <!-- architecture-registry:end <label> -->
   (the «Модули» column and, in §11.1а, the «when» column come from the registry;
   in §4.1 also «Метод (описание)» and «Рабочие продукты» from the platform subsystem
   fields method, work_products, method_state (WP-73 F14);
-  the «Что делает для целого» text of §4.1 stays hand-written).
+  the «Что делает для целого» text of §4.1 stays hand-written;
+  §5.1, §5.3 and §6.1 are built whole from the registry (WP-73 F10)).
+  Only the text between a pair of markers is generated; everything outside the
+  markers is hand-written and is kept byte for byte.
 
 Usage:
   architecture-registry.py build   # validate, write the generated view and tables
@@ -51,6 +55,8 @@ REQUIRED = {
     "модуль": ("id", "name", "kind", "system", "status", "purpose"),
     "система окружения": ("id", "purpose"),
 }
+ENVIRONMENT_GROUP_FIELDS = ("label", "purpose", "impact", "members")
+NO_CALLS = "-"
 COMPARED_TABLES = {
     "4.1": ("### 4.1. Платформа", "Подсистема", "Модули"),
     "11.1а": ("### 11.1а.", "Функциональная подсистема", "Модули"),
@@ -68,7 +74,9 @@ class Registry:
         self.modules = modules_doc["modules"]
         self.excluded = modules_doc.get("excluded", [])
         self.environment = env["environment"]
-        self.sites = {site["id"] for site in env["sites"]}
+        self.environment_groups = env.get("environment_groups", [])
+        self.site_records = env["sites"]
+        self.sites = {site.get("id") for site in self.site_records}
         self.links = read("links.yaml")
         self.module_by_id = {m.get("id"): m for m in self.modules}
         self.environment_ids = {e.get("id") for e in self.environment}
@@ -145,6 +153,88 @@ def check_links(reg: Registry, errors):
                           "(или укажи no_subsystem с причиной)")
 
 
+def check_environment(reg: Registry, errors):
+    """§5.3: every row has an impact text; a merged row (group) carries its own
+    label, purpose and impact, its members keep their own purpose (WP-73 F10)."""
+    group_of, labels = {}, set()
+    for n, group in enumerate(reg.environment_groups, 1):
+        missing = [field for field in ENVIRONMENT_GROUP_FIELDS if not group.get(field)]
+        if missing:
+            errors.append(f"группа систем окружения №{n}: нет полей {', '.join(missing)}")
+            continue
+        if not isinstance(group["members"], list):
+            errors.append(f"группа «{group['label']}»: members должен быть списком")
+            continue
+        if group["label"] in labels:
+            errors.append(f"группа систем окружения: повтор подписи «{group['label']}»")
+        labels.add(group["label"])
+        for member in group["members"]:
+            if member not in reg.environment_ids:
+                errors.append(f"группа «{group['label']}»: неизвестная система окружения {member}")
+            elif member in group_of:
+                errors.append(f"система окружения {member} входит в группы «{group_of[member]}» и «{group['label']}»")
+            else:
+                group_of[member] = group["label"]
+    for e in reg.environment:
+        if e["id"] not in group_of and not e.get("impact"):
+            errors.append(f"система окружения {e['id']}: нет поля impact (что перестанет работать без неё)")
+
+
+def check_sites(reg: Registry, errors):
+    """§6.1: a site has an owner; every site carries at least one module of the
+    whole registry (platform or IWE); a placement is not written twice."""
+    ids = [site.get("id") for site in reg.site_records]
+    for duplicate in sorted({i for i in ids if ids.count(i) > 1}, key=str):
+        errors.append(f"площадка: повтор id {duplicate}")
+    for site in reg.site_records:
+        if not site.get("id") or not site.get("owner"):
+            errors.append(f"площадка {site.get('id', '?')}: нет полей id или owner")
+        if site.get("environment") and site["environment"] not in reg.environment_ids:
+            errors.append(f"площадка {site.get('id')}: неизвестная система окружения {site['environment']}")
+    placements = [(i["module"], i["site"], i.get("instance")) for i in reg.links["deployed"]["items"]]
+    for duplicate in sorted({p for p in placements if placements.count(p) > 1}, key=str):
+        errors.append(f"стоит на: повтор размещения {duplicate}")
+    for item in reg.links["deployed"]["items"]:
+        if "instance" in item and (not isinstance(item["instance"], str) or not item["instance"].strip()):
+            errors.append(f"стоит на {item['module']}: пустой экземпляр")
+    used = {site for _, site, _ in placements}
+    errors += [f"площадка {site} не несёт ни одного модуля" for site in sorted(reg.sites - used, key=str)]
+
+
+def reference_key(value: str) -> str:
+    """«Neon: X» and «Neon (X)» name one reference: compare without punctuation."""
+    return " ".join(re.sub(r"[():,]", " ", value).split()).lower()
+
+
+def check_unresolved_calls(reg: Registry, errors):
+    """calls_unresolved is a list of distinct non-empty strings; a call is either
+    resolved (links.yaml) or not (calls_unresolved), never both."""
+    for m in reg.modules:
+        unresolved = m.get("calls_unresolved", [])
+        if not isinstance(unresolved, list) or not all(isinstance(v, str) and v.strip() for v in unresolved):
+            errors.append(f"модуль {m['id']}: calls_unresolved должен быть списком непустых строк")
+            continue
+        seen = {}
+        for value in unresolved:
+            key = reference_key(value)
+            if key in seen:
+                errors.append(f"модуль {m['id']}: неразрешённая ссылка «{value}» повторяет «{seen[key]}»")
+            seen.setdefault(key, value)
+        resolved = {target_label(reg, c["to"]) for c in reg.links["calls"]["items"] if c["from"] == m["id"]}
+        for value in sorted(resolved & set(unresolved)):
+            errors.append(f"модуль {m['id']}: «{value}» указан и как связь, и как неразрешённая ссылка")
+
+
+def check_51_targets(reg: Registry, errors):
+    """Every module a platform module calls has a §5.1 row, its own or its project's,
+    so a name in «Обращается к» always leads to a row (WP-73 F10 verification)."""
+    rows = {m["id"] for m in platform_modules(reg)}
+    for call in reg.links["calls"]["items"]:
+        caller, target = call["from"], call["to"]
+        if caller in rows and target in reg.module_by_id and row_target(reg, target) not in rows:
+            errors.append(f"модуль {caller} обращается к {target}, у которого нет строки в §5.1")
+
+
 def validate(reg: Registry):
     errors = []
     check_records(reg.subsystems, "подсистема", errors)
@@ -153,6 +243,11 @@ def validate(reg: Registry):
     if not errors:
         check_values(reg, errors)
         check_links(reg, errors)
+    if not errors:
+        check_environment(reg, errors)
+        check_sites(reg, errors)
+        check_unresolved_calls(reg, errors)
+        check_51_targets(reg, errors)
     return errors
 
 
@@ -287,7 +382,131 @@ def table_111a(reg: Registry, doc: str):
     return rows
 
 
-DOC_TABLES = {"4.1": table_41, "11.1а": table_111a}
+def target_label(reg: Registry, name: str) -> str:
+    """A call target: a module by its label (Р4), an environment system by its id."""
+    return module_label(reg, name) if name in reg.module_by_id else name
+
+
+def module_51_label(reg: Registry, record) -> str:
+    """§5.1 names a module so that the other tables, which use its label (Р4),
+    point at the row: the fullest other name that contains the label, else the
+    label, else the name with the label in brackets; a module without other
+    names also shows its id, as the hand table did (WP-73 F10 review)."""
+    key = module_label(reg, record["id"])
+    aliases = record.get("aliases", [])
+    details = []
+    matching = [alias for alias in aliases if key in alias]
+    if matching:
+        label = max(matching, key=len)
+    elif key in record["name"]:
+        label = key
+    else:
+        label, details = record["name"], [key]
+    if not aliases and record["id"] not in label and record["id"] not in details:
+        details.append(record["id"])
+    if record["status"] == "проектируется" and "проектируется" not in label:
+        details.append("проектируется")
+    if not details:
+        return label
+    if label.endswith(")"):
+        return f"{label[:-1]}; {', '.join(details)})"
+    return f"{label} ({', '.join(details)})"
+
+
+def contained(reg: Registry):
+    """Databases inside a database project: the project row stands for them,
+    unless a database works for a subsystem itself (Neon: БД platform)."""
+    performing = {link["module"] for link in reg.links["performs"]}
+    return {link["module"] for link in reg.links["located_in"]} - performing
+
+
+def platform_modules(reg: Registry):
+    inner = contained(reg)
+    return [m for m in reg.modules if m["system"] == "платформа" and m["id"] not in inner]
+
+
+def row_target(reg: Registry, module_id: str) -> str:
+    """The module whose §5.1 row stands for module_id: a database inside a project
+    is shown by the project row (contained), any other module by its own row."""
+    project = {link["module"]: link["in"] for link in reg.links["located_in"]}
+    return project[module_id] if module_id in contained(reg) else module_id
+
+
+def calls_cell(reg: Registry, module):
+    """Resolved calls first, then unresolved references; a call to a database
+    inside a project names the project row with the databases in brackets."""
+    inner = {}
+    for call in reg.links["calls"]["items"]:
+        if call["from"] != module["id"]:
+            continue
+        target = call["to"]
+        if target in reg.module_by_id and row_target(reg, target) != target:
+            databases = inner.setdefault(module_label(reg, row_target(reg, target)), [])
+            if module_label(reg, target) not in databases:
+                databases.append(module_label(reg, target))
+        else:
+            inner.setdefault(target_label(reg, target), [])
+    names = [f"{label} ({', '.join(databases)})" if databases else label for label, databases in inner.items()]
+    names += [value for value in module.get("calls_unresolved", []) if value not in inner]
+    return ", ".join(dict.fromkeys(names)) or NO_CALLS
+
+
+def table_51(reg: Registry, doc: str):
+    rows = ["| Модуль | Что делает | Обращается к |", "| --- | --- | --- |"]
+    for m in platform_modules(reg):
+        rows.append(f"| {cell(module_51_label(reg, m))} | {cell(m['purpose'])} | {cell(calls_cell(reg, m))} |")
+    return rows
+
+
+def table_53(reg: Registry, doc: str):
+    """One row per environment system; a group of merged systems is one row with
+    its own texts, at the place of its first member."""
+    group_of = {member: group for group in reg.environment_groups for member in group["members"]}
+    rows, shown = ["| Система окружения | Что делает | Что перестанет работать без неё |", "|---|---|---|"], set()
+    for e in reg.environment:
+        record = group_of.get(e["id"], e)
+        if id(record) in shown:
+            continue
+        shown.add(id(record))
+        label = record.get("label") or record["id"]
+        rows.append(f"| {cell(label)} | {cell(record['purpose'])} | {cell(record['impact'])} |")
+    return rows
+
+
+def site_modules_cell(reg: Registry, items):
+    """Modules of one site; those on a named instance are listed per instance."""
+    by_instance = defaultdict(list)
+    for item in items:
+        by_instance[item.get("instance")].append(module_label(reg, item["module"]))
+    parts = [", ".join(labels) if instance is None else f"экземпляр {instance}: {', '.join(labels)}"
+             for instance, labels in by_instance.items()]
+    return "; ".join(parts)
+
+
+def table_61(reg: Registry, doc: str):
+    shown = {m["id"] for m in platform_modules(reg)}
+    rows = ["| Площадка | Чей ресурс | Модули |", "|---|---|---|"]
+    for site in reg.site_records:
+        items = [i for i in reg.links["deployed"]["items"] if i["site"] == site["id"] and i["module"] in shown]
+        if items:
+            rows.append(f"| {cell(site.get('label') or site['id'])} | {cell(site['owner'])} | "
+                        f"{cell(site_modules_cell(reg, items))} |")
+    return rows
+
+
+# label -> (heading of the section that holds the table, builder)
+DOC_TABLES = {
+    "4.1": ("### 4.1. Платформа", table_41),
+    "5.1": ("### 5.1. Платформа", table_51),
+    "5.3": ("### 5.3. Системы окружения платформы", table_53),
+    "6.1": ("### 6.1. Платформа", table_61),
+    "11.1а": ("### 11.1а.", table_111a),
+}
+
+
+def last_heading(text: str) -> str:
+    headings = [line for line in text.splitlines() if line.startswith("#")]
+    return headings[-1] if headings else ""
 
 
 def render_document(reg: Registry, doc: str):
@@ -295,9 +514,8 @@ def render_document(reg: Registry, doc: str):
     Returns (document, errors); a missing or broken marker pair is an error,
     so a target place cannot silently drop out of generation."""
     errors = []
-    for label, make_table in DOC_TABLES.items():
+    for label, (heading, make_table) in DOC_TABLES.items():
         begin, end = MARKER_BEGIN.format(label), MARKER_END.format(label)
-        heading = COMPARED_TABLES[label][0]
         if doc.count(begin) != 1 or doc.count(end) != 1 or doc.index(begin) > doc.index(end):
             errors.append(f"DP.ARCH.001 §{label}: нет пары меток сборки «{begin}» … «{end}»")
             continue
@@ -306,10 +524,12 @@ def render_document(reg: Registry, doc: str):
         if "architecture-registry:" in inside:
             errors.append(f"DP.ARCH.001 §{label}: внутри пары меток сборки стоит чужая метка")
             continue
-        if heading not in head:
-            errors.append(f"DP.ARCH.001 §{label}: заголовок «{heading}» не найден перед метками сборки")
+        if not last_heading(head).startswith(heading):
+            errors.append(f"DP.ARCH.001 §{label}: метки сборки стоят не в разделе «{heading}»")
             continue
         doc = head + "\n".join([begin, *make_table(reg, doc), end]) + tail
+    for label in sorted(set(re.findall(r"<!-- architecture-registry:(?:begin|end) (\S+) -->", doc)) - DOC_TABLES.keys()):
+        errors.append(f"DP.ARCH.001: метка сборки для неизвестного раздела «{label}»")
     return doc, errors
 
 
@@ -402,8 +622,13 @@ def render(reg: Registry, findings):
                      ["| id | Имя | Другие имена | Вид | Статус | Что делает |", "|---|---|---|---|---|---|"],
                      lambda m: f"| {m['id']} | {cell(m['name'])} | {cell('; '.join(m.get('aliases', [])))} | {m['kind']} | "
                                f"{m['status']} | {cell(m['purpose'])} |")
-    out += ["", "## Системы окружения", "", "| id | Другие имена | Что делает |", "|---|---|---|"]
-    out += [f"| {e['id']} | {cell('; '.join(e.get('aliases', [])))} | {cell(e['purpose'])} |" for e in reg.environment]
+    out += ["", "## Системы окружения", "", "| id | Другие имена | Что делает | Что перестанет работать без неё |", "|---|---|---|---|"]
+    out += [f"| {e['id']} | {cell('; '.join(e.get('aliases', [])))} | {cell(e['purpose'])} | {cell(e.get('impact', 'см. группу'))} |"
+            for e in reg.environment]
+    out += ["", "Строки §5.3, склеивающие несколько систем:", ""]
+    out += [f"- **{g['label']}**: {', '.join(g['members'])}" for g in reg.environment_groups]
+    out += ["", "## Площадки", "", "| Площадка | Чей ресурс | Поставщик (система окружения) |", "|---|---|---|"]
+    out += [f"| {s['id']} | {cell(s['owner'])} | {s.get('environment', '—')} |" for s in reg.site_records]
     out += ["", "## Работает на: подсистема → модули", "", "| Подсистема | Модуль | Когда |", "|---|---|---|"]
     out += [f"| {subsystem_name[link['subsystem']]} | {link['module']} | {cell(link['when'])} |"
             for link in sorted(reg.links["performs"], key=lambda l: (l["subsystem"], l["module"]))]
