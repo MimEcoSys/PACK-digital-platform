@@ -426,6 +426,17 @@ modules:
   purpose: Проверяет подписку и дневной лимит перед вызовами модели, переводит форматы Anthropic и OpenAI, ведёт журнал вызовов; отдаёт данные сессий для дашборда.
   calls_unresolved:
   - Neon (proxy_calls, usage_cache)
+- id: llm-system-school-ru
+  name: llm.system-school.ru (Manifest)
+  kind: программа
+  system: платформа
+  status: существует
+  aliases:
+  - Manifest
+  - шлюз моделей llm.system-school.ru
+  purpose: 'Шлюз к моделям для российского контура на готовой программе Manifest (открытый код): принимает вызовы окон разговора и передаёт их моделям; хранит учётные данные поставщиков в зашифрованном виде и записи запросов (хранение 365 дней); выкладка — MimEcoSys/llm.system-school.ru (DEPLOYMENT.md). Каким поставщикам моделей передаёт вызовы и кто платит — не установлено (РП-590, РП-73 Ф9).'
+  calls_unresolved:
+  - поставщики моделей (не установлено)
 - id: litellm
   name: litellm
   kind: программа

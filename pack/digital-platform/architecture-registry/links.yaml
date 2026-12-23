@@ -163,6 +163,9 @@ performs:
 - module: iwe-llm-proxy
   subsystem: model-dispenser
   when: перед каждым вызовом модели и при его передаче
+- module: llm-system-school-ru
+  subsystem: model-dispenser
+  when: на каждый вызов модели из стенда iwe.system-school.ru и чата chat.system-school.ru
 - module: litellm
   subsystem: model-dispenser
   when: перед каждым вызовом модели и при его передаче
@@ -1027,6 +1030,9 @@ calls:
   - from: iwe-llm-proxy
     to: litellm
     verb: обращается
+  - from: librechat-stand
+    to: llm-system-school-ru
+    verb: вызывает
   - from: litellm
     to: OpenRouter
     verb: обращается
@@ -1216,6 +1222,8 @@ deployed:
     site: Railway
   - module: litellm
     site: Railway
+  - module: llm-system-school-ru
+    site: VK Cloud
   - module: aist_bot_newarchitecture
     site: Railway
   - module: SystemsSchool_bot

@@ -88,7 +88,7 @@ generator: .github/scripts/architecture-registry.py
 
 
 <details>
-<summary><b>Платформа</b> (113)</summary>
+<summary><b>Платформа</b> (114)</summary>
 
 | id | Имя | Другие имена | Вид | Статус | Что делает |
 |---|---|---|---|---|---|
@@ -139,6 +139,7 @@ generator: .github/scripts/architecture-registry.py
 | chat-analyst-service | chat-analyst-service | chat-analyst-service (аналитик чата) | программа | существует | Собирает сообщения закрытых Telegram-чатов, формирует дайджест и статистику для администратора чата. |
 | Neon: проект mentorship | Neon: проект mentorship | Neon-проект mentorship | проект баз данных | существует | Архив переписки наставник–участник и заметки. |
 | iwe-llm-proxy | iwe-llm-proxy | LLM-прокси; iwe-llm-proxy (auth-gateway) | программа | существует | Проверяет подписку и дневной лимит перед вызовами модели, переводит форматы Anthropic и OpenAI, ведёт журнал вызовов; отдаёт данные сессий для дашборда. |
+| llm-system-school-ru | llm.system-school.ru (Manifest) | Manifest; шлюз моделей llm.system-school.ru | программа | существует | Шлюз к моделям для российского контура на готовой программе Manifest (открытый код): принимает вызовы окон разговора и передаёт их моделям; хранит учётные данные поставщиков в зашифрованном виде и записи запросов (хранение 365 дней); выкладка — MimEcoSys/llm.system-school.ru (DEPLOYMENT.md). Каким поставщикам моделей передаёт вызовы и кто платит — не установлено (РП-590, РП-73 Ф9). |
 | litellm | litellm | LiteLLM; litellm (прокси к моделям) | программа | существует | Маршрутизирует вызовы моделей (Claude, Kimi, GPT-4o-mini) через OpenRouter. |
 | aist_bot_newarchitecture | aist_bot_newarchitecture | Telegram-бот; aist_bot_newarchitecture (бот @aist_me_bot, пилотный @aist_pilot_bot); бот; бот @aist_me_bot | программа | существует | Telegram-бот обучения: ленты, марафоны, оплата, обращения к платформе; тонкий клиент платформы. |
 | SystemsSchool_bot | SystemsSchool_bot | SystemsSchool_bot (прежний Telegram-бот Школы); прежний бот Школы | программа | существует | Telegram-бот Школы системного менеджмента. |
@@ -617,6 +618,7 @@ generator: .github/scripts/architecture-registry.py
 | Раздатчик моделей | image-tunnel | при обращении к image.aisystant.ai |
 | Раздатчик моделей | iwe-llm-proxy | перед каждым вызовом модели и при его передаче |
 | Раздатчик моделей | litellm | перед каждым вызовом модели и при его передаче |
+| Раздатчик моделей | llm-system-school-ru | на каждый вызов модели из стенда iwe.system-school.ru и чата chat.system-school.ru |
 | Проводник по пути | checklist-mcp | по вызову инструмента |
 | Проводник по пути | fsm-mcp | по вызову инструмента |
 | Проводник по пути | iwe-guide-web | не установлено |
@@ -750,7 +752,7 @@ generator: .github/scripts/architecture-registry.py
 | Nomad | ssm2025 |
 | Qdrant | methods-vector-collection |
 | Railway | Directus, Metabase, Railway Postgres, activity-hub, agent-runner, agent-status-service, aist_bot_newarchitecture, checklist-mcp, db:railway-bot_data, db:railway-directus, db:railway-fsm, db:railway-railway, github-integration-service, hermes-agent, iwe-guide-web, iwe-llm-proxy, learning-context-service, litellm, mentorship-service, multi-domain-projection-worker, notification-center, simulator-lab, trace-accountant, user-profile-service |
-| VK Cloud | Ory, librechat-stand, open.system-school.ru, plus.system-school.ru, secrets-store, system-school.ru |
+| VK Cloud | Ory, librechat-stand, llm-system-school-ru, open.system-school.ru, plus.system-school.ru, secrets-store, system-school.ru |
 | VS Code пользователя | DS-iwe-session-trigger, DS-iwe-wp-panel, vscode-wakatime |
 | браузер пользователя | iwe-browser-extension |
 | машина пользователя | PostgreSQL 16 с pgvector на tsekh-1 (tsekh-1 (сервер автора)), add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, better-stack-heartbeat (tsekh-1 (сервер автора)), bitcoind-ots-verify (tsekh-1 (сервер автора)), bridge-2-events-poller (tsekh-1 (сервер автора)), build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, club-publisher-poll (tsekh-1 (сервер автора)), code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline-watchdog, day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, image-bot (tsekh-1 (сервер автора)), image-service (tsekh-1 (сервер автора)), image-tunnel (tsekh-1 (сервер автора)), inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-activity-hub-sync (tsekh-1 (сервер автора)), iwe-audit.sh, iwe-drift.sh, iwe-engagement-collector-full (tsekh-1 (сервер автора)), iwe-grep-secret.sh, iwe-notification-center-canary (tsekh-1 (сервер автора)), iwe-notification-center-counter (tsekh-1 (сервер автора)), iwe-onboarding-controller (tsekh-1 (сервер автора)), iwe-prefetch-knowledge-snapshot (Mac автора), iwe-prefetch-knowledge-snapshot (tsekh-1 (сервер автора)), iwe-profiler (tsekh-1 (сервер автора)), iwe-render-pilot-guides (tsekh-1 (сервер автора)), iwe-stage-controller (tsekh-1 (сервер автора)), iwe-stage-evaluator (tsekh-1 (сервер автора)), iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl (tsekh-1 (сервер автора)), lms-subscription-reconciler (Mac автора), local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, payment-registry (tsekh-1 (сервер автора)), personal-guide-update (Mac автора), post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restic (tsekh-1 (сервер автора)), restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
@@ -840,6 +842,7 @@ generator: .github/scripts/architecture-registry.py
 | mentorship-service | обращается | Neon: проект mentorship |
 | mentorship-service | читает | Aisystant LMS |
 | iwe-llm-proxy | обращается | litellm |
+| librechat-stand | вызывает | llm-system-school-ru |
 | litellm | обращается | OpenRouter |
 | aist_bot_newarchitecture | обращается | db:indicators |
 | aist_bot_newarchitecture | обращается | db:journal |
@@ -911,6 +914,7 @@ generator: .github/scripts/architecture-registry.py
 - **mentorship-service**: по записанным связям ничего
 - **chat-analyst-service**: по записанным связям ничего
 - **iwe-llm-proxy**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
+- **llm-system-school-ru**: librechat-stand (вызывает llm-system-school-ru)
 - **litellm**: agent-runner (вызывает iwe-llm-proxy); aist_bot_newarchitecture (вызывает iwe-interlocutor); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает iwe-llm-proxy); iwe-llm-proxy (вызывает litellm); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **aist_bot_newarchitecture**: iwe-browser-extension (вызывает aist_bot_newarchitecture); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **SystemsSchool_bot**: по записанным связям ничего
@@ -1195,6 +1199,7 @@ flowchart LR
 - **agent-runner**: Neon: личная БД знаний
 - **chat-analyst-service**: собственная БД архива; LiteLLM/OpenRouter (в коде найдены упоминания)
 - **iwe-llm-proxy**: Neon (proxy_calls, usage_cache)
+- **llm-system-school-ru**: поставщики моделей (не установлено)
 - **aist_bot_newarchitecture**: Neon: consent
 - **restic**: Neon (строки подключения в /etc/restic/neon-connections); Better Stack (сигнал о прошедшем копировании, backup-heartbeat в iwe-server-config/modules/backup.nix)
 - **bitcoind-ots-verify**: Neon (таблицы hash-chain, ots_anchors)
