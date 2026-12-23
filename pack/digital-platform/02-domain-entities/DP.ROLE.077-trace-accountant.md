@@ -6,7 +6,7 @@ status: draft
 valid_from: 2026-06-19
 summary: "Единственный authorized writer в learning.domain_event. Принимает следы от сенсорных адаптеров, применяет consent-guard, нормализует, маршрутизирует по route_catalog, управляет trace_stubs и reconciler-отчётом."
 related:
-  specializes: [U.RoleAssignment]
+  specializes: [U.RoleAssignment, DP.ROLE.134]  # разновидность общей роли «Учётчик» (решение пилота 23.12.2026)
   component_of: [DP.ROLE.001]
   realizes: [DP.SC.182]
   upstream_from:

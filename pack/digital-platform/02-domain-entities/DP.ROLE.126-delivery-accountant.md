@@ -8,7 +8,7 @@ status: draft
 level: Ч-П
 summary: "Роль функциональной части Вестника «Учётчик доставки» (DP.ROLE.122): носитель роли записывает, что ушло, куда, с каким исходом, и реакции человека; передаёт события доставки в общий учёт платформы."
 related:
-  specializes: [U.RoleAssignment]
+  specializes: [U.RoleAssignment, DP.ROLE.134]  # разновидность общей роли «Учётчик» (решение пилота 23.12.2026)
   component_of: [DP.ROLE.001, DP.ROLE.122]
   realizes: [DP.SC.177]
   uses: [DP.ROLE.044]

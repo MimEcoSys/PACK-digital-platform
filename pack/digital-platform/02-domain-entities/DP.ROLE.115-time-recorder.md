@@ -8,7 +8,7 @@ status: draft
 level: Ч-IWE
 summary: "Роль функциональной подсистемы IWE «Учётчик времени»: носитель роли отмечает время работы пользователя в рантайме и редакторе."
 related:
-  specializes: [U.RoleAssignment]
+  specializes: [U.RoleAssignment, DP.ROLE.134]  # разновидность общей роли «Учётчик» (решение пилота 23.12.2026)
   uses: [DP.ARCH.001]
 created: 2026-11-08
 updated: 2026-11-08
