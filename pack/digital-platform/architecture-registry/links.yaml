@@ -4,7 +4,7 @@ method_relations:
   version: 1
   items:
   - kind: helps_with_method
-    from: {kind: subsystem, key: messenger}
+    from: {kind: subsystem, key: interlocutor}
     to: {kind: method, key: PD.METHOD.019}
     step: Запись мимолётной заметки из сообщения с начальной точкой
     readiness: подтверждена
@@ -167,7 +167,7 @@ performs:
   subsystem: model-dispenser
   when: перед каждым вызовом модели и при его передаче
 - module: aist_bot_newarchitecture
-  subsystem: messenger
+  subsystem: interlocutor
   when: не установлено
 - module: aist_bot_newarchitecture
   subsystem: herald
@@ -179,7 +179,7 @@ performs:
   subsystem: postman-iwe
   when: когда сессия передаёт запись в ящик другого РП
 - module: SystemsSchool_bot
-  subsystem: messenger
+  subsystem: interlocutor
   when: не установлено
 - module: system-school.ru
   subsystem: showcase
@@ -593,7 +593,7 @@ performs:
   subsystem: model-dispenser
   when: 'по запросу картинки: проверяет лимиты и доступ, вызывает модель'
 - module: image-bot
-  subsystem: messenger
+  subsystem: interlocutor
   when: по сообщению в окне службы картинок в Zulip
 - module: image-tunnel
   subsystem: model-dispenser
