@@ -466,6 +466,7 @@ generator: .github/scripts/architecture-registry.py
 | Qdrant | внешний сервис векторного хранения (чей аккаунт — не установлено) | Qdrant |
 | GitHub Actions | аккаунт организации на GitHub; репозиторий шаблона — аккаунт автора | GitHub |
 | не установлено | не установлено | — |
+| Google Cloud | аккаунт организации, мир (проектируется: Secret Manager и Cloud KMS для хранилища секретов платформы, §9.8; GKE — целевое размещение программ платформы, §2) | — |
 | Kubernetes через werf | аккаунт МИМ (до переноса) | — |
 | Nomad | аккаунт МИМ | Nomad |
 | VS Code пользователя | пользователь | — |
@@ -742,18 +743,19 @@ generator: .github/scripts/architecture-registry.py
 |---|---|
 | Backblaze B2 | Backblaze B2 бакет |
 | ChatGPT (OpenAI) | chatgpt-company-agent |
-| Cloudflare Workers | OBSERVABILITY_STATE, REFRESH_TOKEN_KV, TokenRefreshCoalescer, db:open-tserenov-com, digital-twin-mcp, event-gateway, fsm-mcp, full-ingest-batches, gateway-mcp, guides-mcp, knowledge-mcp, method-library, observability-webhook, open-tserenov-com, payment-receiver, personal-knowledge-mcp, reindex, simulator-proxy, status-proxy |
+| Cloudflare Workers | OBSERVABILITY_STATE, REFRESH_TOKEN_KV, TokenRefreshCoalescer, db:open-tserenov-com, digital-twin-mcp, event-gateway, fsm-mcp, full-ingest-batches, gateway-mcp, guides-mcp, knowledge-mcp, method-library, observability-webhook, open-tserenov-com, open.aisystant.com, payment-receiver, personal-knowledge-mcp, reindex, simulator-proxy, status-proxy |
 | GitHub Actions | template-attestation, template-checks, template-glossary-supplier, template-org-sync, template-release, template-release-candidate, template-release-notifier, template-release-watchdog, translate-sync |
+| Google Cloud | secrets-store |
 | Kubernetes через werf | SystemsSchool_bot |
 | Neon | Neon: проект aisystant, Neon: проект mentorship, db:community, db:health, db:indicators, db:journal, db:knowledge, db:lead, db:learning, db:payment, db:persona, db:platform, db:publication, db:reference, db:rewards, db:secrets, db:subscription |
 | Nomad | ssm2025 |
 | Qdrant | methods-vector-collection |
 | Railway | Directus, Metabase, Railway Postgres, activity-hub, agent-runner, agent-status-service, aist_bot_newarchitecture, checklist-mcp, db:railway-bot_data, db:railway-directus, db:railway-fsm, db:railway-railway, github-integration-service, hermes-agent, iwe-guide-web, iwe-llm-proxy, learning-context-service, litellm, mentorship-service, multi-domain-projection-worker, notification-center, simulator-lab, trace-accountant, user-profile-service |
-| VK Cloud | Ory, librechat-stand, open.system-school.ru, plus.system-school.ru, system-school.ru |
+| VK Cloud | Ory, librechat-stand, open.system-school.ru, plus.system-school.ru, secrets-store, system-school.ru |
 | VS Code пользователя | DS-iwe-session-trigger, DS-iwe-wp-panel, vscode-wakatime |
 | браузер пользователя | iwe-browser-extension |
 | машина пользователя | PostgreSQL 16 с pgvector на tsekh-1 (tsekh-1 (сервер автора)), add-secret.sh, agent-trace-recorder, agent-trace-uploader, archive-done-wp.sh, artifactor.py, better-stack-heartbeat (tsekh-1 (сервер автора)), bitcoind-ots-verify (tsekh-1 (сервер автора)), bridge-2-events-poller (tsekh-1 (сервер автора)), build-active-wp.py, capture-bus.sh, claude-code, close-gate-reminder.sh, close-wp.sh, club-publisher-poll (tsekh-1 (сервер автора)), code-scan.sh, create-wp.sh, daily-report.sh, day-open-pipeline-watchdog, day-open-pipeline.sh, destructive-guard.sh, detector_decision.sh, detector_incident.sh, detector_pattern_awareness.sh, ds-publish.sh, dt-collect-neon.py, dt-collect.sh, extractor.sh, git, google-drive-mcp, image-bot (tsekh-1 (сервер автора)), image-service (tsekh-1 (сервер автора)), image-tunnel (tsekh-1 (сервер автора)), inject-communication-style.sh, inject-fault-profile.sh, inject-role-prefixes.sh, isolate-push.sh, iwe-activity-hub-sync (tsekh-1 (сервер автора)), iwe-audit.sh, iwe-drift.sh, iwe-engagement-collector-full (tsekh-1 (сервер автора)), iwe-grep-secret.sh, iwe-notification-center-canary (tsekh-1 (сервер автора)), iwe-notification-center-counter (tsekh-1 (сервер автора)), iwe-onboarding-controller (tsekh-1 (сервер автора)), iwe-prefetch-knowledge-snapshot (Mac автора), iwe-prefetch-knowledge-snapshot (tsekh-1 (сервер автора)), iwe-profiler (tsekh-1 (сервер автора)), iwe-render-pilot-guides (tsekh-1 (сервер автора)), iwe-stage-controller (tsekh-1 (сервер автора)), iwe-stage-evaluator (tsekh-1 (сервер автора)), iwe-trace.py, launchd, lazy-context-loader.sh, ledger-append.sh, lms-identity-etl (tsekh-1 (сервер автора)), lms-subscription-reconciler (Mac автора), local-gateway, memory-exocortex-sync.sh, notify.sh, os-filesystem, payment-registry (tsekh-1 (сервер автора)), personal-guide-update (Mac автора), post-tool-use-scope-track.sh, pre-commit-secret-scan.sh, precompact-checkpoint.sh, precompact-restore.sh, protocol-completion-reminder.sh, protocol-stop-gate.sh, pull-on-touch.sh, residency-gate-init.sh, residency-gate-lazy.sh, residency-gate-skill-adapter.sh, response-clarity-hook.sh, restic (tsekh-1 (сервер автора)), restore-from-exocortex.sh, route-task.sh, scheduler.sh, secret-file-read-block.sh, secret-leak-block.sh, secret-leak-redact.sh, secret-mcp-dump-guard.sh, secretary, session-end-status.sh, session-guard.sh, session-open-gate.sh, session-start-hooks-bootstrap.sh, setup.sh, sql-pii-guard.sh, strategist.sh, style-check-text.sh, sync-files.sh, systemd, translate.py, update.sh, wakatime-heartbeat.sh, wp-gate-reminder.sh |
-| не установлено | aisystant-com, calendar-module, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, memory-module, open.aisystant.com, payment-service |
+| не установлено | aisystant-com, calendar-module, chat-analyst-service, iwe-interlocutor, iwe-translation-engine, kimi-adapter, memory-module, payment-service, user-secrets-vault |
 
 
 </details>
@@ -833,6 +835,8 @@ generator: .github/scripts/architecture-registry.py
 | user-profile-service | вызывает | Ory |
 | user-profile-service | обращается | aist_bot_newarchitecture |
 | gateway-mcp | вызывает | notification-center |
+| gateway-mcp | вызывает | checklist-mcp |
+| mentorship-service | вызывает | checklist-mcp |
 | method-library | читает | methods-vector-collection |
 | mentorship-service | обращается | Neon: проект mentorship |
 | mentorship-service | читает | Aisystant LMS |
@@ -891,7 +895,7 @@ generator: .github/scripts/architecture-registry.py
 - **multi-domain-projection-worker**: activity-hub (вызывает event-gateway); agent-runner (читает db:indicators, куда пишет multi-domain-projection-worker); agent-status-service (читает db:indicators, куда пишет multi-domain-projection-worker); agent-trace-uploader (вызывает event-gateway); aist_bot_newarchitecture (читает db:indicators, куда пишет multi-domain-projection-worker); bridge-2-events-poller (вызывает event-gateway); calendar-module (вызывает gateway-mcp); event-gateway (читает db:persona, куда пишет multi-domain-projection-worker); gateway-mcp (читает db:subscription, куда пишет multi-domain-projection-worker); github-integration-service (вызывает personal-knowledge-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); iwe-profiler (читает db:indicators, куда пишет multi-domain-projection-worker); iwe-stage-controller (читает db:learning, куда пишет event-gateway); iwe-stage-evaluator (читает db:learning, куда пишет event-gateway); kimi-adapter (вызывает gateway-mcp); learning-context-service (вызывает event-gateway); librechat-stand (вызывает gateway-mcp); memory-module (вызывает gateway-mcp); payment-receiver (вызывает event-gateway); personal-knowledge-mcp (читает db:indicators, куда пишет multi-domain-projection-worker); template-release-notifier (вызывает aist_bot_newarchitecture); trace-accountant (читает db:learning, куда пишет event-gateway); user-profile-service (читает db:subscription, куда пишет multi-domain-projection-worker); ЮKassa (вызывает payment-receiver)
 - **fsm-mcp**: по записанным связям ничего
 - **simulator-proxy**: по записанным связям ничего
-- **checklist-mcp**: по записанным связям ничего
+- **checklist-mcp**: aist_bot_newarchitecture (вызывает iwe-interlocutor); calendar-module (вызывает gateway-mcp); gateway-mcp (вызывает checklist-mcp); iwe-browser-extension (вызывает aist_bot_newarchitecture); iwe-interlocutor (вызывает gateway-mcp); kimi-adapter (вызывает gateway-mcp); librechat-stand (вызывает gateway-mcp); memory-module (вызывает gateway-mcp); mentorship-service (вызывает checklist-mcp); template-release-notifier (вызывает aist_bot_newarchitecture); user-profile-service (вызывает aist_bot_newarchitecture)
 - **iwe-guide-web**: по записанным связям ничего
 - **simulator-lab**: simulator-proxy (вызывает simulator-lab)
 - **iwe-onboarding-controller**: по записанным связям ничего
@@ -1172,7 +1176,6 @@ flowchart LR
 
 Ссылки из графы «Обращается к» DP.ARCH.001 §5.1, которые нельзя однозначно привязать (обрезаны в документе или не названа база):
 
-- **gateway-mcp**: chec
 - **knowledge-mcp**: Neon: схемы public и concept_graph, pgvector
 - **guides-mcp**: Neon (knowledge_chunk с source=docs-courses)
 - **open-tserenov-com**: D1; бандл корпуса
@@ -1191,11 +1194,10 @@ flowchart LR
 - **observability-webhook**: KV
 - **payment-receiver**: Neon (схема finance, FINTECH_DB_SCHEMA); пересылка на FORWARD_URL
 - **agent-runner**: Neon: личная БД знаний
-- **mentorship-service**: chec
 - **chat-analyst-service**: собственная БД архива; LiteLLM/OpenRouter (в коде найдены упоминания)
 - **iwe-llm-proxy**: Neon (proxy_calls, usage_cache)
 - **aist_bot_newarchitecture**: Neon: consent
-- **restic**: Neon (строки подключения в /etc/restic/neon-connections); Better S
+- **restic**: Neon (строки подключения в /etc/restic/neon-connections); Better Stack (сигнал о прошедшем копировании, backup-heartbeat в iwe-server-config/modules/backup.nix)
 - **bitcoind-ots-verify**: Neon (таблицы hash-chain, ots_anchors)
 - **librechat-stand**: модель — система окружения (§5.3)
 - **Metabase**: Neon

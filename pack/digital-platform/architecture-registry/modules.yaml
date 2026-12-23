@@ -13,8 +13,6 @@ modules:
   aliases:
   - gateway-mcp (воркер gateway-mcp-v2)
   purpose: 'Единая точка входа MCP: проверяет вход через Ory, подписку и права, собирает инструменты из программ-источников и перенаправляет вызовы; держит OAuth-шлюз.'
-  calls_unresolved:
-  - chec
 - id: TokenRefreshCoalescer
   name: TokenRefreshCoalescer
   kind: программа
@@ -398,8 +396,6 @@ modules:
   status: существует
   aliases: []
   purpose: Собирает карточку участника для наставника и хранит заметки наставника.
-  calls_unresolved:
-  - chec
 - id: chat-analyst-service
   name: chat-analyst-service
   kind: программа
@@ -496,7 +492,7 @@ modules:
   purpose: Дампит базы Neon через pg_dump и шифрованно копирует в Backblaze B2; чистит старые копии.
   calls_unresolved:
   - Neon (строки подключения в /etc/restic/neon-connections)
-  - Better S
+  - Better Stack (сигнал о прошедшем копировании, backup-heartbeat в iwe-server-config/modules/backup.nix)
 - id: bitcoind-ots-verify
   name: bitcoind-ots-verify и программа якорения OpenTimestamps
   kind: набор программ

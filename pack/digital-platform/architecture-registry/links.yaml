@@ -1009,6 +1009,12 @@ calls:
   - from: gateway-mcp
     to: notification-center
     verb: вызывает
+  - from: gateway-mcp
+    to: checklist-mcp
+    verb: вызывает
+  - from: mentorship-service
+    to: checklist-mcp
+    verb: вызывает
   - from: method-library
     to: methods-vector-collection
     verb: читает
@@ -1110,7 +1116,7 @@ deployed:
   - module: open.system-school.ru
     site: VK Cloud
   - module: open.aisystant.com
-    site: не установлено
+    site: Cloudflare Workers
   - module: plus.system-school.ru
     site: VK Cloud
   - module: personal-knowledge-mcp
@@ -1183,6 +1189,12 @@ deployed:
   - module: calendar-module
     site: не установлено
   - module: memory-module
+    site: не установлено
+  - module: secrets-store
+    site: VK Cloud
+  - module: secrets-store
+    site: Google Cloud
+  - module: user-secrets-vault
     site: не установлено
   - module: notification-center
     site: Railway
