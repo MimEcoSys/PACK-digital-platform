@@ -564,7 +564,7 @@ flowchart LR
 <!-- architecture-registry:begin 5.1 -->
 | Модуль | Что делает | Обращается к |
 | --- | --- | --- |
-| gateway-mcp (воркер gateway-mcp-v2) | Единая точка входа MCP: проверяет вход через Ory, подписку и права, собирает инструменты из программ-источников и перенаправляет вызовы; держит OAuth-шлюз. | knowledge-mcp, digital-twin-mcp, personal-knowledge-mcp, notification-center, Neon: проект aisystant (база subscription), chec |
+| gateway-mcp (воркер gateway-mcp-v2) | Единая точка входа MCP: проверяет вход через Ory, подписку и права, собирает инструменты из программ-источников и перенаправляет вызовы; держит OAuth-шлюз. | knowledge-mcp, digital-twin-mcp, personal-knowledge-mcp, notification-center, checklist-mcp, Neon: проект aisystant (база subscription) |
 | TokenRefreshCoalescer (Durable Object шлюза) | Объединяет одновременные обновления токена, чтобы не гонять Ory лишними запросами. | Ory |
 | REFRESH_TOKEN_KV (хранилище ключ-значение шлюза) | Кеш токенов обновления для входа через OAuth. | - |
 | kimi-adapter (mim-iwe) | Демо-стенд и HTTP-адаптер: держит MCP-клиент к gateway-mcp для браузерного доступа. | gateway-mcp, Ory |
@@ -607,7 +607,7 @@ flowchart LR
 | hermes-agent (рантайм Hermes) | Исполняет hermes_chat: вызывает модель через OpenRouter и хранит память диалога. | OpenRouter |
 | user-profile-service | Профиль, тариф, статус GitHub и ключи моделей пользователя (BYOK); уведомляет бота. | Neon: проект aisystant (база subscription), Ory, aist_bot_newarchitecture |
 | Ory (Hydra, Kratos) | Единая учётная запись и OAuth-сервер платформы: вход, токены, идентичности. | - |
-| mentorship-service | Собирает карточку участника для наставника и хранит заметки наставника. | Neon: проект mentorship, Aisystant LMS, chec |
+| mentorship-service | Собирает карточку участника для наставника и хранит заметки наставника. | checklist-mcp, Neon: проект mentorship, Aisystant LMS |
 | chat-analyst-service (аналитик чата) | Собирает сообщения закрытых Telegram-чатов, формирует дайджест и статистику для администратора чата. | собственная БД архива, LiteLLM/OpenRouter (в коде найдены упоминания) |
 | Neon: проект mentorship | Архив переписки наставник–участник и заметки. | - |
 | iwe-llm-proxy (auth-gateway) | Проверяет подписку и дневной лимит перед вызовами модели, переводит форматы Anthropic и OpenAI, ведёт журнал вызовов; отдаёт данные сессий для дашборда. | litellm, Neon (proxy_calls, usage_cache) |
@@ -617,7 +617,7 @@ flowchart LR
 | system-school.ru (сайт МИМ) | Статический сайт на VitePress; публикуется через werf. | VK Cloud |
 | ssm2025 (сайт ШСМ 2025) | VitePress-сайт с публикацией образа и деплоем в Nomad. | ghcr.io |
 | aisystant-com (сайт) | Сайт aisystant.com, образ публикуется workflow. | - |
-| restic (программа резервного копирования баз Neon и локальных файлов) | Дампит базы Neon через pg_dump и шифрованно копирует в Backblaze B2; чистит старые копии. | Backblaze B2, Neon (строки подключения в /etc/restic/neon-connections), Better S |
+| restic (программа резервного копирования баз Neon и локальных файлов) | Дампит базы Neon через pg_dump и шифрованно копирует в Backblaze B2; чистит старые копии. | Backblaze B2, Neon (строки подключения в /etc/restic/neon-connections), Better Stack (сигнал о прошедшем копировании, backup-heartbeat в iwe-server-config/modules/backup.nix) |
 | bitcoind-ots-verify и программа якорения OpenTimestamps (wp455) | Независимо проверяет якоря цепочки хешей в OpenTimestamps; делает новые якоря, наблюдает за ними. | Neon (таблицы hash-chain, ots_anchors) |
 | Backblaze B2 (бакет резервных копий) | Внешнее хранилище шифрованных копий Neon и файлов. | - |
 | стенд iwe.system-school.ru (librechat-stand) | Общий для всех участников чат с платформенным агентом в браузере (LibreChat с подключёнными MCP платформы): показывает переписку, ведёт цикл агента, вызывает модель и инструменты пропуском человека; переписку хранит в MongoDB и раз в сутки выгружает копии (§4.1). Настройку выпускает ответственный за стенд (§2, предварительно). | gateway-mcp, Ory, модель — система окружения (§5.3) |
@@ -811,16 +811,17 @@ flowchart LR
 <!-- architecture-registry:begin 6.1 -->
 | Площадка | Чей ресурс | Модули |
 |---|---|---|
-| Cloudflare Workers | аккаунт организации | gateway-mcp, TokenRefreshCoalescer, REFRESH_TOKEN_KV, knowledge-mcp, full-ingest-batches, guides-mcp, open-tserenov-com, D1 open-tserenov-com, personal-knowledge-mcp, reindex, digital-twin-mcp, event-gateway, fsm-mcp, simulator-proxy, observability-webhook, OBSERVABILITY_STATE, status-proxy, payment-receiver, method-library |
+| Cloudflare Workers | аккаунт организации | gateway-mcp, TokenRefreshCoalescer, REFRESH_TOKEN_KV, knowledge-mcp, full-ingest-batches, guides-mcp, open-tserenov-com, D1 open-tserenov-com, open.aisystant.com, personal-knowledge-mcp, reindex, digital-twin-mcp, event-gateway, fsm-mcp, simulator-proxy, observability-webhook, OBSERVABILITY_STATE, status-proxy, payment-receiver, method-library |
 | Railway | аккаунт организации | github-integration-service, learning-context-service, trace-accountant, activity-hub, multi-domain-projection-worker, checklist-mcp, iwe-guide-web, simulator-lab, agent-runner, agent-status-service, hermes-agent, user-profile-service, notification-center, mentorship-service, iwe-llm-proxy, litellm, aist_bot_newarchitecture, Metabase, Directus, Railway Postgres |
 | Машина пользователя | пользователь; программы платформы стоят на ней временно, всё платформенное переносится в GKE или VK Cloud (§2); модули IWE на машинах пользователей — §6.2 | экземпляр tsekh-1 (сервер автора): iwe-profiler, iwe-stage-evaluator, iwe-stage-controller, bridge-2-events-poller, iwe-onboarding-controller, iwe-render-pilot-guides, payment-registry, restic, bitcoind-ots-verify, PostgreSQL 16 с pgvector на tsekh-1, iwe-activity-hub-sync, iwe-engagement-collector-full, iwe-notification-center-counter, iwe-notification-center-canary, iwe-prefetch-knowledge-snapshot, better-stack-heartbeat, club-publisher-poll, image-service, image-bot, image-tunnel, lms-identity-etl; экземпляр Mac автора: iwe-prefetch-knowledge-snapshot, personal-guide-update, lms-subscription-reconciler |
 | Neon | аккаунт организации | Neon: БД platform, Neon: проект mentorship, Neon: проект aisystant |
-| VK Cloud | аккаунт организации, Россия | librechat-stand, open.system-school.ru, plus.system-school.ru, Ory, system-school.ru |
+| VK Cloud | аккаунт организации, Россия | librechat-stand, open.system-school.ru, plus.system-school.ru, хранилище секретов платформы, Ory, system-school.ru |
 | ChatGPT (OpenAI) | учётная запись компании Aisystant в кабинете компаний OpenAI | chatgpt-company-agent |
 | Backblaze B2 | аккаунт организации | Backblaze B2 |
 | Qdrant | внешний сервис векторного хранения (чей аккаунт — не установлено) | коллекция methods в Qdrant |
 | GitHub Actions | аккаунт организации на GitHub; репозиторий шаблона — аккаунт автора | translate-sync, template-release-candidate, template-release, template-checks, template-attestation, template-release-watchdog, template-release-notifier, template-org-sync, template-glossary-supplier |
-| Другое или не установлено | не установлено | kimi-adapter, open.aisystant.com, calendar-module, memory-module, payment-service, chat-analyst-service, aisystant-com, iwe-translation-engine, iwe-interlocutor |
+| Другое или не установлено | не установлено | kimi-adapter, calendar-module, memory-module, контур секретов пользователей, payment-service, chat-analyst-service, aisystant-com, iwe-translation-engine, iwe-interlocutor |
+| Google Cloud | аккаунт организации, мир (проектируется: Secret Manager и Cloud KMS для хранилища секретов платформы, §9.8; GKE — целевое размещение программ платформы, §2) | хранилище секретов платформы |
 | Kubernetes через werf | аккаунт МИМ (до переноса) | SystemsSchool_bot |
 | Nomad | аккаунт МИМ | ssm2025 |
 <!-- architecture-registry:end 6.1 -->
