@@ -2,6 +2,7 @@
 id: DP.ARCH.003
 version: v1.0
 name: Архитектура Digital Twin — единая точка расчёта и чтения
+name_ru: Архитектура Digital Twin — единая точка расчёта и чтения
 type: domain-entity
 status: active
 valid_from: 2026-04-30

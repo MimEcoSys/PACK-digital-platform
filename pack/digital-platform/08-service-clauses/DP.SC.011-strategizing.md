@@ -1,6 +1,7 @@
 ---
 id: DP.SC.011
 name: Стратегирование и Планирование
+name_ru: Стратегирование и Планирование
 type: sc
 status: draft
 layer: L4-Personal
