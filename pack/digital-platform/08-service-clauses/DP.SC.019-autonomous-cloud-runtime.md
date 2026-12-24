@@ -1,6 +1,7 @@
 ---
 id: DP.SC.019
 name: Автономная работа IWE (Cloud Runtime)
+name_ru: Автономная работа IWE (Cloud Runtime)
 type: sc
 status: draft
 layer: L4-Personal

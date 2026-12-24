@@ -2,6 +2,7 @@
 id: DP.ARCH.004
 version: v2.7
 name: Архитектура данных Neon (Database-per-BoundedContext)
+name_ru: Архитектура данных Neon (Database-per-BoundedContext)
 type: domain-entity
 status: active
 valid_from: 2026-10-22
