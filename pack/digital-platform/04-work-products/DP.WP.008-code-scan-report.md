@@ -1,6 +1,7 @@
 ---
 id: DP.WP.008
 name: Code Scan Report
+name_ru: Отчёт сканирования кода
 type: work-product
 status: draft
 summary: "Ежедневный отчёт по коммитам за 24ч: репо, авторы, ключевые изменения, TG-нотификация"

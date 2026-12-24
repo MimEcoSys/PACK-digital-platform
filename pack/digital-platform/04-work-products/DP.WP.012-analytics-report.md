@@ -1,6 +1,7 @@
 ---
 id: DP.WP.012
 name: Analytics Report
+name_ru: Аналитический отчёт
 type: work-product
 status: draft
 summary: "Аналитический отчёт бота: метрики использования, тренды, качество ответов"

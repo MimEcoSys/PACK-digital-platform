@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.005
 name: AI-Native Org Design
+name_ru: Организация, изначально построенная на ИИ
 type: sota
 status: active
 summary: "Организационная архитектура для AI-first: плоские иерархии, agent orchestration, end-to-end accountability вместо функциональных силосов"

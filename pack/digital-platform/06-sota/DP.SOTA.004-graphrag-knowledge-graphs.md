@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.004
 name: GraphRAG + Knowledge Graphs
+name_ru: GraphRAG и графы знаний
 type: sota
 status: active
 summary: "Комбинация vector search + knowledge graph traversal для multi-hop reasoning: 87% vs 23% accuracy по сравнению с базовым RAG"

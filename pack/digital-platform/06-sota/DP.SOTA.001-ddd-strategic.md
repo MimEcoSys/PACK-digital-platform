@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.001
 name: DDD Strategic (Khononov)
+name_ru: Стратегическое DDD (Хононов)
 type: sota
 status: active
 summary: "Стратегический DDD: Bounded Context, Context Map, Ubiquitous Language — метод добычи и инженерной реализации доменного ядра"

@@ -1,6 +1,7 @@
 ---
 id: DP.WP.004
 name: WeekPlan
+name_ru: План недели
 type: work-product
 status: draft
 summary: "Еженедельный план: итоги прошлой недели, РП текущей, бюджеты, контент-план, сверка со стратегией"

@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.006
 name: Agentic Development
+name_ru: Агентная разработка
 type: sota
 status: active
 summary: "Multi-agent orchestration: инженеры оркестрируют специализированных агентов, а не пишут код напрямую; requirement-to-deploy за часы"

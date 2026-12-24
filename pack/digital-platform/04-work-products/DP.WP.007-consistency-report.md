@@ -1,6 +1,7 @@
 ---
 id: DP.WP.007
 name: Consistency Report
+name_ru: Отчёт о согласованности
 type: work-product
 status: draft
 summary: "Отчёт проверки согласованности Pack-репо и downstream: расхождения, битые ссылки, дупликаты"

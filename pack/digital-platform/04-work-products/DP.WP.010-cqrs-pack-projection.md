@@ -1,6 +1,7 @@
 ---
 id: DP.WP.010
 name: CQRS Pack Projection
+name_ru: CQRS-проекция пака
 type: work-product
 status: draft
 summary: "YAML-проекция Pack frontmatter для knowledge-mcp: read-optimized view Pack-сущностей"

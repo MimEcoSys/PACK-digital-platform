@@ -1,6 +1,7 @@
 ---
 id: DP.WP.013
 name: Publication Schedule
+name_ru: График публикаций
 type: work-product
 status: draft
 summary: "Расписание публикаций: посты со статусом ready → запланированные даты/время публикации в клубе"

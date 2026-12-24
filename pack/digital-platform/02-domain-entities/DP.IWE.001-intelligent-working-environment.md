@@ -1,6 +1,7 @@
 ---
 id: DP.IWE.001
 name: Intellectual Work Environment (IWE)
+name_ru: Интеллектуальная рабочая среда (IWE)
 type: domain-entity
 status: draft
 summary: "IWE — персональная интегрированная среда для интеллектуальной работы. Описывается через 5 архитектурных видов (ISO 42010): системы (U.System), описания (U.Description), роли (U.RoleAssignment), методы (U.MethodDescription), рабочие продукты (U.Work). Триада A.7: Роль → Метод → Рабочий продукт. Позиционирование: почему именно IWE, а не агенты/экзокортекс/FPF по отдельности."

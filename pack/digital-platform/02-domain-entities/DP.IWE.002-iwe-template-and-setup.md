@@ -1,6 +1,7 @@
 ---
 id: DP.IWE.002
 name: IWE Template & Setup
+name_ru: Шаблон и установка IWE
 type: domain-entity
 status: draft
 summary: "Практическое знание о шаблоне IWE: установка, ежедневная работа (ОРЗ), кастомизация (strategy_day, AUTHOR-ONLY зоны, конфиги), роли, обновление, FAQ. Source-of-truth для бота и MCP."

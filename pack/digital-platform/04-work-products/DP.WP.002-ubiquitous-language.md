@@ -1,6 +1,7 @@
 ---
 id: DP.WP.002
 name: Ubiquitous Language
+name_ru: Единый язык
 type: work-product
 status: draft
 summary: "Единый язык домена: глоссарий терминов, прорастающий во все артефакты — код, UI, документацию, тикеты, планы"

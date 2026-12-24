@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.007
 name: AI-Accelerated Ontology Engineering
+name_ru: Онтологическая инженерия, ускоренная ИИ
 type: sota
 status: active
 summary: "LLM ускоряют онтологическую инженерию в 10x: моделирование, расширение, population, alignment, entity disambiguation"

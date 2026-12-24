@@ -1,6 +1,7 @@
 ---
 id: DP.WP.009
 name: Unsatisfied Questions Report
+name_ru: Отчёт о неудовлетворённых вопросах
 type: work-product
 status: draft
 summary: "Еженедельный отчёт неудовлетворённых вопросов из feedback_triage DB: кластеры проблем, severity"

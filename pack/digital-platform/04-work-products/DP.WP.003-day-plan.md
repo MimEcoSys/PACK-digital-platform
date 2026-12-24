@@ -1,6 +1,7 @@
 ---
 id: DP.WP.003
 name: DayPlan
+name_ru: План дня
 type: work-product
 status: draft
 summary: "Ежедневный план работы: приоритеты, бюджеты, carry-over с предыдущего дня"

@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.015
 name: "AI/LLM System Observability (3+1 Framework)"
+name_ru: Наблюдаемость систем ИИ и LLM (схема 3+1)
 type: sota
 status: draft
 summary: "SOTA-модель observability для AI/LLM: 3-сигнальная телеметрия (Traces/Metrics/Logs) + AI-специфичный слой Evaluations. «4-слойная AI observability» как именованный стандарт не существует."
