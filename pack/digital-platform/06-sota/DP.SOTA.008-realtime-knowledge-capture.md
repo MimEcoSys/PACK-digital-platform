@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.008
 name: Real-Time Knowledge Capture
+name_ru: Захват знаний в реальном времени
 type: sota
 status: active
 summary: "Capture during work, not after: знания фиксируются в момент обнаружения, а не ретроспективно — консенсус KM 2026"

@@ -1,6 +1,7 @@
 ---
 id: DP.WP.005
 name: WeekReport
+name_ru: Отчёт недели
 type: work-product
 status: active
 summary: "Итоги недели (WeekReport) — отдельный документ недельного отчёта. *Примечание: в марте 2026 указан deprecated как prerejection для ОПТ-5, но впоследствии (РП297) формат восстановлен — используется как расчётный тайл панели F5."

@@ -1,6 +1,7 @@
 ---
 id: DP.METHOD.010
 name: Kinds + Owner Roles
+name_ru: Виды и роли-владельцы
 type: method
 status: active
 summary: "Формальная процедура старта онтологической работы: сначала определить Kinds (типы сущностей) и Owner Roles (кто source-of-truth), только потом выравнивать лексику. Предотвращает DP.FM.012."

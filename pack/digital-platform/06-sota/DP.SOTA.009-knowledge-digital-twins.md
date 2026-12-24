@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.009
 name: Knowledge-Based User Models (Persona / Memory / Projection)
+name_ru: Модели пользователя на основе знаний (персона / память / проекция)
 type: sota
 status: active
 summary: "Персональные/enterprise knowledge graphs и user models как трёхслойная архитектура: декларативная Персона (user-owned), наблюдаемая Память (platform-owned), runtime Проекция (ephemeral). Эволюция термина 'digital twin' в LLM-эру."

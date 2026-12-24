@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.003
 name: Open API Specifications
+name_ru: Открытые спецификации API
 type: sota
 status: active
 summary: "Экосистема открытых спецификаций интерфейсов: OpenAPI (sync), AsyncAPI (event-driven), CloudEvents (envelope) + Arazzo (workflows)"

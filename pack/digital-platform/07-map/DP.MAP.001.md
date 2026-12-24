@@ -1,6 +1,7 @@
 ---
 id: DP.MAP.001
 name: Pack Navigation Map
+name_ru: Карта навигации по паку
 summary: Auto-generated navigation map of all pack entities
 scope: full-pack
 created: 2026-11-04

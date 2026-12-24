@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.012
 name: Multi-Representation Knowledge Architecture
+name_ru: Архитектура знаний с несколькими представлениями
 type: sota
 status: active
 summary: "Model/View эволюционировал в multi-representation: vector + graph + hierarchical index, отделённые от surface (бот, курс, API)"

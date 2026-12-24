@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.011
 name: Coupling Model (Khononov 2024)
+name_ru: Модель связанности (Хононов, 2024)
 type: sota
 status: active
 summary: "Многомерная модель связанности: knowledge coupling, distance coupling, volatility coupling — 4 уровня интеграции"

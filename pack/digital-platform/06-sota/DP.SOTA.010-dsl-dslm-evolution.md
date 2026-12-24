@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.010
 name: DSL → DSLM Evolution
+name_ru: Эволюция DSL в DSLM
 type: sota
 status: active
 summary: "Бифуркация DSL: классические domain-specific languages стабильны, фронтир ушёл в Domain-Specific Language Models (DSLM)"

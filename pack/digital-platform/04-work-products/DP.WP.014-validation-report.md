@@ -1,6 +1,7 @@
 ---
 id: DP.WP.014
 name: Validation Report
+name_ru: Отчёт о проверке
 type: work-product
 status: draft
 summary: "Отчёт валидации: проверка шаблона экзокортекса (S24) или Pack-сущности (S38) на соответствие стандарту"

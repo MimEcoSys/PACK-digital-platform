@@ -1,6 +1,7 @@
 ---
 id: DP.WP.011
 name: Triage Backlog
+name_ru: Бэклог сортировки
 type: work-product
 status: draft
 summary: "Приоритизированный backlog техдолга: баги, UX-проблемы, knowledge gaps — из Triage Session"

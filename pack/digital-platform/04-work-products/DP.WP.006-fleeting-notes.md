@@ -1,6 +1,7 @@
 ---
 id: DP.WP.006
 name: Fleeting Notes
+name_ru: Мимолётные заметки
 type: work-product
 status: draft
 summary: "Быстрые заметки пользователя: мысли, задачи, наблюдения — сырьё для Note Review и экстракции"

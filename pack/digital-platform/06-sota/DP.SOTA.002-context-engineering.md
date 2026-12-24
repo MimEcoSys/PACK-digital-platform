@@ -1,6 +1,7 @@
 ---
 id: DP.SOTA.002
 name: Context Engineering
+name_ru: Инженерия контекста
 type: sota
 status: active
 summary: "Дисциплина курирования контекста ИИ-агента: Write/Select/Compress/Isolate — что попадает в окно, в каком формате, как обновляется"

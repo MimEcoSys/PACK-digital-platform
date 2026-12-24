@@ -1,6 +1,7 @@
 ---
 id: DP.MAP.002
 name: IWE Service Catalog
+name_ru: Каталог сервисов IWE
 type: map
 status: draft
 summary: "Кросс-системный каталог всех сервисов IWE: сервис → роль → вход → выход → потребитель → исполнитель → триггер"
