@@ -13,7 +13,7 @@ trust:
 related:
   integrates_with: [DP.D.053]
   extends: [FPF темпо-адекватность]
-tags: [planning, modeling, state-tracking, task-management, hochland, fpf-tempo]
+tags: [planning, modeling, state-tracking, task-management, fpf-tempo]
 ---
 
 # State-Based Management vs Task-List Management
