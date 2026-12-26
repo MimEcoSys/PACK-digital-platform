@@ -11,7 +11,7 @@ related:
   - DP.D.046 (Экзоскелет ≠ Автопилот)
   - DP.D.025 (Harness ≠ Agent)
   - DP.D.034 (Platform L2 ≠ IWE L4)
-  - DP.IWE.001 (Intelligent Work Environment)
+  - DP.IWE.001 (Intellectual Work Environment)
 ---
 
 # DP.D.053: Проблема ≠ Задача ≠ Формулировка работы ≠ Работа
