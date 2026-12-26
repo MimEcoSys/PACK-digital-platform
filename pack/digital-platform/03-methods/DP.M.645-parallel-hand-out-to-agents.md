@@ -3,7 +3,7 @@ id: DP.M.645
 type: method
 status: draft
 created: "2026-11-27"
-updated: "2026-11-27"
+updated: "2026-12-26"
 valid_from: "2026-11-27"
 name: "Параллельная раздача задач агентам"
 name_ru: "Параллельная раздача задач агентам"
