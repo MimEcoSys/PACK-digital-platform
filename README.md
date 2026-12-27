@@ -1,4 +1,4 @@
-мое# PACK-digital-platform
+# PACK-digital-platform
 
 > **Тип репозитория:** `Pack`
 
