@@ -64,13 +64,13 @@ IWE-интерфейс — тонкий клиент, через который 
 | **VS Code** (Claude Code) | Claude Code CLI | Продвинутые. Полный экзокортекс |
 | **Antigravity** (Google/Gemini) | mcp_config.json | ⚠️ Ограничено: нет MCP OAuth — требует workaround |
 
-Подключение любого интерфейса через один Gateway URL: `mcp.aisystant.com/mcp`. Авторизация через Ory OAuth. Подписка «Бесконечное развитие» обязательна.
+Подключение любого интерфейса через один Gateway URL: `mcp.aisystant.com/mcp`. Авторизация через Ory OAuth. Подписка обязательна.
 
 ## 3. Таблица различений
 
 | Характеристика | Бот (Telegram) | Браузер (claude.ai) | Codex (OpenAI) | IDE (Cursor и др.) | VS Code (Claude Code) | Antigravity (Gemini) |
 |---|---|---|---|---|---|---|
-| **Подписка БР** | да | да | да | да | да | да |
+| **Подписка** | да | да | да | да | да | да |
 | **Подключение к Gateway** | да (WP-209) | да | да | да | да (через settings.json) | ⚠️ нет MCP OAuth |
 | **Поиск по Pack (L2)** | да | да | да | да | да | ⚠️ |
 | **Цифровой Двойник** | да | да | да | да | да | ⚠️ |

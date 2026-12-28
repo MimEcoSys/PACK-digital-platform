@@ -118,8 +118,6 @@ kinds:
     dir: pack/digital-platform/02-domain-entities/
     id_pattern: 'DP\.CONCEPT\.\d{3}-[a-z0-9-]+\.md$'
     frontmatter_check: {field: type, value: domain-entity}
-    # реальность: 3/4 domain-entity, 1 исключение — DP.CONCEPT.003-adaptive-personalization.md,
-    # type: concept.
     storage: file
 
   DP.ECON:
