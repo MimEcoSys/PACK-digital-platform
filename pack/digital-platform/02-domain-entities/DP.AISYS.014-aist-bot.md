@@ -192,15 +192,15 @@ related:
 - Тест систематичности (/test) — определяет состояние и адаптирует контент
 - Прогресс (/progress) — статистика активности
 - Профиль (/profile) и Настройки (/settings)
-- Лента, консультации, заметки, планы — только по подписке БР
+- Лента, консультации, заметки, планы — только по подписке
 
-**📘 T2 — Изучение** (подписка БР):
+**📘 T2 — Изучение** (подписка):
 - Лента (/feed) — персональные ежедневные дайджесты по выбранным темам
 - Консультант (?вопрос) — ответы на основе базы знаний с расширенным контекстом
 - Заметки (.текст) — сохранение мыслей и идей
 - Планы (/rp /plan /report) — интеграция со Стратегом
 
-**Подписка:** «Бесконечное развитие» (БР) на system-school.ru — единственная подписка. TG Stars — опциональные донаты, не подписка.
+**Подписка:** одна, оформляется на сайте. TG Stars — опциональные донаты, не подписка.
 
 **🧬 T3 — Персонализация** (подключён любой AI-клиент):
 - Персональное руководство под твои цели, ступень и активные РП
@@ -245,13 +245,13 @@ The platform has 5 learner tiers (T0-T4) and 3 orthogonal axes: TM (mentors), TA
 - Profile (/profile) and Settings (/settings)
 - Feed, consultations, notes, plans — subscription only
 
-**📘 T2 — Study** (БР subscription):
+**📘 T2 — Study** (subscription):
 - Feed (/feed) — personal daily digests on chosen topics
 - Consultant (?question) — knowledge-base answers with extended context
 - Notes (.text) — saving thoughts and ideas
 - Plans (/rp /plan /report) — Strategist integration
 
-**Subscription:** «Бесконечное развитие» (БР) on system-school.ru — the only subscription. TG Stars are optional donations, not a subscription.
+**Subscription:** one, bought on the website. TG Stars are optional donations, not a subscription.
 
 **🧬 T3 — Personalization** (any AI client connected):
 - Personal guide tailored to your goals, mastery stage and active work products
