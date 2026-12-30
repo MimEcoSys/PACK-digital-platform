@@ -81,7 +81,7 @@ name_ru: "Различение: Персона / Память / Контекст
 2. **Catalog / Reference** — тарифы, уровни квалификации, правила начисления баллов (платформенные справочники).
 3. **Service / Ops** — Metabase (#7), health DB (#8), Ory sessions, Keto policies (операционные сервисы, не данные пользователя).
 4. **Relational** — связи Persona ↔ Persona: наставничество, community (двусторонние связи, не принадлежат одной Персоне).
-5. **Proto-Persona** (Pre-Grant) — лид до появления Ory identity; `subscription_grants` с `claim_token` до claim flow → превращается в полноценную Персону.
+5. **Proto-Persona** (Pre-Grant) — человек до появления Ory identity; `subscription_grants` с `claim_token` до claim flow → превращается в полноценную Персону.
 
 ## 6. Перпендикулярные атрибуты (не слои)
 
