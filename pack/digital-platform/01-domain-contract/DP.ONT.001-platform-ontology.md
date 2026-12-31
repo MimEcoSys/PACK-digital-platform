@@ -174,7 +174,7 @@ related:
 | Мимолётные заметки | Fleeting Notes | как в DP.WP.006 (заглавными, не «Fleeting notes»); общий вид «Исчезающие заметки» — Vanishing Notes (PD.WP.010) | DP.METHOD.053 | пилот, 2026-11-09 |
 | Рефлексия | Reflection | — | DP.METHOD.053 | пилот, 2026-11-09 |
 | Экзоскелет | Exoskeleton | — | DP.METHOD.053 | пилот, 2026-11-09 |
-| Системные масштабы | System levels | — | DP.METHOD.053 | пилот, 2026-11-09 |
+| Системные масштабы | System scales | не «System levels» (прежнее имя до 31.12.2026) | DP.METHOD.053 | пилот, 2026-12-31 |
 | Карточка состояния | State card | — | DP.METHOD.053 | пилот, 2026-11-09 |
 | Возможное действие | Possible action | — | DP.METHOD.053 | пилот, 2026-11-09 |
 | Целевая система | System of Interest | не «Target system» (термин системной инженерии, совпадает со словарём шаблона) | DP.METHOD.053 | пилот, 2026-11-09 |
