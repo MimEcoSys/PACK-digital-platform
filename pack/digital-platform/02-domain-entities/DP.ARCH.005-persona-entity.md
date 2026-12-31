@@ -55,8 +55,8 @@ Persona anchor проходит две фазы. Переход одностор
 
 | Фаза | Anchor | Триггер перехода | Источник |
 |------|--------|------------------|----------|
-| **Pre-Grant** (Proto-Persona) | `subscription_grants.claim_token` в Neon | Лид/гость купил подписку, но ещё не зарегистрировался в Ory | Маркетинг-канал, бот, web |
-| **Granted** (полноценная Персона) | `Ory subject_id` (UUID) | Claim flow: лид прошёл регистрацию → `claim_token` consumed → создаётся Ory identity → `persona_grants.ory_identity_id` populated | Onboarding-flow |
+| **Pre-Grant** (Proto-Persona) | `subscription_grants.claim_token` в Neon | Человек купил подписку, но ещё не зарегистрировался в Ory | Маркетинг-канал, бот, web |
+| **Granted** (полноценная Персона) | `Ory subject_id` (UUID) | Claim flow: человек прошёл регистрацию → `claim_token` consumed → создаётся Ory identity → `persona_grants.ory_identity_id` populated | Onboarding-flow |
 
 На обеих фазах Персона — валидная entity, но с разной prov-историей. До claim flow большинство сервисов работают через `claim_token` (Proto-Persona), после — через `subject_id` (полноценная Персона). См. также §2 «Proto-Persona» ниже.
 
@@ -94,7 +94,7 @@ Persona anchor проходит две фазы. Переход одностор
 | **Контекст** | Текущие РП, stakeholder map, окружение | `DS-my-strategy/` |
 | **Captures / Fleeting notes** | Сырые заметки до структурирования | `DS-my-strategy/inbox/captures.md` |
 | **Self-assessment** | Самооценка навыков, стадии, ограничений | Через capture → `PACK-personal/` |
-| **Proto-Persona** (Pre-Grant) | Лид до появления Ory identity | `subscription_grants` (Neon, до claim flow) |
+| **Proto-Persona** (Pre-Grant) | Человек до появления Ory identity | `subscription_grants` (Neon, до claim flow) |
 
 Самооценка квалификации МИМ и состояний может входить в декларацию Персоны. Официальная квалификация и вычисленные оценки состояний относятся к Памяти.Derived, а не к Персоне. IWE читает только релевантный текущей работе и разрешённый пользователем срез. Вывод агента не записывается в Персону без предложения и явного принятия пользователем.
 
